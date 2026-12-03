@@ -115,6 +115,7 @@ const en = {
     allCaughtUp: "All caught up ✨ Nothing is fading right now.",
     soonTitle: "Coming up this week",
     soonItem: (day: string) => `review ${day}`,
+    laterToday: "later today",
     then: (x: string) => `then ${x}`,
   },
   quiz: {
@@ -153,7 +154,7 @@ const en = {
   chat: {
     title: "Chat with your notes",
     all: "All notes",
-    placeholder: "Ask about your notes… (English / 中文)",
+    placeholder: "Ask your notes… (EN / 中文)",
     send: "Send",
     emptyTitle: "Ask me anything about your notes",
     emptyBody: "I answer from your PDFs and show the page I used.",
@@ -287,6 +288,7 @@ const zh: typeof en = {
     allCaughtUp: "都複習完了 ✨ 目前沒有快忘的。",
     soonTitle: "這週接下來",
     soonItem: (day: string) => `${day}複習`,
+    laterToday: "今天稍晚",
     then: (x: string) => `然後${x}`,
   },
   quiz: {
@@ -325,7 +327,7 @@ const zh: typeof en = {
   chat: {
     title: "問你的講義",
     all: "全部講義",
-    placeholder: "問問講義的內容…（中文 / English）",
+    placeholder: "問問你的講義…",
     send: "送出",
     emptyTitle: "講義有什麼不懂都可以問我",
     emptyBody: "我會根據你的 PDF 回答，並標出用到的頁數。",
