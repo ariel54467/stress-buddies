@@ -76,6 +76,21 @@ def test_parse_pdf_titles_footers_and_figure_page(decks):
     assert any("OCR" in w for w in lap.warnings)
 
 
+def test_pages_that_all_say_the_same_thing_are_not_a_scan():
+    """fix/upload-size-proxy: when every line repeats on every page, the header/footer filter used to drop
+    all of it and the PDF was rejected as "a scan? OCR is not supported"."""
+    import pymupdf
+
+    doc = pymupdf.open()
+    for i in range(4):
+        page = doc.new_page()
+        page.insert_text((60, 60), f"Feedback amplifiers ({i + 1})", fontsize=18)
+        page.insert_text((60, 100), "Loop gain T = A*beta sets the closed-loop gain.", fontsize=11)
+    parsed = parse_pdf(doc.tobytes(), "same.pdf")
+    assert [p.text != "" for p in parsed.pages] == [True] * 4
+    assert "Loop gain" in parsed.pages[0].text
+
+
 def test_wrapped_lines_are_joined(decks):
     page5 = decks["opamp"].pages[4].text
     assert "from the output to the inverting input" in page5  # one bullet, even though it wrapped

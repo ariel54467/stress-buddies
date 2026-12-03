@@ -140,6 +140,10 @@ def parse_pdf(source: str | Path | bytes, filename: str | None = None) -> Parsed
         meta_title = (doc.metadata or {}).get("title") or ""
 
     repeated = _boilerplate([lines for _, _, lines, _ in raw])
+    if repeated and all(re.sub(r"\d+", "#", t) in repeated for _, _, lines, _ in raw for _, _, t in lines):
+        # every line repeats (a deck whose pages all say the same thing): dropping "headers and footers"
+        # would leave nothing, and the PDF would be reported as a scan; keep the text instead
+        repeated = set()
     pages, warnings = [], []
     for number, height, lines, has_visual in raw:
         kept = [(s, y, t) for s, y, t in lines

@@ -67,6 +67,25 @@ class Run:
         print(f"  ✓ {name}", flush=True)
 
 
+def big_pdf(path: Path, mb: float = 20.0, pages: int = 40) -> Path:
+    """A lecture-like PDF of about `mb` MB (text on every page + an incompressible image): real lecture
+    PDFs are often 10-30 MB, and the app's proxy used to fail above 10 MB."""
+    import os
+
+    import pymupdf
+
+    doc = pymupdf.open()
+    side = int(((mb * 1e6 / pages) / 3) ** 0.5)
+    for i in range(pages):
+        page = doc.new_page()
+        page.insert_text((60, 60), f"Lecture 9 - Feedback amplifiers, part {i + 1}", fontsize=18)
+        page.insert_text((60, 100), f"Loop gain T = A*beta; slide {i + 1} of the feedback chapter.", fontsize=11)
+        page.insert_image(pymupdf.Rect(60, 220, 540, 700),
+                          pixmap=pymupdf.Pixmap(pymupdf.csRGB, side, side, os.urandom(side * side * 3), False))
+    doc.save(str(path), deflate=False)
+    return path
+
+
 def launch(p):
     for channel in ("msedge", "chrome", None):
         try:
@@ -300,6 +319,15 @@ def main() -> int:
         page.get_by_role("button", name="Log in").last.click()
         page.wait_for_url(re.compile(r"/$"))
         run.step("expired session -> login screen says so; wrong password is caught; old token-less session too")
+
+        # 10b. a 20 MB lecture PDF uploads through the app (the proxy used to cut bodies at 10 MB)
+        import tempfile
+
+        big = big_pdf(Path(tempfile.mkdtemp()) / "lecture9.pdf")
+        page.goto(f"{args.base}/me")
+        page.locator("input[type=file]").set_input_files(str(big))
+        expect(page.get_by_text(re.compile(r"Done: 40 pages, \d+ questions"))).to_be_visible(timeout=180_000)
+        run.step(f"a {big.stat().st_size / 1e6:.0f} MB PDF uploads through the app")
 
         # 11. delete the account: everything goes, the login no longer works
         page.goto(f"{args.base}/me")
