@@ -21,6 +21,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from stressbuddies.hf import HF_LOAD_LOCK
 from stressbuddies.notes.text import tokens
 
 
@@ -80,16 +81,18 @@ class HashingEmbedder:
 class TransformerEmbedder:
     def __init__(self, spec: EmbedderSpec, device: str = "cpu", batch_size: int = 16):
         import torch
-        from transformers import AutoModel, AutoTokenizer
 
         if device == "auto":
             device = "cuda" if torch.cuda.is_available() else "cpu"
         self.spec, self.key, self.dim, self.device, self.batch_size = spec, spec.key, spec.dim, device, batch_size
-        self.tok = AutoTokenizer.from_pretrained(spec.hf_id)
+        dtype = torch.float16 if device.startswith("cuda") else torch.float32
+        with HF_LOAD_LOCK:  # see stressbuddies/hf.py: concurrent loads mix up dtypes
+            from transformers import AutoModel, AutoTokenizer
+
+            self.tok = AutoTokenizer.from_pretrained(spec.hf_id)
+            self.model = AutoModel.from_pretrained(spec.hf_id, dtype=dtype).to(device=device, dtype=dtype).eval()
         if spec.pooling == "last":
             self.tok.padding_side = "left"  # the last position is then the last real token for every row
-        dtype = torch.float16 if device.startswith("cuda") else torch.float32
-        self.model = AutoModel.from_pretrained(spec.hf_id, dtype=dtype).to(device).eval()
         # last-token models pool the end-of-text token; Qwen3-Embedding's tokenizer appends it itself
         # (<|endoftext|>), so only add one if the tokenizer ends with an ordinary token
         probe = self.tok("probe")["input_ids"]
