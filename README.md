@@ -52,7 +52,7 @@ length.
 | 1 upgrade · faster + more accurate ML | - | ✅ training 13 → 4 min, better served models, API up to 4.6x faster |
 | 1b · Mood brain + coach | 7-8 | ✅ mood detection (text + check-in + habits), distress guardrail, progress tracking, coach |
 | 2 · Study brain (PDF chat + quizzes) | 9-10 | ✅ PDF → pgvector search (6 embedders compared), answers cite pages, quizzes feed the models (Claude path built, not yet run live: no API key here) |
-| 3 · UI & personality | 11-13 | 🚧 M8 ✅ four screens (Next.js + Tailwind, mobile first) · M9 ✅ buddy personality (en / 中文 / mixed) · M10 polish + login ⏳ |
+| 3 · UI & personality | 11-13 | ✅ M8 four screens (Next.js + Tailwind, mobile first) · M9 buddy personality (en / 中文 / mixed) · M10 login, streaks, dark mode, the ML explained on screen ("done when a classmate uses it unaided" needs the beta) |
 | 4 · Beta & retrain on our own data | 14+ | ⏳ |
 
 Per-part reports (what works, what doesn't, and why): [`reports/`](reports/README.md).
@@ -154,6 +154,8 @@ cd app && npm install && npm run dev
 The API runs even before step 2-3: it falls back to built-in default model weights, keyword rules for
 chat mood, and keyword search for notes (`NOTES_EMBEDDER=hashing`, no download).
 For PostgreSQL: `docker compose up -d db` and set `DATABASE_URL` (see `.env.example`).
+For classmates: set `AUTH_REQUIRED=true` (every request needs a sign-in token) and a `SIGNUP_CODE`
+(invite code), and put the app behind HTTPS.
 
 ### API in 20 seconds
 
@@ -216,7 +218,7 @@ src/stressbuddies/
   progress.py   weekly progress score + trend test (plateau / decline)
   coach.py      rule-based coach: method + session length, or a break
   events.py     the event-log format shared by the datasets and the API
-tests/          212 tests (data, models, mood, coach, notes, quiz, persona, API, concurrent model loading)
+tests/          226 tests (data, models, mood, coach, notes, quiz, persona, accounts, API, concurrent loading)
 ```
 
 ## Design rules we follow
@@ -232,6 +234,10 @@ tests/          212 tests (data, models, mood, coach, notes, quiz, persona, API,
 - **Every answer about your notes cites its page**; a question the notes don't cover gets "I couldn't
   find this", not an invented answer. Uploaded PDFs are kept only as text, and `DELETE /documents/{id}`
   removes them.
+- **Your data is yours (Phase 3):** one check on every endpoint makes each request about the signed-in
+  user only; passwords are scrypt-hashed and sign-in tokens are stored only as hashes; **Delete my
+  account** removes everything. Every number on screen says where it comes from ("38% chance you've
+  forgotten it, forgetting model").
 
 ## References
 

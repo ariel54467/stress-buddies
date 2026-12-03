@@ -14,12 +14,16 @@ One report per part: **what was built, what works (with evidence), what does not
 | Phase 2 · M6 chat with your notes, M7 quiz generation | [phase2_notes_quiz.md](phase2_notes_quiz.md) | ✅ done: "upload a lecture PDF → chat with citations → get a quiz" (Claude path built, not yet run live) |
 | Phase 3 · M8 core screens | [phase3_m8_screens.md](phase3_m8_screens.md) | ✅ done: Today / Chat / Quiz / Progress (+ Me) in Next.js, mobile first; e2e test in a real browser |
 | Phase 3 · M9 buddy personality | [phase3_m9_persona.md](phase3_m9_persona.md) | ✅ done: one persona prompt file, check-in → session length, praise + nudges from the models, en / 中文 / mixed (Claude's tone not yet tried live) |
+| Phase 3 · M10 polish + login | [phase3_m10_polish.md](phase3_m10_polish.md) | ✅ done: accounts + one guard on every endpoint, streak, error pages, the ML explained on screen; a security bug found and fixed |
 
 **Phase 1 "done when":** *both models beat baselines and are served by FastAPI* → **met.**
 **Phase 1b "done when":** *given a mood and progress state, the coach returns a method, session length or
 break* → **met** (tested for every mood × exam distance × progress trend).
 **Phase 2 "done when":** *upload a lecture PDF → chat with citations → get a quiz* → **met** (API tests on
 SQLite and PostgreSQL + pgvector, notebook 06), in offline mode; the Claude mode needs an API key to try.
+**Phase 3 "done when":** *a classmate uses it without you explaining anything* → **not proven yet**: the
+app guides a new user step by step and the e2e test walks that path (sign up → upload → quiz → chat →
+progress), but only a real classmate can confirm it. That is the first step of Phase 4.
 
 ## The things to know
 
