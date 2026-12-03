@@ -135,7 +135,7 @@ def main() -> int:
 
         # 4. chat: English question -> cited answer; 中文 question on English slides
         page.goto(f"{args.base}/chat")
-        box = page.get_by_placeholder(re.compile("Ask about your notes"))
+        box = page.get_by_placeholder(re.compile("Ask your notes"))
         box.fill("What is slew rate?")
         box.press("Enter")
         expect(page.get_by_role("button", name=re.compile(r"^\[1\] .+ · p\. \d+"))).to_be_visible()

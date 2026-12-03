@@ -150,7 +150,12 @@ export default function TodayPage() {
                 {soon.map((r) => (
                   <li key={r.concept_id} className="flex justify-between gap-3">
                     <span className="truncate">{name(r.concept_id)}</span>
-                    <span className="shrink-0 text-ink-2">{t.today.soonItem(dayLabel(r.next_review_at, new Date(), ui))}</span>
+                    <span className="shrink-0 text-ink-2">
+                      {/* not due yet, so "today" means later today */}
+                      {dayLabel(r.next_review_at, new Date(), ui) === dayLabel(new Date().toISOString(), new Date(), ui)
+                        ? t.today.laterToday
+                        : t.today.soonItem(dayLabel(r.next_review_at, new Date(), ui))}
+                    </span>
                   </li>
                 ))}
               </ul>
