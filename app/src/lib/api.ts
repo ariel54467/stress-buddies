@@ -85,7 +85,8 @@ async function request<T>(
   } catch {
     data = null;
   }
-  if (res.status === 401 && token) {
+  if (res.status === 401 && readSession()) {
+    // (also for a session without a token, e.g. from before accounts existed: it can't work any more)
     // the token expired or was revoked: sign out here; the app shell sends the user to the login screen
     try {
       sessionStorage.setItem(EXPIRED_KEY, "1");

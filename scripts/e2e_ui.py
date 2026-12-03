@@ -290,7 +290,16 @@ def main() -> int:
         page.get_by_label("Password").fill(password)
         page.get_by_role("button", name="Log in").last.click()
         page.wait_for_url(re.compile(r"/$"))
-        run.step("expired session -> login screen says so; wrong password is caught")
+        # a session from before accounts existed (no token) can't work with AUTH_REQUIRED: back to login too
+        page.evaluate("""() => localStorage.setItem('sb.session', JSON.stringify({userId: 'old-name', name: 'Old'}))""")
+        page.goto(f"{args.base}/progress")
+        page.wait_for_url(re.compile(r"/welcome"))
+        page.get_by_role("tab", name="Log in").click()
+        page.get_by_label("Username").fill(username)
+        page.get_by_label("Password").fill(password)
+        page.get_by_role("button", name="Log in").last.click()
+        page.wait_for_url(re.compile(r"/$"))
+        run.step("expired session -> login screen says so; wrong password is caught; old token-less session too")
 
         # 11. delete the account: everything goes, the login no longer works
         page.goto(f"{args.base}/me")
