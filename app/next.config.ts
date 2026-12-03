@@ -7,6 +7,12 @@ const API_URL = (process.env.API_URL ?? "http://127.0.0.1:8000").replace(/\/$/, 
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    // Next.js buffers every request it proxies, 10 MB by default: bigger PDF uploads hung for 30 s and then
+    // failed (fix/upload-size-proxy). The API takes up to MAX_UPLOAD_MB = 30 MB; 32 MB leaves room for the
+    // multipart wrapping.
+    proxyClientMaxBodySize: "32mb",
+  },
   turbopack: {
     rules: {
       "*.css": {

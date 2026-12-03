@@ -1,13 +1,16 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { api } from "@/lib/api";
+import { ApiError, api } from "@/lib/api";
 import { useT } from "@/lib/i18n";
 import type { DocumentOut } from "@/lib/types";
 import { ErrorNote } from "./ErrorNote";
 import { Button, Spinner } from "./ui";
 
 type Step = "idle" | "reading" | "quiz" | "done";
+
+// the API's MAX_UPLOAD_MB (and next.config.ts proxyClientMaxBodySize): say "too big" before uploading
+export const MAX_UPLOAD_BYTES = 30 * 1024 * 1024;
 
 /** Pick a PDF -> upload (text, chunks, embeddings) -> make its quiz questions right away. */
 export function UploadCard({
@@ -29,6 +32,11 @@ export function UploadCard({
   async function upload(file: File) {
     setError(null);
     setMsg("");
+    if (file.size > MAX_UPLOAD_BYTES) {
+      setError(new ApiError(413, "too big"));
+      if (fileRef.current) fileRef.current.value = "";
+      return;
+    }
     setStep("reading");
     try {
       const doc = await api.upload(userId, file, course.trim() || undefined);
