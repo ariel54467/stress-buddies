@@ -46,7 +46,7 @@ itself), a contextual bandit later. **Progress tracking** gives a weekly score a
 | 1 upgrade · faster + more accurate ML | - | ✅ training 13 → 4 min, better served models, API up to 4.6x faster |
 | 1b · Mood brain + coach | 7-8 | ✅ mood detection (text + check-in + habits), distress guardrail, progress tracking, coach |
 | 2 · Study brain (PDF chat + quizzes) | 9-10 | ✅ PDF → pgvector search (6 embedders compared), answers cite pages, quizzes feed the models (Claude path built, not yet run live: no API key here) |
-| 3 · UI & personality | 11-13 | ⏳ next |
+| 3 · UI & personality | 11-13 | 🚧 M8 ✅ four screens (Next.js + Tailwind, mobile first) · M9 buddy personality ⏳ · M10 polish + login ⏳ |
 | 4 · Beta & retrain on our own data | 14+ | ⏳ |
 
 Per-part reports (what works, what doesn't, and why): [`reports/`](reports/README.md).
@@ -140,6 +140,9 @@ uv run --with pgserver python scripts/test_postgres.py     # same API tests on a
 
 # 5. run the API, then open http://127.0.0.1:8000/docs
 uv run uvicorn api.main:app --reload
+
+# 6. the app (Node.js 20+): http://localhost:3000, or the "Network" address on your phone (same Wi-Fi)
+cd app && npm install && npm run dev
 ```
 
 The API runs even before step 2-3: it falls back to built-in default model weights, keyword rules for
@@ -185,7 +188,8 @@ curl -X DELETE "localhost:8000/documents/1?user_id=student-1"
 ```
 api/            FastAPI service: endpoints, database (answer events, mood, documents + pgvector chunks,
                 quizzes), SQL schema
-app/            front end (Phase 3)
+app/            the web app (Phase 3): Next.js + Tailwind, screens Today / Chat / Quiz / Progress / Me
+                (see app/README.md)
 data/           raw + processed datasets (not in git; see data/README.md); samples/ = 3 demo lecture PDFs
 docs/           reading notes: HLR, BKT, DKT, FSRS in plain words
 models/         trained models (small ones in git; see models/README.md)
@@ -193,6 +197,7 @@ notebooks/      01 EDA · 02 forgetting model · 03 knowledge tracing · 04 API 
                 · 06 notes chat + quiz
 reports/        per-part reports, results tables, figures
 scripts/        download / prepare / train (forgetting, tracing, mood) / eval_retrieval / test_postgres
+                / e2e_ui (drives the app in a phone-sized browser)
 src/stressbuddies/
   data/         dataset download + preprocessing (leak-free features, splits)
   forgetting/   baselines, HLR, LightGBM/XGBoost, MLP, scheduler, served-model loader
@@ -203,7 +208,7 @@ src/stressbuddies/
   progress.py   weekly progress score + trend test (plateau / decline)
   coach.py      rule-based coach: method + session length, or a break
   events.py     the event-log format shared by the datasets and the API
-tests/          180 tests (data, models, mood, coach, notes, quiz, API)
+tests/          182 tests (data, models, mood, coach, notes, quiz, API, concurrent model loading)
 ```
 
 ## Design rules we follow

@@ -12,6 +12,7 @@ One report per part: **what was built, what works (with evidence), what does not
 | Phase 1 upgrade · faster + more accurate ML | [phase1_upgrade.md](phase1_upgrade.md) | ✅ done: training 13.3 → 3.6 min, better served models, faster API |
 | Phase 1b · M5b mood, M5c progress, M5d coach | [phase1b_mood_coach.md](phase1b_mood_coach.md) | ✅ done: "given a mood and progress state, the coach returns a method, session length or break" |
 | Phase 2 · M6 chat with your notes, M7 quiz generation | [phase2_notes_quiz.md](phase2_notes_quiz.md) | ✅ done: "upload a lecture PDF → chat with citations → get a quiz" (Claude path built, not yet run live) |
+| Phase 3 · M8 core screens | [phase3_m8_screens.md](phase3_m8_screens.md) | ✅ done: Today / Chat / Quiz / Progress (+ Me) in Next.js, mobile first; e2e test in a real browser |
 
 **Phase 1 "done when":** *both models beat baselines and are served by FastAPI* → **met.**
 **Phase 1b "done when":** *given a mood and progress state, the coach returns a method, session length or
