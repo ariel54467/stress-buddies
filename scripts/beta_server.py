@@ -33,12 +33,19 @@ CONTACTS_MAX_AGE_DAYS = 30
 
 
 def read_env_file(path: Path) -> dict[str, str]:
+    """KEY=value lines; quotes kept literal inside, ` # comment` after an unquoted value dropped."""
     out = {}
     if path.exists():
         for line in path.read_text(encoding="utf-8").splitlines():
             m = re.match(r"^\s*([A-Z_][A-Z0-9_]*)\s*=\s*(.*?)\s*$", line)
-            if m and not line.lstrip().startswith("#"):
-                out[m[1]] = m[2].strip("'\"")
+            if not m or line.lstrip().startswith("#"):
+                continue
+            value = m[2]
+            if value[:1] in ("'", '"') and value[1:].find(value[0]) >= 0:
+                value = value[1:1 + value[1:].find(value[0])]  # 'a # b' -> a # b
+            else:
+                value = re.split(r"\s+#", value, maxsplit=1)[0].strip()  # x  # note -> x (but not url#frag)
+            out[m[1]] = value
     return out
 
 
@@ -87,10 +94,20 @@ def checks(env: dict[str, str], open_signup: bool, tunnel: bool) -> tuple[list[s
     return problems, warnings
 
 
-def build_app() -> None:
+BUILD_INPUTS = ("next.config.ts", "package.json", "package-lock.json", "tsconfig.json")
+
+
+def needs_build() -> bool:
+    """The build is older than the app's sources OR its config (a changed next.config.ts must rebuild)."""
     build_id = APP / ".next" / "BUILD_ID"
-    newest = max((p.stat().st_mtime for p in (APP / "src").rglob("*") if p.is_file()), default=0)
-    if build_id.exists() and build_id.stat().st_mtime > newest:
+    if not build_id.exists():
+        return True
+    files = [p for p in (APP / "src").rglob("*") if p.is_file()] + [APP / f for f in BUILD_INPUTS if (APP / f).exists()]
+    return max((p.stat().st_mtime for p in files), default=0) > build_id.stat().st_mtime
+
+
+def build_app() -> None:
+    if not needs_build():
         return
     print("building the app (next build)...", flush=True)
     subprocess.run(["node", "node_modules/next/dist/bin/next", "build"], cwd=APP, check=True)
