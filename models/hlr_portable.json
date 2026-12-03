@@ -1,0 +1,12 @@
+{
+  "model": "hlr_portable",
+  "weights": {
+    "bias": 6.648035455989697,
+    "sqrt_right": 0.11798688976848248,
+    "sqrt_wrong": -0.8368093178031031
+  },
+  "objective": "logloss",
+  "alpha": 0.01,
+  "l2": 0.0001,
+  "formula": "h = 2^(bias + w_right*sqrt(1+right) + w_wrong*sqrt(1+wrong)); p = 2^(-delta_days/h)"
+}

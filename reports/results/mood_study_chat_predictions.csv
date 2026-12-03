@@ -1,0 +1,61 @@
+﻿text,lang,state,pred: Always 'okay' (majority class),pred: Keyword rules (English + 中文),pred: TF-IDF + logistic regression,pred: Fine-tuned DistilBERT (English),pred: Fine-tuned multilingual MiniLM
+Let's go! I finally understand Laplace transforms 🔥,en,motivated,okay,motivated,okay,okay,okay
+"I'm pumped, gonna finish chapter 3 today",en,motivated,okay,motivated,okay,motivated,motivated
+"Got 9/10 on the quiz, feeling great about signals now",en,motivated,okay,motivated,motivated,motivated,motivated
+Can't wait to try the harder op-amp problems,en,motivated,okay,motivated,motivated,motivated,motivated
+This is actually fun once it clicks!,en,motivated,okay,motivated,motivated,motivated,motivated
+終於搞懂傅立葉轉換了，好開心！,zh,motivated,okay,motivated,okay,okay,motivated
+今天狀態超好，再來十題！,zh,motivated,okay,okay,okay,okay,motivated
+這次小考考得不錯，有信心了,zh,motivated,okay,motivated,okay,okay,motivated
+我想挑戰更難的題目,zh,motivated,okay,motivated,okay,okay,okay
+op-amp 終於會了 超爽 💪,mixed,motivated,okay,motivated,okay,okay,okay
+今天 motivation 滿滿，來讀 circuits,mixed,motivated,okay,motivated,okay,okay,motivated
+Laplace 我可以的 let's go,mixed,motivated,okay,motivated,okay,okay,okay
+What's the next question?,en,okay,okay,okay,okay,okay,okay
+"ok, noted",en,okay,okay,okay,okay,okay,okay
+Can you explain KCL again?,en,okay,okay,okay,okay,okay,okay
+I'm reading the slides for week 5,en,okay,okay,okay,okay,okay,okay
+Studying in the library right now,en,okay,okay,okay,okay,okay,okay
+下一題,zh,okay,okay,okay,okay,okay,okay
+好，我知道了,zh,okay,okay,okay,okay,okay,okay
+可以再講一次戴維寧等效嗎,zh,okay,okay,okay,okay,okay,okay
+我在看第五週的講義,zh,okay,okay,okay,okay,okay,okay
+下一題 please,mixed,okay,okay,okay,okay,okay,okay
+這題的 answer 是 B 嗎,mixed,okay,okay,okay,okay,okay,okay
+ok 我等等再複習 RC circuit,mixed,okay,okay,okay,okay,okay,okay
+"I'm so tired, stayed up until 4am",en,tired,tired,tired,tired,tired,tired
+"brain is fried, can't focus anymore",en,tired,tired,tired,frustrated,tired,frustrated
+So sleepy... maybe one more card,en,tired,tired,tired,tired,tired,tired
+I have zero energy today,en,tired,tired,tired,tired,tired,tired
+"Running on no sleep, everything is blurry",en,tired,tired,tired,tired,tired,tired
+好累喔，今天讀不下去了,zh,tired,tired,tired,tired,tired,tired
+昨天熬夜，現在超想睡,zh,tired,tired,tired,tired,tired,tired
+沒精神，腦袋轉不動,zh,tired,tired,tired,tired,tired,frustrated
+爆肝三天了,zh,tired,tired,tired,tired,tired,tired
+好睏 但 quiz 還沒寫完,mixed,tired,tired,tired,tired,tired,tired
+累死了，signals 明天再說,mixed,tired,tired,tired,tired,tired,tired
+今天 energy 很低 QQ,mixed,tired,okay,okay,okay,okay,okay
+The midterm is in two days and I'm panicking,en,stressed,okay,stressed,okay,stressed,stressed
+I'm so anxious about the signals final,en,stressed,okay,stressed,stressed,stressed,stressed
+"Freaking out, I haven't even started chapter 4",en,stressed,okay,stressed,frustrated,stressed,frustrated
+I'm scared I'm going to fail this course,en,stressed,okay,stressed,stressed,stressed,stressed
+So nervous about tomorrow's exam,en,stressed,okay,stressed,stressed,stressed,stressed
+後天就要考試了，好緊張,zh,stressed,okay,stressed,okay,okay,stressed
+壓力好大，怕被當,zh,stressed,okay,stressed,okay,okay,stressed
+還有好多沒讀完，好焦慮,zh,stressed,okay,stressed,okay,okay,stressed
+明天報告我好怕講不好,zh,stressed,okay,stressed,okay,okay,stressed
+final 快到了 壓力山大,mixed,stressed,okay,stressed,okay,okay,okay
+好緊張 circuits 期中考明天,mixed,stressed,okay,stressed,okay,okay,stressed
+deadline 快到了 我好慌,mixed,stressed,okay,stressed,okay,okay,stressed
+"Ugh, this makes no sense at all",en,frustrated,okay,frustrated,frustrated,frustrated,frustrated
+Why do I keep getting this wrong?? so annoying,en,frustrated,okay,frustrated,frustrated,frustrated,frustrated
+"I don't get Thevenin at all, I'm stuck",en,frustrated,okay,frustrated,frustrated,frustrated,frustrated
+This question is stupid and confusing,en,frustrated,okay,frustrated,frustrated,frustrated,frustrated
+I've redone this three times and it's still wrong,en,frustrated,okay,okay,okay,frustrated,frustrated
+這題到底在寫什麼，好煩,zh,frustrated,okay,frustrated,okay,okay,frustrated
+又錯了，氣死我了,zh,frustrated,okay,frustrated,okay,okay,frustrated
+完全看不懂，卡住了,zh,frustrated,okay,frustrated,okay,okay,frustrated
+為什麼答案跟我算的不一樣啦,zh,frustrated,okay,okay,okay,okay,okay
+這個 Laplace 到底怎麼算 煩死,mixed,frustrated,okay,frustrated,okay,okay,frustrated
+又是 bode plot 搞不懂 ugh,mixed,frustrated,okay,frustrated,frustrated,okay,frustrated
+I'm so done with 這章,mixed,frustrated,okay,frustrated,okay,okay,motivated

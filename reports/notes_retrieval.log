@@ -1,0 +1,96 @@
+02:38:32 corpus: 45 chunks from 3 decks; 138 questions (126 answerable)
+02:38:32 hashing    dense MRR 0.658 | hybrid MRR 0.691 | CPU 0 ms/query
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  91%|█████████▏| 182/199 [00:00<00:00, 1810.47it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1842.04it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3117.81it/s]
+02:38:40 minilm     dense MRR 0.720 | hybrid MRR 0.755 | CPU 9 ms/query
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  84%|████████▍ | 167/199 [00:00<00:00, 1658.31it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1742.40it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3130.11it/s]
+02:38:45 e5-small   dense MRR 0.772 | hybrid MRR 0.763 | CPU 8 ms/query
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  17%|█▋        | 34/199 [00:00<00:00, 334.87it/s]Loading weights:  49%|████▊     | 97/199 [00:00<00:00, 499.18it/s]Loading weights:  81%|████████  | 161/199 [00:00<00:00, 551.19it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 539.57it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  16%|█▌        | 32/199 [00:00<00:00, 314.70it/s]Loading weights:  32%|███▏      | 64/199 [00:00<00:00, 265.10it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 837.12it/s]
+02:38:54 e5-base    dense MRR 0.794 | hybrid MRR 0.763 | CPU 19 ms/query
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights:  57%|█████▋    | 223/391 [00:00<00:00, 2206.38it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 2460.95it/s]
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 15236.14it/s]
+02:39:11 bge-m3     dense MRR 0.907 | hybrid MRR 0.818 | CPU 67 ms/query
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 38/310 [00:00<00:00, 377.87it/s]Loading weights:  25%|██▍       | 76/310 [00:00<00:00, 363.49it/s]Loading weights:  37%|███▋      | 115/310 [00:00<00:00, 373.84it/s]Loading weights:  49%|████▉     | 153/310 [00:00<00:00, 366.61it/s]Loading weights:  62%|██████▏   | 193/310 [00:00<00:00, 375.74it/s]Loading weights:  75%|███████▍  | 231/310 [00:00<00:00, 363.88it/s]Loading weights:  87%|████████▋ | 271/310 [00:00<00:00, 369.51it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 374.09it/s]
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 36/310 [00:00<00:00, 334.98it/s]Loading weights:  24%|██▎       | 73/310 [00:00<00:00, 347.07it/s]Loading weights:  36%|███▋      | 113/310 [00:00<00:00, 360.61it/s]Loading weights:  48%|████▊     | 150/310 [00:00<00:00, 353.64it/s]Loading weights:  60%|██████    | 187/310 [00:00<00:00, 355.06it/s]Loading weights:  73%|███████▎  | 225/310 [00:00<00:00, 353.04it/s]Loading weights:  84%|████████▍ | 261/310 [00:00<00:00, 342.35it/s]Loading weights:  95%|█████████▌| 296/310 [00:00<00:00, 320.55it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 347.43it/s]
+02:39:35 qwen3-0.6b dense MRR 0.935 | hybrid MRR 0.805 | CPU 135 ms/query
+02:39:36 served: qwen3-0.6b (dense); in-notes threshold 0.541 keeps 94% answerable, rejects 67% unanswerable
+02:39:36 with the keyword rescue: keeps 98.4% answerable, rejects 67% unanswerable
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  10%|▉         | 30/310 [00:00<00:00, 292.72it/s]Loading weights:  24%|██▎       | 73/310 [00:00<00:00, 363.97it/s]Loading weights:  35%|███▌      | 110/310 [00:00<00:00, 340.87it/s]Loading weights:  49%|████▉     | 152/310 [00:00<00:00, 357.78it/s]Loading weights:  63%|██████▎   | 194/310 [00:00<00:00, 378.18it/s]Loading weights:  75%|███████▍  | 232/310 [00:00<00:00, 367.77it/s]Loading weights:  87%|████████▋ | 269/310 [00:00<00:00, 367.03it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 373.76it/s]
+02:39:40 findfont: Failed to find font weight semibold for Microsoft JhengHei, now using 700.
+02:39:40 findfont: Failed to find font weight semibold for DejaVu Sans, now using 700.
+                     setup                                                       model  params_m   mode  recall@1  recall@3  recall@5  mrr@10  recall@1_en  recall@1_zh  recall@1_mixed  mrr@10_en  mrr@10_zh  mrr@10_mixed
+           BM25 (keywords)                                                           -         0   bm25     0.611     0.810     0.841   0.709        0.667        0.500           0.667      0.784      0.560         0.785
+             hashing dense                                  hashed keywords (no model)         0  dense     0.540     0.746     0.810   0.658        0.571        0.452           0.595      0.704      0.527         0.744
+   hashing + BM25 (hybrid)                                  hashed keywords (no model)         0 hybrid     0.571     0.778     0.841   0.691        0.619        0.476           0.619      0.758      0.548         0.767
+              minilm dense sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2       118  dense     0.627     0.778     0.849   0.720        0.738        0.452           0.690      0.804      0.583         0.772
+    minilm + BM25 (hybrid) sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2       118 hybrid     0.667     0.810     0.889   0.755        0.738        0.524           0.738      0.816      0.622         0.826
+            e5-small dense                              intfloat/multilingual-e5-small       118  dense     0.714     0.810     0.849   0.772        0.857        0.548           0.738      0.910      0.582         0.824
+  e5-small + BM25 (hybrid)                              intfloat/multilingual-e5-small       118 hybrid     0.690     0.833     0.849   0.763        0.810        0.524           0.738      0.872      0.583         0.835
+             e5-base dense                               intfloat/multilingual-e5-base       278  dense     0.746     0.833     0.849   0.794        0.833        0.571           0.833      0.889      0.612         0.880
+   e5-base + BM25 (hybrid)                               intfloat/multilingual-e5-base       278 hybrid     0.690     0.825     0.857   0.763        0.810        0.500           0.762      0.873      0.566         0.850
+              bge-m3 dense                                                 BAAI/bge-m3       568  dense     0.849     0.944     0.984   0.907        0.929        0.762           0.857      0.949      0.856         0.915
+    bge-m3 + BM25 (hybrid)                                                 BAAI/bge-m3       568 hybrid     0.738     0.865     0.937   0.818        0.810        0.595           0.810      0.873      0.700         0.880
+          qwen3-0.6b dense                                   Qwen/Qwen3-Embedding-0.6B       596  dense     0.897     0.960     0.976   0.935        0.929        0.810           0.952      0.957      0.871         0.976
+qwen3-0.6b + BM25 (hybrid)                                   Qwen/Qwen3-Embedding-0.6B       596 hybrid     0.714     0.881     0.929   0.805        0.810        0.548           0.786      0.875      0.664         0.876
+  embedder  load_s  embed_45_pages_s_auto  cpu_ms_per_query  cpu_s_45_pages
+   hashing    0.00                   0.01              0.10            0.00
+    minilm    5.86                   0.33              9.28            0.60
+  e5-small    1.86                   0.05              8.32            0.75
+   e5-base    2.39                   0.11             18.64            2.60
+    bge-m3    2.56                   0.25             67.38            9.42
+qwen3-0.6b    2.12                   0.65            135.00           15.46
+                                       setup                     model  params_m  mode  recall@1  recall@3  recall@5  mrr@10  recall@1_en  recall@1_zh  recall@1_mixed  mrr@10_en  mrr@10_zh  mrr@10_mixed
+                            qwen3-0.6b dense Qwen/Qwen3-Embedding-0.6B       596 dense     0.897     0.960     0.976   0.935        0.929        0.810           0.952      0.957      0.871         0.976
+qwen3-0.6b dense, without the document title Qwen/Qwen3-Embedding-0.6B       596 dense     0.881     0.960     0.960   0.924        0.905        0.810           0.929      0.940      0.866         0.964
+    qwen3-0.6b dense, navigation pages -0.05 Qwen/Qwen3-Embedding-0.6B       596 dense     0.921     0.968     0.976   0.949        0.929        0.881           0.952      0.960      0.910         0.976
+{
+  "embedder": "qwen3-0.6b",
+  "mode": "dense",
+  "min_similarity": 0.5407,
+  "thresholds": {
+    "hashing": 0.0779,
+    "minilm": 0.3434,
+    "e5-small": 0.8023,
+    "e5-base": 0.791,
+    "bge-m3": 0.4893,
+    "qwen3-0.6b": 0.5407
+  },
+  "navigation_penalty": 0.05,
+  "with_navigation_penalty": {
+    "recall@1": 0.9206,
+    "recall@3": 0.9683,
+    "mrr@10": 0.9487,
+    "recall@1_en": 0.9286,
+    "recall@1_zh": 0.881,
+    "recall@1_mixed": 0.9524
+  },
+  "in_notes_check": {
+    "threshold": 0.5407,
+    "answerable_kept": 0.9444444444444444,
+    "unanswerable_rejected": 0.6666666666666666,
+    "auc_top1_similarity": 0.9292328042328043
+  },
+  "in_notes_check_with_keywords": {
+    "answerable_kept": 0.9841269841269841,
+    "unanswerable_rejected": 0.6666666666666666,
+    "rule": "similarity >= threshold, or >= threshold - 0.1 and the best page contains >= 50% of the question's words"
+  },
+  "metrics": {
+    "recall@1": 0.8968,
+    "recall@3": 0.9603,
+    "recall@5": 0.9762,
+    "mrr@10": 0.9348,
+    "recall@1_en": 0.9286,
+    "recall@1_zh": 0.8095,
+    "recall@1_mixed": 0.9524,
+    "mrr@10_en": 0.9571,
+    "mrr@10_zh": 0.8712,
+    "mrr@10_mixed": 0.9762
+  },
+  "cpu_ms_per_query": 135.0,
+  "evaluated_at": "2026-12-01T18:39:39.908192+00:00",
+  "test_set": "126 answerable + 12 unanswerable questions on the 3 sample decks (retrieval_check.csv)"
+}
+02:39:41 done in 1.2 min

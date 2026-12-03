@@ -1,0 +1,100 @@
+[20:12:14] strict (1 row per answer): train 197,555 / val 28,039 / test 57,511 answers
+  epoch  1  train BCE 0.6189  val AUC 0.7073
+  epoch  2  train BCE 0.5659  val AUC 0.7339
+  epoch  3  train BCE 0.5535  val AUC 0.7435
+  epoch  4  train BCE 0.5459  val AUC 0.7474
+  epoch  5  train BCE 0.5419  val AUC 0.7510
+  epoch  6  train BCE 0.5374  val AUC 0.7534
+  epoch  7  train BCE 0.5328  val AUC 0.7550
+  epoch  8  train BCE 0.5299  val AUC 0.7559
+  epoch  9  train BCE 0.5270  val AUC 0.7558
+  epoch 10  train BCE 0.5234  val AUC 0.7578
+  epoch 11  train BCE 0.5202  val AUC 0.7557
+  epoch 12  train BCE 0.5174  val AUC 0.7583
+  epoch 13  train BCE 0.5157  val AUC 0.7569
+  epoch 14  train BCE 0.5134  val AUC 0.7561
+  epoch 15  train BCE 0.5109  val AUC 0.7546
+  epoch 16  train BCE 0.5095  val AUC 0.7549
+  epoch 17  train BCE 0.5056  val AUC 0.7552
+  epoch  1  train BCE 0.5898  val AUC 0.7327
+  epoch  2  train BCE 0.5508  val AUC 0.7499
+  epoch  3  train BCE 0.5388  val AUC 0.7564
+  epoch  4  train BCE 0.5317  val AUC 0.7565
+  epoch  5  train BCE 0.5267  val AUC 0.7617
+  epoch  6  train BCE 0.5214  val AUC 0.7612
+  epoch  7  train BCE 0.5164  val AUC 0.7587
+  epoch  8  train BCE 0.5126  val AUC 0.7613
+  epoch  9  train BCE 0.5076  val AUC 0.7603
+  epoch 10  train BCE 0.5015  val AUC 0.7595
+[20:12:58]   personal start picked on val: b_user=3.0 b_item=4.0 cap=0.85 (val AUC 0.7104)
+[20:12:58]   DKT (LSTM, Phase 1 config)   AUC 0.7533  ACC 0.7322  RMSE 0.4253
+[20:12:58]   DKT (bigger LSTM + response time) AUC 0.7548  ACC 0.7357  RMSE 0.4239
+[20:12:58]   Concept average (baseline)   AUC 0.6321  ACC 0.6743  RMSE 0.4599
+[20:12:58]   PFA (logistic regression)    AUC 0.7052  ACC 0.7072  RMSE 0.4431
+[20:12:58]   BKT (ours, EM)               AUC 0.7143  ACC 0.7143  RMSE 0.4385
+[20:12:58]   BKT, classic bounds (slip <= 0.1) AUC 0.7065  ACC 0.7056  RMSE 0.4457
+[20:12:58]   BKT, every concept new: same start for everyone AUC 0.6781  ACC 0.6952  RMSE 0.4535
+[20:12:58]   BKT, every concept new: personal start (served) AUC 0.7041  ACC 0.7128  RMSE 0.4458
+[20:12:59] expanded (multi-skill rows duplicated): train 236,117 / val 33,248 / test 68,636 answers
+  epoch  1  train BCE 0.5978  val AUC 0.7693
+  epoch  2  train BCE 0.5081  val AUC 0.8037
+  epoch  3  train BCE 0.4809  val AUC 0.8112
+  epoch  4  train BCE 0.4704  val AUC 0.8141
+  epoch  5  train BCE 0.4637  val AUC 0.8184
+  epoch  6  train BCE 0.4592  val AUC 0.8186
+  epoch  7  train BCE 0.4559  val AUC 0.8204
+  epoch  8  train BCE 0.4528  val AUC 0.8210
+  epoch  9  train BCE 0.4505  val AUC 0.8228
+  epoch 10  train BCE 0.4479  val AUC 0.8236
+  epoch 11  train BCE 0.4451  val AUC 0.8240
+  epoch 12  train BCE 0.4443  val AUC 0.8247
+  epoch 13  train BCE 0.4421  val AUC 0.8237
+  epoch 14  train BCE 0.4400  val AUC 0.8253
+  epoch 15  train BCE 0.4376  val AUC 0.8249
+  epoch 16  train BCE 0.4350  val AUC 0.8250
+  epoch 17  train BCE 0.4335  val AUC 0.8247
+  epoch 18  train BCE 0.4316  val AUC 0.8237
+  epoch 19  train BCE 0.4300  val AUC 0.8237
+  epoch  1  train BCE 0.5528  val AUC 0.8046
+  epoch  2  train BCE 0.4754  val AUC 0.8179
+  epoch  3  train BCE 0.4616  val AUC 0.8196
+  epoch  4  train BCE 0.4539  val AUC 0.8216
+  epoch  5  train BCE 0.4490  val AUC 0.8248
+  epoch  6  train BCE 0.4449  val AUC 0.8234
+  epoch  7  train BCE 0.4410  val AUC 0.8255
+  epoch  8  train BCE 0.4382  val AUC 0.8249
+  epoch  9  train BCE 0.4337  val AUC 0.8274
+  epoch 10  train BCE 0.4301  val AUC 0.8265
+  epoch 11  train BCE 0.4263  val AUC 0.8260
+  epoch 12  train BCE 0.4226  val AUC 0.8253
+  epoch 13  train BCE 0.4188  val AUC 0.8255
+  epoch 14  train BCE 0.4151  val AUC 0.8255
+[20:13:41]   personal start picked on val: b_user=3.0 b_item=4.0 cap=0.85 (val AUC 0.7115)
+[20:13:41]   DKT (LSTM, Phase 1 config)   AUC 0.8236  ACC 0.7747  RMSE 0.3910
+[20:13:41]   DKT (bigger LSTM + response time) AUC 0.8272  ACC 0.7773  RMSE 0.3890
+[20:13:41]   Concept average (baseline)   AUC 0.6249  ACC 0.6639  RMSE 0.4634
+[20:13:41]   PFA (logistic regression)    AUC 0.6992  ACC 0.7026  RMSE 0.4459
+[20:13:41]   BKT (ours, EM)               AUC 0.7079  ACC 0.7106  RMSE 0.4413
+[20:13:41]   BKT, classic bounds (slip <= 0.1) AUC 0.7024  ACC 0.7012  RMSE 0.4491
+[20:13:41]   BKT, every concept new: same start for everyone AUC 0.6837  ACC 0.6911  RMSE 0.4548
+[20:13:41]   BKT, every concept new: personal start (served) AUC 0.7052  ACC 0.7093  RMSE 0.4485
+
+| Data | Model | AUC (higher=better) | Accuracy | RMSE | Log-loss | Train time (s) |
+|---|---|---|---|---|---|---|
+| strict (1 row per answer) | DKT (LSTM, Phase 1 config) | 0.7533 | 0.7322 | 0.4253 | 0.5404 | 11 |
+| strict (1 row per answer) | DKT (bigger LSTM + response time) | **0.7548** | 0.7357 | 0.4239 | 0.5374 | 13 |
+| strict (1 row per answer) | Concept average (baseline) | 0.6321 | 0.6743 | 0.4599 | 0.6117 | 0 |
+| strict (1 row per answer) | PFA (logistic regression) | 0.7052 | 0.7072 | 0.4431 | 0.5832 | 8 |
+| strict (1 row per answer) | BKT (ours, EM) | 0.7143 | 0.7143 | 0.4385 | 0.5683 | 4 |
+| strict (1 row per answer) | BKT, classic bounds (slip <= 0.1) | 0.7065 | 0.7056 | 0.4457 | 0.5890 | 2 |
+| strict (1 row per answer) | BKT, every concept new: same start for everyone | 0.6781 | 0.6952 | 0.4535 | 0.6058 | 0 |
+| strict (1 row per answer) | BKT, every concept new: personal start (served) | 0.7041 | 0.7128 | 0.4458 | 0.5911 | 6 |
+| expanded (multi-skill rows duplicated) | DKT (LSTM, Phase 1 config) | 0.8236 | 0.7747 | 0.3910 | 0.4580 | 8 |
+| expanded (multi-skill rows duplicated) | DKT (bigger LSTM + response time) | **0.8272** | 0.7773 | 0.3890 | 0.4540 | 15 |
+| expanded (multi-skill rows duplicated) | Concept average (baseline) | 0.6249 | 0.6639 | 0.4634 | 0.6191 | 0 |
+| expanded (multi-skill rows duplicated) | PFA (logistic regression) | 0.6992 | 0.7026 | 0.4459 | 0.5878 | 7 |
+| expanded (multi-skill rows duplicated) | BKT (ours, EM) | 0.7079 | 0.7106 | 0.4413 | 0.5742 | 4 |
+| expanded (multi-skill rows duplicated) | BKT, classic bounds (slip <= 0.1) | 0.7024 | 0.7012 | 0.4491 | 0.5970 | 2 |
+| expanded (multi-skill rows duplicated) | BKT, every concept new: same start for everyone | 0.6837 | 0.6911 | 0.4548 | 0.6092 | 0 |
+| expanded (multi-skill rows duplicated) | BKT, every concept new: personal start (served) | 0.7052 | 0.7093 | 0.4485 | 0.5974 | 5 |
+total seconds: 91

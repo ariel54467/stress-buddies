@@ -1,0 +1,1 @@
+"""Stress Buddies FastAPI service."""

@@ -1,0 +1,1933 @@
+setup,id,lang,answerable,rank,top_page,top_similarity
+BM25 (keywords),l01,en,True,3.0,laplace:4,
+BM25 (keywords),l01,zh,True,1.0,laplace:3,
+BM25 (keywords),l01,mixed,True,3.0,laplace:4,
+BM25 (keywords),l02,en,True,1.0,laplace:4,
+BM25 (keywords),l02,zh,True,4.0,laplace:1,
+BM25 (keywords),l02,mixed,True,1.0,laplace:4,
+BM25 (keywords),l03,en,True,1.0,laplace:5,
+BM25 (keywords),l03,zh,True,1.0,laplace:5,
+BM25 (keywords),l03,mixed,True,2.0,laplace:6,
+BM25 (keywords),l04,en,True,1.0,laplace:5,
+BM25 (keywords),l04,zh,True,1.0,laplace:5,
+BM25 (keywords),l04,mixed,True,1.0,laplace:5,
+BM25 (keywords),l05,en,True,1.0,laplace:6,
+BM25 (keywords),l05,zh,True,1.0,laplace:6,
+BM25 (keywords),l05,mixed,True,1.0,laplace:6,
+BM25 (keywords),l06,en,True,7.0,laplace:4,
+BM25 (keywords),l06,zh,True,4.0,laplace:1,
+BM25 (keywords),l06,mixed,True,2.0,laplace:3,
+BM25 (keywords),l07,en,True,1.0,laplace:8,
+BM25 (keywords),l07,zh,True,1.0,laplace:8,
+BM25 (keywords),l07,mixed,True,1.0,laplace:8,
+BM25 (keywords),l08,en,True,1.0,laplace:9,
+BM25 (keywords),l08,zh,True,1.0,laplace:9,
+BM25 (keywords),l08,mixed,True,1.0,laplace:9,
+BM25 (keywords),l09,en,True,1.0,laplace:10,
+BM25 (keywords),l09,zh,True,1.0,laplace:10,
+BM25 (keywords),l09,mixed,True,1.0,laplace:10,
+BM25 (keywords),l10,en,True,3.0,laplace:16,
+BM25 (keywords),l10,zh,True,4.0,laplace:2,
+BM25 (keywords),l10,mixed,True,3.0,laplace:16,
+BM25 (keywords),l11,en,True,1.0,laplace:12,
+BM25 (keywords),l11,zh,True,2.0,laplace:3,
+BM25 (keywords),l11,mixed,True,1.0,laplace:12,
+BM25 (keywords),l12,en,True,1.0,laplace:13,
+BM25 (keywords),l12,zh,True,1.0,laplace:13,
+BM25 (keywords),l12,mixed,True,1.0,laplace:13,
+BM25 (keywords),l13,en,True,1.0,laplace:14,
+BM25 (keywords),l13,zh,True,1.0,laplace:14,
+BM25 (keywords),l13,mixed,True,1.0,laplace:14,
+BM25 (keywords),l14,en,True,1.0,laplace:14,
+BM25 (keywords),l14,zh,True,1.0,laplace:14,
+BM25 (keywords),l14,mixed,True,1.0,laplace:14,
+BM25 (keywords),o01,en,True,2.0,opamp:2,
+BM25 (keywords),o01,zh,True,,laplace:1,
+BM25 (keywords),o01,mixed,True,2.0,opamp:2,
+BM25 (keywords),o02,en,True,1.0,opamp:4,
+BM25 (keywords),o02,zh,True,,laplace:1,
+BM25 (keywords),o02,mixed,True,1.0,opamp:4,
+BM25 (keywords),o03,en,True,3.0,opamp:6,
+BM25 (keywords),o03,zh,True,,laplace:1,
+BM25 (keywords),o03,mixed,True,3.0,opamp:6,
+BM25 (keywords),o04,en,True,2.0,opamp:2,
+BM25 (keywords),o04,zh,True,,laplace:1,
+BM25 (keywords),o04,mixed,True,3.0,opamp:2,
+BM25 (keywords),o05,en,True,2.0,opamp:15,
+BM25 (keywords),o05,zh,True,,laplace:10,
+BM25 (keywords),o05,mixed,True,2.0,opamp:15,
+BM25 (keywords),o06,en,True,2.0,opamp:2,
+BM25 (keywords),o06,zh,True,,laplace:1,
+BM25 (keywords),o06,mixed,True,2.0,opamp:2,
+BM25 (keywords),o07,en,True,1.0,opamp:9,
+BM25 (keywords),o07,zh,True,,laplace:1,
+BM25 (keywords),o07,mixed,True,1.0,opamp:9,
+BM25 (keywords),o08,en,True,6.0,opamp:2,
+BM25 (keywords),o08,zh,True,,laplace:9,
+BM25 (keywords),o08,mixed,True,6.0,opamp:2,
+BM25 (keywords),o09,en,True,2.0,opamp:15,
+BM25 (keywords),o09,zh,True,,laplace:9,
+BM25 (keywords),o09,mixed,True,1.0,opamp:10,
+BM25 (keywords),o10,en,True,2.0,opamp:12,
+BM25 (keywords),o10,zh,True,,laplace:1,
+BM25 (keywords),o10,mixed,True,3.0,opamp:12,
+BM25 (keywords),o11,en,True,1.0,opamp:12,
+BM25 (keywords),o11,zh,True,1.0,opamp:12,
+BM25 (keywords),o11,mixed,True,1.0,opamp:12,
+BM25 (keywords),o12,en,True,1.0,opamp:13,
+BM25 (keywords),o12,zh,True,,laplace:1,
+BM25 (keywords),o12,mixed,True,1.0,opamp:13,
+BM25 (keywords),o13,en,True,1.0,opamp:14,
+BM25 (keywords),o13,zh,True,,laplace:1,
+BM25 (keywords),o13,mixed,True,1.0,opamp:14,
+BM25 (keywords),o14,en,True,1.0,opamp:14,
+BM25 (keywords),o14,zh,True,,laplace:1,
+BM25 (keywords),o14,mixed,True,1.0,opamp:14,
+BM25 (keywords),h01,en,True,1.0,hashing:3,
+BM25 (keywords),h01,zh,True,1.0,hashing:3,
+BM25 (keywords),h01,mixed,True,1.0,hashing:3,
+BM25 (keywords),h02,en,True,1.0,hashing:4,
+BM25 (keywords),h02,zh,True,1.0,hashing:4,
+BM25 (keywords),h02,mixed,True,1.0,hashing:4,
+BM25 (keywords),h03,en,True,1.0,hashing:4,
+BM25 (keywords),h03,zh,True,1.0,hashing:4,
+BM25 (keywords),h03,mixed,True,1.0,hashing:4,
+BM25 (keywords),h04,en,True,1.0,hashing:5,
+BM25 (keywords),h04,zh,True,1.0,hashing:5,
+BM25 (keywords),h04,mixed,True,1.0,hashing:5,
+BM25 (keywords),h05,en,True,2.0,hashing:13,
+BM25 (keywords),h05,zh,True,1.0,hashing:6,
+BM25 (keywords),h05,mixed,True,1.0,hashing:6,
+BM25 (keywords),h06,en,True,1.0,hashing:7,
+BM25 (keywords),h06,zh,True,3.0,hashing:2,
+BM25 (keywords),h06,mixed,True,2.0,hashing:6,
+BM25 (keywords),h07,en,True,1.0,hashing:8,
+BM25 (keywords),h07,zh,True,1.0,hashing:8,
+BM25 (keywords),h07,mixed,True,1.0,hashing:8,
+BM25 (keywords),h08,en,True,1.0,hashing:8,
+BM25 (keywords),h08,zh,True,3.0,hashing:13,
+BM25 (keywords),h08,mixed,True,1.0,hashing:8,
+BM25 (keywords),h09,en,True,10.0,hashing:3,
+BM25 (keywords),h09,zh,True,4.0,hashing:10,
+BM25 (keywords),h09,mixed,True,,hashing:8,
+BM25 (keywords),h10,en,True,1.0,hashing:10,
+BM25 (keywords),h10,zh,True,1.0,hashing:10,
+BM25 (keywords),h10,mixed,True,1.0,hashing:10,
+BM25 (keywords),h11,en,True,1.0,hashing:11,
+BM25 (keywords),h11,zh,True,1.0,hashing:11,
+BM25 (keywords),h11,mixed,True,1.0,hashing:11,
+BM25 (keywords),h12,en,True,1.0,hashing:12,
+BM25 (keywords),h12,zh,True,3.0,hashing:2,
+BM25 (keywords),h12,mixed,True,1.0,hashing:12,
+BM25 (keywords),h13,en,True,1.0,hashing:13,
+BM25 (keywords),h13,zh,True,1.0,hashing:13,
+BM25 (keywords),h13,mixed,True,1.0,hashing:13,
+BM25 (keywords),h14,en,True,,hashing:3,
+BM25 (keywords),h14,zh,True,1.0,hashing:14,
+BM25 (keywords),h14,mixed,True,8.0,hashing:3,
+BM25 (keywords),n01,en,False,,laplace:1,
+BM25 (keywords),n01,zh,False,,hashing:15,
+BM25 (keywords),n02,en,False,,opamp:10,
+BM25 (keywords),n02,zh,False,,laplace:1,
+BM25 (keywords),n03,en,False,,laplace:8,
+BM25 (keywords),n03,zh,False,,hashing:14,
+BM25 (keywords),n04,en,False,,opamp:7,
+BM25 (keywords),n04,zh,False,,laplace:1,
+BM25 (keywords),n05,en,False,,laplace:8,
+BM25 (keywords),n05,zh,False,,laplace:3,
+BM25 (keywords),n06,en,False,,laplace:12,
+BM25 (keywords),n06,zh,False,,hashing:4,
+hashing dense,l01,en,True,3.0,laplace:4,0.28034108877182007
+hashing dense,l01,zh,True,1.0,laplace:3,0.2916412353515625
+hashing dense,l01,mixed,True,2.0,laplace:4,0.24991418421268463
+hashing dense,l02,en,True,1.0,laplace:4,0.37283873558044434
+hashing dense,l02,zh,True,4.0,laplace:2,0.28360867500305176
+hashing dense,l02,mixed,True,1.0,laplace:4,0.3044215440750122
+hashing dense,l03,en,True,1.0,laplace:5,0.18750795722007751
+hashing dense,l03,zh,True,1.0,laplace:5,0.21232661604881287
+hashing dense,l03,mixed,True,2.0,laplace:6,0.3517879843711853
+hashing dense,l04,en,True,1.0,laplace:5,0.3730190098285675
+hashing dense,l04,zh,True,1.0,laplace:5,0.28893929719924927
+hashing dense,l04,mixed,True,1.0,laplace:5,0.3453484773635864
+hashing dense,l05,en,True,1.0,laplace:6,0.3270140588283539
+hashing dense,l05,zh,True,1.0,laplace:6,0.17721426486968994
+hashing dense,l05,mixed,True,1.0,laplace:6,0.3781714141368866
+hashing dense,l06,en,True,,laplace:4,0.23932351171970367
+hashing dense,l06,zh,True,6.0,laplace:2,0.26088207960128784
+hashing dense,l06,mixed,True,1.0,laplace:7,0.1839355230331421
+hashing dense,l07,en,True,1.0,laplace:8,0.3545756936073303
+hashing dense,l07,zh,True,1.0,laplace:8,0.19334080815315247
+hashing dense,l07,mixed,True,1.0,laplace:8,0.28021425008773804
+hashing dense,l08,en,True,1.0,laplace:9,0.20547698438167572
+hashing dense,l08,zh,True,4.0,hashing:13,0.04847485572099686
+hashing dense,l08,mixed,True,1.0,laplace:9,0.08247826993465424
+hashing dense,l09,en,True,1.0,laplace:10,0.40818139910697937
+hashing dense,l09,zh,True,1.0,laplace:10,0.13803358376026154
+hashing dense,l09,mixed,True,1.0,laplace:10,0.3082665205001831
+hashing dense,l10,en,True,3.0,laplace:16,0.35907047986984253
+hashing dense,l10,zh,True,4.0,laplace:2,0.2952767014503479
+hashing dense,l10,mixed,True,3.0,laplace:2,0.22183875739574432
+hashing dense,l11,en,True,1.0,laplace:12,0.2549554109573364
+hashing dense,l11,zh,True,1.0,laplace:12,0.12093596160411835
+hashing dense,l11,mixed,True,1.0,laplace:12,0.22803905606269836
+hashing dense,l12,en,True,1.0,laplace:13,0.4760526418685913
+hashing dense,l12,zh,True,1.0,laplace:13,0.15861082077026367
+hashing dense,l12,mixed,True,1.0,laplace:13,0.30108213424682617
+hashing dense,l13,en,True,1.0,laplace:14,0.316228449344635
+hashing dense,l13,zh,True,1.0,laplace:14,0.1732054352760315
+hashing dense,l13,mixed,True,1.0,laplace:14,0.22360727190971375
+hashing dense,l14,en,True,1.0,laplace:14,0.4372249245643616
+hashing dense,l14,zh,True,1.0,laplace:14,0.28165584802627563
+hashing dense,l14,mixed,True,1.0,laplace:14,0.3824257254600525
+hashing dense,o01,en,True,2.0,opamp:2,0.31424644589424133
+hashing dense,o01,zh,True,,opamp:9,0.04490823671221733
+hashing dense,o01,mixed,True,2.0,opamp:2,0.2810705900192261
+hashing dense,o02,en,True,1.0,opamp:4,0.33008939027786255
+hashing dense,o02,zh,True,7.0,opamp:3,0.15128934383392334
+hashing dense,o02,mixed,True,1.0,opamp:4,0.33008939027786255
+hashing dense,o03,en,True,5.0,opamp:2,0.4640779495239258
+hashing dense,o03,zh,True,,opamp:14,0.08281488716602325
+hashing dense,o03,mixed,True,5.0,opamp:2,0.35947322845458984
+hashing dense,o04,en,True,4.0,opamp:2,0.5408360958099365
+hashing dense,o04,zh,True,,opamp:14,0.0785650983452797
+hashing dense,o04,mixed,True,2.0,opamp:2,0.34257131814956665
+hashing dense,o05,en,True,2.0,opamp:15,0.31910979747772217
+hashing dense,o05,zh,True,,hashing:12,0.12280481308698654
+hashing dense,o05,mixed,True,4.0,opamp:15,0.2862812876701355
+hashing dense,o06,en,True,2.0,opamp:2,0.30365216732025146
+hashing dense,o06,zh,True,,laplace:1,0.0
+hashing dense,o06,mixed,True,2.0,opamp:2,0.19878700375556946
+hashing dense,o07,en,True,2.0,laplace:11,0.202847421169281
+hashing dense,o07,zh,True,,opamp:10,0.049975406378507614
+hashing dense,o07,mixed,True,1.0,opamp:9,0.11254209280014038
+hashing dense,o08,en,True,6.0,opamp:3,0.29634976387023926
+hashing dense,o08,zh,True,,laplace:12,0.1352105289697647
+hashing dense,o08,mixed,True,6.0,opamp:3,0.2650632858276367
+hashing dense,o09,en,True,3.0,opamp:15,0.16073249280452728
+hashing dense,o09,zh,True,,laplace:9,0.13061432540416718
+hashing dense,o09,mixed,True,1.0,opamp:10,0.1733192652463913
+hashing dense,o10,en,True,2.0,opamp:12,0.43154317140579224
+hashing dense,o10,zh,True,,opamp:13,0.07140675187110901
+hashing dense,o10,mixed,True,2.0,opamp:12,0.36789220571517944
+hashing dense,o11,en,True,1.0,opamp:12,0.5268734097480774
+hashing dense,o11,zh,True,3.0,opamp:11,0.14946794509887695
+hashing dense,o11,mixed,True,1.0,opamp:12,0.4731285572052002
+hashing dense,o12,en,True,1.0,opamp:13,0.4437018036842346
+hashing dense,o12,zh,True,,hashing:14,0.07765768468379974
+hashing dense,o12,mixed,True,1.0,opamp:13,0.4437018036842346
+hashing dense,o13,en,True,1.0,opamp:14,0.400552362203598
+hashing dense,o13,zh,True,,laplace:12,0.1561276763677597
+hashing dense,o13,mixed,True,1.0,opamp:14,0.400552362203598
+hashing dense,o14,en,True,1.0,opamp:14,0.5273095965385437
+hashing dense,o14,zh,True,,opamp:8,0.07236604392528534
+hashing dense,o14,mixed,True,1.0,opamp:14,0.1834348738193512
+hashing dense,h01,en,True,1.0,hashing:3,0.21870099008083344
+hashing dense,h01,zh,True,1.0,hashing:3,0.2935033142566681
+hashing dense,h01,mixed,True,1.0,hashing:3,0.24451513588428497
+hashing dense,h02,en,True,1.0,hashing:4,0.11944026499986649
+hashing dense,h02,zh,True,1.0,hashing:4,0.2854592502117157
+hashing dense,h02,mixed,True,1.0,hashing:4,0.14628386497497559
+hashing dense,h03,en,True,1.0,hashing:4,0.2738145589828491
+hashing dense,h03,zh,True,1.0,hashing:4,0.2449072003364563
+hashing dense,h03,mixed,True,1.0,hashing:4,0.1936161369085312
+hashing dense,h04,en,True,1.0,hashing:5,0.18634282052516937
+hashing dense,h04,zh,True,1.0,hashing:5,0.31408455967903137
+hashing dense,h04,mixed,True,1.0,hashing:5,0.22146858274936676
+hashing dense,h05,en,True,3.0,laplace:6,0.08860713243484497
+hashing dense,h05,zh,True,1.0,hashing:6,0.37026506662368774
+hashing dense,h05,mixed,True,1.0,hashing:6,0.0976027399301529
+hashing dense,h06,en,True,1.0,hashing:7,0.17208629846572876
+hashing dense,h06,zh,True,2.0,hashing:2,0.17176248133182526
+hashing dense,h06,mixed,True,2.0,hashing:6,0.21416455507278442
+hashing dense,h07,en,True,1.0,hashing:8,0.2508437931537628
+hashing dense,h07,zh,True,1.0,hashing:8,0.2642688453197479
+hashing dense,h07,mixed,True,1.0,hashing:8,0.22436150908470154
+hashing dense,h08,en,True,1.0,hashing:8,0.14202281832695007
+hashing dense,h08,zh,True,6.0,hashing:13,0.2179183065891266
+hashing dense,h08,mixed,True,1.0,hashing:8,0.11596114188432693
+hashing dense,h09,en,True,,hashing:3,0.18338635563850403
+hashing dense,h09,zh,True,3.0,hashing:15,0.20132066309452057
+hashing dense,h09,mixed,True,,opamp:3,0.15128934383392334
+hashing dense,h10,en,True,2.0,opamp:7,0.17818573117256165
+hashing dense,h10,zh,True,1.0,hashing:10,0.269063264131546
+hashing dense,h10,mixed,True,2.0,opamp:7,0.12599633634090424
+hashing dense,h11,en,True,2.0,hashing:14,0.24440057575702667
+hashing dense,h11,zh,True,2.0,hashing:14,0.30521243810653687
+hashing dense,h11,mixed,True,2.0,hashing:14,0.36850249767303467
+hashing dense,h12,en,True,9.0,laplace:13,0.2507857382297516
+hashing dense,h12,zh,True,4.0,hashing:2,0.34100812673568726
+hashing dense,h12,mixed,True,9.0,laplace:13,0.2507857382297516
+hashing dense,h13,en,True,1.0,hashing:13,0.24346858263015747
+hashing dense,h13,zh,True,1.0,hashing:13,0.18774229288101196
+hashing dense,h13,mixed,True,2.0,hashing:15,0.30063799023628235
+hashing dense,h14,en,True,,hashing:3,0.09982288628816605
+hashing dense,h14,zh,True,1.0,hashing:14,0.3104540705680847
+hashing dense,h14,mixed,True,6.0,hashing:3,0.12967373430728912
+hashing dense,n01,en,False,,laplace:14,0.059730444103479385
+hashing dense,n01,zh,False,,hashing:15,0.04026413336396217
+hashing dense,n02,en,False,,opamp:10,0.11881372332572937
+hashing dense,n02,zh,False,,opamp:3,0.08734694123268127
+hashing dense,n03,en,False,,laplace:8,0.11349950730800629
+hashing dense,n03,zh,False,,hashing:14,0.16222162544727325
+hashing dense,n04,en,False,,opamp:9,0.1420123130083084
+hashing dense,n04,zh,False,,hashing:13,0.041980452835559845
+hashing dense,n05,en,False,,laplace:16,0.23501934111118317
+hashing dense,n05,zh,False,,opamp:8,0.13048037886619568
+hashing dense,n06,en,False,,laplace:12,0.05700976401567459
+hashing dense,n06,zh,False,,hashing:3,0.07732247561216354
+hashing + BM25 (hybrid),l01,en,True,3.0,laplace:4,0.28034108877182007
+hashing + BM25 (hybrid),l01,zh,True,1.0,laplace:3,0.2916412353515625
+hashing + BM25 (hybrid),l01,mixed,True,2.0,laplace:4,0.24991418421268463
+hashing + BM25 (hybrid),l02,en,True,1.0,laplace:4,0.37283873558044434
+hashing + BM25 (hybrid),l02,zh,True,4.0,laplace:1,0.28360867500305176
+hashing + BM25 (hybrid),l02,mixed,True,1.0,laplace:4,0.3044215440750122
+hashing + BM25 (hybrid),l03,en,True,1.0,laplace:5,0.18750795722007751
+hashing + BM25 (hybrid),l03,zh,True,1.0,laplace:5,0.21232661604881287
+hashing + BM25 (hybrid),l03,mixed,True,2.0,laplace:6,0.3517879843711853
+hashing + BM25 (hybrid),l04,en,True,1.0,laplace:5,0.3730190098285675
+hashing + BM25 (hybrid),l04,zh,True,1.0,laplace:5,0.28893929719924927
+hashing + BM25 (hybrid),l04,mixed,True,1.0,laplace:5,0.3453484773635864
+hashing + BM25 (hybrid),l05,en,True,1.0,laplace:6,0.3270140588283539
+hashing + BM25 (hybrid),l05,zh,True,1.0,laplace:6,0.17721426486968994
+hashing + BM25 (hybrid),l05,mixed,True,1.0,laplace:6,0.3781714141368866
+hashing + BM25 (hybrid),l06,en,True,7.0,laplace:4,0.23932351171970367
+hashing + BM25 (hybrid),l06,zh,True,4.0,laplace:1,0.26088207960128784
+hashing + BM25 (hybrid),l06,mixed,True,2.0,laplace:3,0.1839355230331421
+hashing + BM25 (hybrid),l07,en,True,1.0,laplace:8,0.3545756936073303
+hashing + BM25 (hybrid),l07,zh,True,1.0,laplace:8,0.19334080815315247
+hashing + BM25 (hybrid),l07,mixed,True,1.0,laplace:8,0.28021425008773804
+hashing + BM25 (hybrid),l08,en,True,1.0,laplace:9,0.20547698438167572
+hashing + BM25 (hybrid),l08,zh,True,1.0,laplace:9,0.04847485572099686
+hashing + BM25 (hybrid),l08,mixed,True,1.0,laplace:9,0.08247826993465424
+hashing + BM25 (hybrid),l09,en,True,1.0,laplace:10,0.40818139910697937
+hashing + BM25 (hybrid),l09,zh,True,1.0,laplace:10,0.13803358376026154
+hashing + BM25 (hybrid),l09,mixed,True,1.0,laplace:10,0.3082665205001831
+hashing + BM25 (hybrid),l10,en,True,3.0,laplace:16,0.35907047986984253
+hashing + BM25 (hybrid),l10,zh,True,4.0,laplace:2,0.2952767014503479
+hashing + BM25 (hybrid),l10,mixed,True,3.0,laplace:2,0.22183875739574432
+hashing + BM25 (hybrid),l11,en,True,1.0,laplace:12,0.2549554109573364
+hashing + BM25 (hybrid),l11,zh,True,2.0,laplace:3,0.12093596160411835
+hashing + BM25 (hybrid),l11,mixed,True,1.0,laplace:12,0.22803905606269836
+hashing + BM25 (hybrid),l12,en,True,1.0,laplace:13,0.4760526418685913
+hashing + BM25 (hybrid),l12,zh,True,1.0,laplace:13,0.15861082077026367
+hashing + BM25 (hybrid),l12,mixed,True,1.0,laplace:13,0.30108213424682617
+hashing + BM25 (hybrid),l13,en,True,1.0,laplace:14,0.316228449344635
+hashing + BM25 (hybrid),l13,zh,True,1.0,laplace:14,0.1732054352760315
+hashing + BM25 (hybrid),l13,mixed,True,1.0,laplace:14,0.22360727190971375
+hashing + BM25 (hybrid),l14,en,True,1.0,laplace:14,0.4372249245643616
+hashing + BM25 (hybrid),l14,zh,True,1.0,laplace:14,0.28165584802627563
+hashing + BM25 (hybrid),l14,mixed,True,1.0,laplace:14,0.3824257254600525
+hashing + BM25 (hybrid),o01,en,True,2.0,opamp:2,0.31424644589424133
+hashing + BM25 (hybrid),o01,zh,True,,laplace:1,0.04490823671221733
+hashing + BM25 (hybrid),o01,mixed,True,2.0,opamp:2,0.2810705900192261
+hashing + BM25 (hybrid),o02,en,True,1.0,opamp:4,0.33008939027786255
+hashing + BM25 (hybrid),o02,zh,True,,laplace:1,0.15128934383392334
+hashing + BM25 (hybrid),o02,mixed,True,1.0,opamp:4,0.33008939027786255
+hashing + BM25 (hybrid),o03,en,True,4.0,opamp:2,0.4640779495239258
+hashing + BM25 (hybrid),o03,zh,True,,laplace:4,0.08281488716602325
+hashing + BM25 (hybrid),o03,mixed,True,4.0,opamp:2,0.35947322845458984
+hashing + BM25 (hybrid),o04,en,True,2.0,opamp:2,0.5408360958099365
+hashing + BM25 (hybrid),o04,zh,True,,laplace:4,0.0785650983452797
+hashing + BM25 (hybrid),o04,mixed,True,2.0,opamp:2,0.34257131814956665
+hashing + BM25 (hybrid),o05,en,True,2.0,opamp:15,0.31910979747772217
+hashing + BM25 (hybrid),o05,zh,True,,hashing:10,0.12280481308698654
+hashing + BM25 (hybrid),o05,mixed,True,2.0,opamp:15,0.2862812876701355
+hashing + BM25 (hybrid),o06,en,True,2.0,opamp:2,0.30365216732025146
+hashing + BM25 (hybrid),o06,zh,True,,laplace:1,0.0
+hashing + BM25 (hybrid),o06,mixed,True,2.0,opamp:2,0.19878700375556946
+hashing + BM25 (hybrid),o07,en,True,1.0,opamp:9,0.202847421169281
+hashing + BM25 (hybrid),o07,zh,True,,laplace:2,0.049975406378507614
+hashing + BM25 (hybrid),o07,mixed,True,1.0,opamp:9,0.11254209280014038
+hashing + BM25 (hybrid),o08,en,True,6.0,opamp:2,0.29634976387023926
+hashing + BM25 (hybrid),o08,zh,True,,laplace:12,0.1352105289697647
+hashing + BM25 (hybrid),o08,mixed,True,6.0,opamp:2,0.2650632858276367
+hashing + BM25 (hybrid),o09,en,True,2.0,opamp:15,0.16073249280452728
+hashing + BM25 (hybrid),o09,zh,True,,laplace:9,0.13061432540416718
+hashing + BM25 (hybrid),o09,mixed,True,1.0,opamp:10,0.1733192652463913
+hashing + BM25 (hybrid),o10,en,True,2.0,opamp:12,0.43154317140579224
+hashing + BM25 (hybrid),o10,zh,True,,laplace:1,0.07140675187110901
+hashing + BM25 (hybrid),o10,mixed,True,3.0,opamp:12,0.36789220571517944
+hashing + BM25 (hybrid),o11,en,True,1.0,opamp:12,0.5268734097480774
+hashing + BM25 (hybrid),o11,zh,True,2.0,opamp:11,0.14946794509887695
+hashing + BM25 (hybrid),o11,mixed,True,1.0,opamp:12,0.4731285572052002
+hashing + BM25 (hybrid),o12,en,True,1.0,opamp:13,0.4437018036842346
+hashing + BM25 (hybrid),o12,zh,True,,laplace:1,0.07765768468379974
+hashing + BM25 (hybrid),o12,mixed,True,1.0,opamp:13,0.4437018036842346
+hashing + BM25 (hybrid),o13,en,True,1.0,opamp:14,0.400552362203598
+hashing + BM25 (hybrid),o13,zh,True,,laplace:4,0.1561276763677597
+hashing + BM25 (hybrid),o13,mixed,True,1.0,opamp:14,0.400552362203598
+hashing + BM25 (hybrid),o14,en,True,1.0,opamp:14,0.5273095965385437
+hashing + BM25 (hybrid),o14,zh,True,,laplace:3,0.07236604392528534
+hashing + BM25 (hybrid),o14,mixed,True,1.0,opamp:14,0.1834348738193512
+hashing + BM25 (hybrid),h01,en,True,1.0,hashing:3,0.21870099008083344
+hashing + BM25 (hybrid),h01,zh,True,1.0,hashing:3,0.2935033142566681
+hashing + BM25 (hybrid),h01,mixed,True,1.0,hashing:3,0.24451513588428497
+hashing + BM25 (hybrid),h02,en,True,1.0,hashing:4,0.11944026499986649
+hashing + BM25 (hybrid),h02,zh,True,1.0,hashing:4,0.2854592502117157
+hashing + BM25 (hybrid),h02,mixed,True,1.0,hashing:4,0.14628386497497559
+hashing + BM25 (hybrid),h03,en,True,1.0,hashing:4,0.2738145589828491
+hashing + BM25 (hybrid),h03,zh,True,1.0,hashing:4,0.2449072003364563
+hashing + BM25 (hybrid),h03,mixed,True,1.0,hashing:4,0.1936161369085312
+hashing + BM25 (hybrid),h04,en,True,1.0,hashing:5,0.18634282052516937
+hashing + BM25 (hybrid),h04,zh,True,1.0,hashing:5,0.31408455967903137
+hashing + BM25 (hybrid),h04,mixed,True,1.0,hashing:5,0.22146858274936676
+hashing + BM25 (hybrid),h05,en,True,2.0,hashing:13,0.08860713243484497
+hashing + BM25 (hybrid),h05,zh,True,1.0,hashing:6,0.37026506662368774
+hashing + BM25 (hybrid),h05,mixed,True,1.0,hashing:6,0.0976027399301529
+hashing + BM25 (hybrid),h06,en,True,1.0,hashing:7,0.17208629846572876
+hashing + BM25 (hybrid),h06,zh,True,2.0,hashing:2,0.17176248133182526
+hashing + BM25 (hybrid),h06,mixed,True,2.0,hashing:6,0.21416455507278442
+hashing + BM25 (hybrid),h07,en,True,1.0,hashing:8,0.2508437931537628
+hashing + BM25 (hybrid),h07,zh,True,1.0,hashing:8,0.2642688453197479
+hashing + BM25 (hybrid),h07,mixed,True,1.0,hashing:8,0.22436150908470154
+hashing + BM25 (hybrid),h08,en,True,1.0,hashing:8,0.14202281832695007
+hashing + BM25 (hybrid),h08,zh,True,4.0,hashing:13,0.2179183065891266
+hashing + BM25 (hybrid),h08,mixed,True,1.0,hashing:8,0.11596114188432693
+hashing + BM25 (hybrid),h09,en,True,10.0,hashing:3,0.18338635563850403
+hashing + BM25 (hybrid),h09,zh,True,4.0,hashing:15,0.20132066309452057
+hashing + BM25 (hybrid),h09,mixed,True,,opamp:3,0.15128934383392334
+hashing + BM25 (hybrid),h10,en,True,2.0,opamp:7,0.17818573117256165
+hashing + BM25 (hybrid),h10,zh,True,1.0,hashing:10,0.269063264131546
+hashing + BM25 (hybrid),h10,mixed,True,2.0,opamp:7,0.12599633634090424
+hashing + BM25 (hybrid),h11,en,True,1.0,hashing:11,0.24440057575702667
+hashing + BM25 (hybrid),h11,zh,True,1.0,hashing:11,0.30521243810653687
+hashing + BM25 (hybrid),h11,mixed,True,1.0,hashing:11,0.36850249767303467
+hashing + BM25 (hybrid),h12,en,True,2.0,hashing:1,0.2507857382297516
+hashing + BM25 (hybrid),h12,zh,True,4.0,hashing:2,0.34100812673568726
+hashing + BM25 (hybrid),h12,mixed,True,2.0,hashing:1,0.2507857382297516
+hashing + BM25 (hybrid),h13,en,True,1.0,hashing:13,0.24346858263015747
+hashing + BM25 (hybrid),h13,zh,True,1.0,hashing:13,0.18774229288101196
+hashing + BM25 (hybrid),h13,mixed,True,1.0,hashing:13,0.30063799023628235
+hashing + BM25 (hybrid),h14,en,True,,hashing:3,0.09982288628816605
+hashing + BM25 (hybrid),h14,zh,True,1.0,hashing:14,0.3104540705680847
+hashing + BM25 (hybrid),h14,mixed,True,7.0,hashing:3,0.12967373430728912
+hashing + BM25 (hybrid),n01,en,False,,laplace:1,0.059730444103479385
+hashing + BM25 (hybrid),n01,zh,False,,hashing:15,0.04026413336396217
+hashing + BM25 (hybrid),n02,en,False,,opamp:10,0.11881372332572937
+hashing + BM25 (hybrid),n02,zh,False,,laplace:1,0.08734694123268127
+hashing + BM25 (hybrid),n03,en,False,,laplace:8,0.11349950730800629
+hashing + BM25 (hybrid),n03,zh,False,,hashing:14,0.16222162544727325
+hashing + BM25 (hybrid),n04,en,False,,opamp:7,0.1420123130083084
+hashing + BM25 (hybrid),n04,zh,False,,laplace:1,0.041980452835559845
+hashing + BM25 (hybrid),n05,en,False,,laplace:16,0.23501934111118317
+hashing + BM25 (hybrid),n05,zh,False,,laplace:3,0.13048037886619568
+hashing + BM25 (hybrid),n06,en,False,,laplace:12,0.05700976401567459
+hashing + BM25 (hybrid),n06,zh,False,,hashing:4,0.07732247561216354
+minilm dense,l01,en,True,1.0,laplace:3,0.7181711792945862
+minilm dense,l01,zh,True,1.0,laplace:3,0.5634067058563232
+minilm dense,l01,mixed,True,1.0,laplace:3,0.7865457534790039
+minilm dense,l02,en,True,1.0,laplace:4,0.6844666600227356
+minilm dense,l02,zh,True,1.0,laplace:4,0.5166781544685364
+minilm dense,l02,mixed,True,1.0,laplace:4,0.693809449672699
+minilm dense,l03,en,True,1.0,laplace:5,0.5758229494094849
+minilm dense,l03,zh,True,2.0,laplace:2,0.44288212060928345
+minilm dense,l03,mixed,True,1.0,laplace:5,0.7110961675643921
+minilm dense,l04,en,True,3.0,laplace:6,0.75606369972229
+minilm dense,l04,zh,True,,laplace:13,0.5391873717308044
+minilm dense,l04,mixed,True,2.0,laplace:6,0.7730680108070374
+minilm dense,l05,en,True,1.0,laplace:5,0.6739278435707092
+minilm dense,l05,zh,True,4.0,laplace:2,0.4302915334701538
+minilm dense,l05,mixed,True,1.0,laplace:5,0.6927293539047241
+minilm dense,l06,en,True,8.0,laplace:4,0.6760017275810242
+minilm dense,l06,zh,True,8.0,laplace:4,0.5776762366294861
+minilm dense,l06,mixed,True,5.0,laplace:4,0.6588008403778076
+minilm dense,l07,en,True,2.0,laplace:9,0.5683448314666748
+minilm dense,l07,zh,True,3.0,laplace:1,0.5470244288444519
+minilm dense,l07,mixed,True,2.0,laplace:9,0.4881747364997864
+minilm dense,l08,en,True,8.0,hashing:1,0.3425009250640869
+minilm dense,l08,zh,True,7.0,hashing:5,0.4534521698951721
+minilm dense,l08,mixed,True,8.0,hashing:5,0.39165791869163513
+minilm dense,l09,en,True,1.0,laplace:10,0.7070185542106628
+minilm dense,l09,zh,True,1.0,laplace:10,0.6140532493591309
+minilm dense,l09,mixed,True,1.0,laplace:10,0.7344338297843933
+minilm dense,l10,en,True,1.0,laplace:11,0.5939032435417175
+minilm dense,l10,zh,True,1.0,laplace:11,0.5836418271064758
+minilm dense,l10,mixed,True,1.0,laplace:11,0.5377702116966248
+minilm dense,l11,en,True,1.0,laplace:12,0.5082090497016907
+minilm dense,l11,zh,True,4.0,laplace:4,0.5639703273773193
+minilm dense,l11,mixed,True,1.0,laplace:12,0.6373298168182373
+minilm dense,l12,en,True,1.0,laplace:13,0.6778140664100647
+minilm dense,l12,zh,True,1.0,laplace:13,0.5960503220558167
+minilm dense,l12,mixed,True,1.0,laplace:13,0.712466299533844
+minilm dense,l13,en,True,1.0,laplace:14,0.3459473252296448
+minilm dense,l13,zh,True,1.0,laplace:14,0.43188348412513733
+minilm dense,l13,mixed,True,1.0,laplace:14,0.37900519371032715
+minilm dense,l14,en,True,1.0,laplace:14,0.4799034297466278
+minilm dense,l14,zh,True,1.0,laplace:14,0.5617610216140747
+minilm dense,l14,mixed,True,1.0,laplace:14,0.49634405970573425
+minilm dense,o01,en,True,1.0,opamp:3,0.5861206650733948
+minilm dense,o01,zh,True,1.0,opamp:3,0.5408404469490051
+minilm dense,o01,mixed,True,1.0,opamp:3,0.6263150572776794
+minilm dense,o02,en,True,1.0,opamp:4,0.40253615379333496
+minilm dense,o02,zh,True,7.0,laplace:13,0.3336315155029297
+minilm dense,o02,mixed,True,1.0,opamp:4,0.4034762978553772
+minilm dense,o03,en,True,3.0,opamp:6,0.6723976135253906
+minilm dense,o03,zh,True,,opamp:11,0.46258842945098877
+minilm dense,o03,mixed,True,4.0,opamp:6,0.7335644364356995
+minilm dense,o04,en,True,1.0,opamp:6,0.6834018230438232
+minilm dense,o04,zh,True,5.0,opamp:11,0.4711977243423462
+minilm dense,o04,mixed,True,2.0,opamp:11,0.6471624374389648
+minilm dense,o05,en,True,1.0,opamp:7,0.5910658240318298
+minilm dense,o05,zh,True,1.0,opamp:7,0.5366417765617371
+minilm dense,o05,mixed,True,1.0,opamp:7,0.5865492820739746
+minilm dense,o06,en,True,1.0,opamp:8,0.679517924785614
+minilm dense,o06,zh,True,2.0,opamp:10,0.505276083946228
+minilm dense,o06,mixed,True,1.0,opamp:8,0.7262023687362671
+minilm dense,o07,en,True,,laplace:8,0.4041000008583069
+minilm dense,o07,zh,True,,laplace:12,0.3828456401824951
+minilm dense,o07,mixed,True,,opamp:13,0.4094976782798767
+minilm dense,o08,en,True,4.0,opamp:3,0.6337183117866516
+minilm dense,o08,zh,True,3.0,opamp:7,0.5527216196060181
+minilm dense,o08,mixed,True,3.0,opamp:3,0.6353254318237305
+minilm dense,o09,en,True,1.0,opamp:10,0.6058422327041626
+minilm dense,o09,zh,True,2.0,opamp:3,0.5091767907142639
+minilm dense,o09,mixed,True,2.0,laplace:3,0.5143871307373047
+minilm dense,o10,en,True,1.0,opamp:11,0.5133485794067383
+minilm dense,o10,zh,True,1.0,opamp:11,0.46909141540527344
+minilm dense,o10,mixed,True,1.0,opamp:11,0.5358784198760986
+minilm dense,o11,en,True,1.0,opamp:12,0.6396056413650513
+minilm dense,o11,zh,True,1.0,opamp:12,0.6095921993255615
+minilm dense,o11,mixed,True,1.0,opamp:12,0.6956372261047363
+minilm dense,o12,en,True,1.0,opamp:13,0.47861775755882263
+minilm dense,o12,zh,True,2.0,laplace:12,0.47239041328430176
+minilm dense,o12,mixed,True,1.0,opamp:13,0.4634664058685303
+minilm dense,o13,en,True,1.0,opamp:14,0.5572470426559448
+minilm dense,o13,zh,True,8.0,opamp:10,0.6057811975479126
+minilm dense,o13,mixed,True,1.0,opamp:14,0.5598767995834351
+minilm dense,o14,en,True,1.0,opamp:14,0.520422637462616
+minilm dense,o14,zh,True,4.0,laplace:1,0.49083051085472107
+minilm dense,o14,mixed,True,1.0,opamp:14,0.40247631072998047
+minilm dense,h01,en,True,1.0,hashing:3,0.4547487497329712
+minilm dense,h01,zh,True,1.0,hashing:3,0.5207862854003906
+minilm dense,h01,mixed,True,1.0,hashing:3,0.5460997223854065
+minilm dense,h02,en,True,1.0,hashing:4,0.48902958631515503
+minilm dense,h02,zh,True,6.0,hashing:15,0.46601277589797974
+minilm dense,h02,mixed,True,1.0,hashing:4,0.5293177366256714
+minilm dense,h03,en,True,1.0,hashing:4,0.5108444094657898
+minilm dense,h03,zh,True,3.0,laplace:10,0.4085525870323181
+minilm dense,h03,mixed,True,1.0,hashing:4,0.5516929030418396
+minilm dense,h04,en,True,1.0,hashing:5,0.5164230465888977
+minilm dense,h04,zh,True,1.0,hashing:5,0.5220073461532593
+minilm dense,h04,mixed,True,1.0,hashing:5,0.5530568957328796
+minilm dense,h05,en,True,1.0,hashing:6,0.48084211349487305
+minilm dense,h05,zh,True,1.0,hashing:6,0.45703715085983276
+minilm dense,h05,mixed,True,1.0,hashing:6,0.47515225410461426
+minilm dense,h06,en,True,1.0,hashing:7,0.304731547832489
+minilm dense,h06,zh,True,3.0,hashing:2,0.36754685640335083
+minilm dense,h06,mixed,True,4.0,hashing:6,0.4261718988418579
+minilm dense,h07,en,True,1.0,hashing:8,0.6775128245353699
+minilm dense,h07,zh,True,1.0,hashing:8,0.5709802508354187
+minilm dense,h07,mixed,True,1.0,hashing:8,0.6837605237960815
+minilm dense,h08,en,True,9.0,hashing:4,0.46501559019088745
+minilm dense,h08,zh,True,,hashing:6,0.4922804832458496
+minilm dense,h08,mixed,True,,hashing:4,0.4682939052581787
+minilm dense,h09,en,True,2.0,hashing:3,0.3076033890247345
+minilm dense,h09,zh,True,1.0,hashing:9,0.5007067918777466
+minilm dense,h09,mixed,True,1.0,hashing:9,0.3329109847545624
+minilm dense,h10,en,True,1.0,hashing:10,0.41745156049728394
+minilm dense,h10,zh,True,2.0,laplace:14,0.40476754307746887
+minilm dense,h10,mixed,True,1.0,hashing:10,0.45882081985473633
+minilm dense,h11,en,True,1.0,hashing:11,0.5078295469284058
+minilm dense,h11,zh,True,1.0,hashing:11,0.5801783800125122
+minilm dense,h11,mixed,True,1.0,hashing:11,0.5404331684112549
+minilm dense,h12,en,True,1.0,hashing:12,0.36589738726615906
+minilm dense,h12,zh,True,1.0,hashing:12,0.3559945225715637
+minilm dense,h12,mixed,True,1.0,hashing:12,0.3790270686149597
+minilm dense,h13,en,True,,laplace:3,0.28659892082214355
+minilm dense,h13,zh,True,,opamp:9,0.3968077600002289
+minilm dense,h13,mixed,True,,laplace:3,0.25723132491111755
+minilm dense,h14,en,True,2.0,hashing:3,0.44124460220336914
+minilm dense,h14,zh,True,1.0,hashing:14,0.4425937533378601
+minilm dense,h14,mixed,True,4.0,hashing:3,0.47259965538978577
+minilm dense,n01,en,False,,opamp:12,0.2514675259590149
+minilm dense,n01,zh,False,,opamp:7,0.28333717584609985
+minilm dense,n02,en,False,,hashing:5,0.3951921761035919
+minilm dense,n02,zh,False,,hashing:5,0.4990541338920593
+minilm dense,n03,en,False,,laplace:9,0.4170519709587097
+minilm dense,n03,zh,False,,hashing:14,0.49168509244918823
+minilm dense,n04,en,False,,opamp:13,0.4812440872192383
+minilm dense,n04,zh,False,,laplace:1,0.4922925531864166
+minilm dense,n05,en,False,,laplace:4,0.5858763456344604
+minilm dense,n05,zh,False,,laplace:9,0.48412537574768066
+minilm dense,n06,en,False,,hashing:4,0.5088793039321899
+minilm dense,n06,zh,False,,laplace:11,0.5617141723632812
+minilm + BM25 (hybrid),l01,en,True,2.0,laplace:4,0.7181711792945862
+minilm + BM25 (hybrid),l01,zh,True,1.0,laplace:3,0.5634067058563232
+minilm + BM25 (hybrid),l01,mixed,True,1.0,laplace:3,0.7865457534790039
+minilm + BM25 (hybrid),l02,en,True,1.0,laplace:4,0.6844666600227356
+minilm + BM25 (hybrid),l02,zh,True,1.0,laplace:4,0.5166781544685364
+minilm + BM25 (hybrid),l02,mixed,True,1.0,laplace:4,0.693809449672699
+minilm + BM25 (hybrid),l03,en,True,1.0,laplace:5,0.5758229494094849
+minilm + BM25 (hybrid),l03,zh,True,2.0,laplace:2,0.44288212060928345
+minilm + BM25 (hybrid),l03,mixed,True,1.0,laplace:5,0.7110961675643921
+minilm + BM25 (hybrid),l04,en,True,1.0,laplace:5,0.75606369972229
+minilm + BM25 (hybrid),l04,zh,True,7.0,laplace:1,0.5391873717308044
+minilm + BM25 (hybrid),l04,mixed,True,1.0,laplace:5,0.7730680108070374
+minilm + BM25 (hybrid),l05,en,True,1.0,laplace:6,0.6739278435707092
+minilm + BM25 (hybrid),l05,zh,True,2.0,laplace:2,0.4302915334701538
+minilm + BM25 (hybrid),l05,mixed,True,1.0,laplace:6,0.6927293539047241
+minilm + BM25 (hybrid),l06,en,True,8.0,laplace:4,0.6760017275810242
+minilm + BM25 (hybrid),l06,zh,True,5.0,laplace:2,0.5776762366294861
+minilm + BM25 (hybrid),l06,mixed,True,4.0,laplace:4,0.6588008403778076
+minilm + BM25 (hybrid),l07,en,True,1.0,laplace:8,0.5683448314666748
+minilm + BM25 (hybrid),l07,zh,True,2.0,laplace:1,0.5470244288444519
+minilm + BM25 (hybrid),l07,mixed,True,1.0,laplace:8,0.4881747364997864
+minilm + BM25 (hybrid),l08,en,True,1.0,laplace:9,0.3425009250640869
+minilm + BM25 (hybrid),l08,zh,True,1.0,laplace:9,0.4534521698951721
+minilm + BM25 (hybrid),l08,mixed,True,1.0,laplace:9,0.39165791869163513
+minilm + BM25 (hybrid),l09,en,True,1.0,laplace:10,0.7070185542106628
+minilm + BM25 (hybrid),l09,zh,True,1.0,laplace:10,0.6140532493591309
+minilm + BM25 (hybrid),l09,mixed,True,1.0,laplace:10,0.7344338297843933
+minilm + BM25 (hybrid),l10,en,True,2.0,laplace:16,0.5939032435417175
+minilm + BM25 (hybrid),l10,zh,True,1.0,laplace:11,0.5836418271064758
+minilm + BM25 (hybrid),l10,mixed,True,1.0,laplace:11,0.5377702116966248
+minilm + BM25 (hybrid),l11,en,True,1.0,laplace:12,0.5082090497016907
+minilm + BM25 (hybrid),l11,zh,True,1.0,laplace:12,0.5639703273773193
+minilm + BM25 (hybrid),l11,mixed,True,1.0,laplace:12,0.6373298168182373
+minilm + BM25 (hybrid),l12,en,True,1.0,laplace:13,0.6778140664100647
+minilm + BM25 (hybrid),l12,zh,True,1.0,laplace:13,0.5960503220558167
+minilm + BM25 (hybrid),l12,mixed,True,1.0,laplace:13,0.712466299533844
+minilm + BM25 (hybrid),l13,en,True,1.0,laplace:14,0.3459473252296448
+minilm + BM25 (hybrid),l13,zh,True,1.0,laplace:14,0.43188348412513733
+minilm + BM25 (hybrid),l13,mixed,True,1.0,laplace:14,0.37900519371032715
+minilm + BM25 (hybrid),l14,en,True,1.0,laplace:14,0.4799034297466278
+minilm + BM25 (hybrid),l14,zh,True,1.0,laplace:14,0.5617610216140747
+minilm + BM25 (hybrid),l14,mixed,True,1.0,laplace:14,0.49634405970573425
+minilm + BM25 (hybrid),o01,en,True,1.0,opamp:3,0.5861206650733948
+minilm + BM25 (hybrid),o01,zh,True,1.0,opamp:3,0.5408404469490051
+minilm + BM25 (hybrid),o01,mixed,True,1.0,opamp:3,0.6263150572776794
+minilm + BM25 (hybrid),o02,en,True,1.0,opamp:4,0.40253615379333496
+minilm + BM25 (hybrid),o02,zh,True,,laplace:1,0.3336315155029297
+minilm + BM25 (hybrid),o02,mixed,True,1.0,opamp:4,0.4034762978553772
+minilm + BM25 (hybrid),o03,en,True,2.0,opamp:6,0.6723976135253906
+minilm + BM25 (hybrid),o03,zh,True,,laplace:2,0.46258842945098877
+minilm + BM25 (hybrid),o03,mixed,True,4.0,opamp:6,0.7335644364356995
+minilm + BM25 (hybrid),o04,en,True,1.0,opamp:6,0.6834018230438232
+minilm + BM25 (hybrid),o04,zh,True,8.0,laplace:2,0.4711977243423462
+minilm + BM25 (hybrid),o04,mixed,True,1.0,opamp:6,0.6471624374389648
+minilm + BM25 (hybrid),o05,en,True,1.0,opamp:7,0.5910658240318298
+minilm + BM25 (hybrid),o05,zh,True,3.0,opamp:11,0.5366417765617371
+minilm + BM25 (hybrid),o05,mixed,True,1.0,opamp:7,0.5865492820739746
+minilm + BM25 (hybrid),o06,en,True,2.0,opamp:2,0.679517924785614
+minilm + BM25 (hybrid),o06,zh,True,2.0,laplace:1,0.505276083946228
+minilm + BM25 (hybrid),o06,mixed,True,2.0,opamp:2,0.7262023687362671
+minilm + BM25 (hybrid),o07,en,True,5.0,laplace:4,0.4041000008583069
+minilm + BM25 (hybrid),o07,zh,True,,laplace:4,0.3828456401824951
+minilm + BM25 (hybrid),o07,mixed,True,4.0,laplace:8,0.4094976782798767
+minilm + BM25 (hybrid),o08,en,True,6.0,opamp:2,0.6337183117866516
+minilm + BM25 (hybrid),o08,zh,True,4.0,laplace:1,0.5527216196060181
+minilm + BM25 (hybrid),o08,mixed,True,3.0,opamp:2,0.6353254318237305
+minilm + BM25 (hybrid),o09,en,True,1.0,opamp:10,0.6058422327041626
+minilm + BM25 (hybrid),o09,zh,True,6.0,laplace:1,0.5091767907142639
+minilm + BM25 (hybrid),o09,mixed,True,1.0,opamp:10,0.5143871307373047
+minilm + BM25 (hybrid),o10,en,True,1.0,opamp:11,0.5133485794067383
+minilm + BM25 (hybrid),o10,zh,True,5.0,laplace:2,0.46909141540527344
+minilm + BM25 (hybrid),o10,mixed,True,2.0,opamp:12,0.5358784198760986
+minilm + BM25 (hybrid),o11,en,True,1.0,opamp:12,0.6396056413650513
+minilm + BM25 (hybrid),o11,zh,True,1.0,opamp:12,0.6095921993255615
+minilm + BM25 (hybrid),o11,mixed,True,1.0,opamp:12,0.6956372261047363
+minilm + BM25 (hybrid),o12,en,True,1.0,opamp:13,0.47861775755882263
+minilm + BM25 (hybrid),o12,zh,True,,laplace:2,0.47239041328430176
+minilm + BM25 (hybrid),o12,mixed,True,1.0,opamp:13,0.4634664058685303
+minilm + BM25 (hybrid),o13,en,True,1.0,opamp:14,0.5572470426559448
+minilm + BM25 (hybrid),o13,zh,True,,laplace:1,0.6057811975479126
+minilm + BM25 (hybrid),o13,mixed,True,1.0,opamp:14,0.5598767995834351
+minilm + BM25 (hybrid),o14,en,True,1.0,opamp:14,0.520422637462616
+minilm + BM25 (hybrid),o14,zh,True,,laplace:1,0.49083051085472107
+minilm + BM25 (hybrid),o14,mixed,True,1.0,opamp:14,0.40247631072998047
+minilm + BM25 (hybrid),h01,en,True,1.0,hashing:3,0.4547487497329712
+minilm + BM25 (hybrid),h01,zh,True,1.0,hashing:3,0.5207862854003906
+minilm + BM25 (hybrid),h01,mixed,True,1.0,hashing:3,0.5460997223854065
+minilm + BM25 (hybrid),h02,en,True,1.0,hashing:4,0.48902958631515503
+minilm + BM25 (hybrid),h02,zh,True,1.0,hashing:4,0.46601277589797974
+minilm + BM25 (hybrid),h02,mixed,True,1.0,hashing:4,0.5293177366256714
+minilm + BM25 (hybrid),h03,en,True,1.0,hashing:4,0.5108444094657898
+minilm + BM25 (hybrid),h03,zh,True,1.0,hashing:4,0.4085525870323181
+minilm + BM25 (hybrid),h03,mixed,True,1.0,hashing:4,0.5516929030418396
+minilm + BM25 (hybrid),h04,en,True,1.0,hashing:5,0.5164230465888977
+minilm + BM25 (hybrid),h04,zh,True,1.0,hashing:5,0.5220073461532593
+minilm + BM25 (hybrid),h04,mixed,True,1.0,hashing:5,0.5530568957328796
+minilm + BM25 (hybrid),h05,en,True,1.0,hashing:6,0.48084211349487305
+minilm + BM25 (hybrid),h05,zh,True,1.0,hashing:6,0.45703715085983276
+minilm + BM25 (hybrid),h05,mixed,True,1.0,hashing:6,0.47515225410461426
+minilm + BM25 (hybrid),h06,en,True,1.0,hashing:7,0.304731547832489
+minilm + BM25 (hybrid),h06,zh,True,3.0,hashing:2,0.36754685640335083
+minilm + BM25 (hybrid),h06,mixed,True,2.0,hashing:6,0.4261718988418579
+minilm + BM25 (hybrid),h07,en,True,1.0,hashing:8,0.6775128245353699
+minilm + BM25 (hybrid),h07,zh,True,1.0,hashing:8,0.5709802508354187
+minilm + BM25 (hybrid),h07,mixed,True,1.0,hashing:8,0.6837605237960815
+minilm + BM25 (hybrid),h08,en,True,3.0,hashing:12,0.46501559019088745
+minilm + BM25 (hybrid),h08,zh,True,5.0,hashing:4,0.4922804832458496
+minilm + BM25 (hybrid),h08,mixed,True,3.0,hashing:1,0.4682939052581787
+minilm + BM25 (hybrid),h09,en,True,4.0,hashing:3,0.3076033890247345
+minilm + BM25 (hybrid),h09,zh,True,1.0,hashing:9,0.5007067918777466
+minilm + BM25 (hybrid),h09,mixed,True,8.0,hashing:8,0.3329109847545624
+minilm + BM25 (hybrid),h10,en,True,1.0,hashing:10,0.41745156049728394
+minilm + BM25 (hybrid),h10,zh,True,1.0,hashing:10,0.40476754307746887
+minilm + BM25 (hybrid),h10,mixed,True,1.0,hashing:10,0.45882081985473633
+minilm + BM25 (hybrid),h11,en,True,1.0,hashing:11,0.5078295469284058
+minilm + BM25 (hybrid),h11,zh,True,1.0,hashing:11,0.5801783800125122
+minilm + BM25 (hybrid),h11,mixed,True,1.0,hashing:11,0.5404331684112549
+minilm + BM25 (hybrid),h12,en,True,1.0,hashing:12,0.36589738726615906
+minilm + BM25 (hybrid),h12,zh,True,1.0,hashing:12,0.3559945225715637
+minilm + BM25 (hybrid),h12,mixed,True,1.0,hashing:12,0.3790270686149597
+minilm + BM25 (hybrid),h13,en,True,5.0,laplace:13,0.28659892082214355
+minilm + BM25 (hybrid),h13,zh,True,6.0,laplace:1,0.3968077600002289
+minilm + BM25 (hybrid),h13,mixed,True,3.0,laplace:3,0.25723132491111755
+minilm + BM25 (hybrid),h14,en,True,,hashing:3,0.44124460220336914
+minilm + BM25 (hybrid),h14,zh,True,1.0,hashing:14,0.4425937533378601
+minilm + BM25 (hybrid),h14,mixed,True,3.0,hashing:3,0.47259965538978577
+minilm + BM25 (hybrid),n01,en,False,,laplace:1,0.2514675259590149
+minilm + BM25 (hybrid),n01,zh,False,,laplace:1,0.28333717584609985
+minilm + BM25 (hybrid),n02,en,False,,laplace:2,0.3951921761035919
+minilm + BM25 (hybrid),n02,zh,False,,laplace:11,0.4990541338920593
+minilm + BM25 (hybrid),n03,en,False,,laplace:9,0.4170519709587097
+minilm + BM25 (hybrid),n03,zh,False,,hashing:14,0.49168509244918823
+minilm + BM25 (hybrid),n04,en,False,,opamp:13,0.4812440872192383
+minilm + BM25 (hybrid),n04,zh,False,,laplace:1,0.4922925531864166
+minilm + BM25 (hybrid),n05,en,False,,laplace:4,0.5858763456344604
+minilm + BM25 (hybrid),n05,zh,False,,laplace:8,0.48412537574768066
+minilm + BM25 (hybrid),n06,en,False,,hashing:4,0.5088793039321899
+minilm + BM25 (hybrid),n06,zh,False,,hashing:4,0.5617141723632812
+e5-small dense,l01,en,True,1.0,laplace:3,0.8521462678909302
+e5-small dense,l01,zh,True,1.0,laplace:3,0.9027714133262634
+e5-small dense,l01,mixed,True,1.0,laplace:3,0.8994698524475098
+e5-small dense,l02,en,True,1.0,laplace:4,0.8427447080612183
+e5-small dense,l02,zh,True,1.0,laplace:4,0.8805296421051025
+e5-small dense,l02,mixed,True,1.0,laplace:4,0.8962235450744629
+e5-small dense,l03,en,True,1.0,laplace:5,0.8257920145988464
+e5-small dense,l03,zh,True,1.0,laplace:5,0.8713468909263611
+e5-small dense,l03,mixed,True,1.0,laplace:5,0.8834322094917297
+e5-small dense,l04,en,True,1.0,laplace:5,0.866735577583313
+e5-small dense,l04,zh,True,1.0,laplace:5,0.8950052857398987
+e5-small dense,l04,mixed,True,1.0,laplace:5,0.9076229929924011
+e5-small dense,l05,en,True,1.0,laplace:6,0.845486044883728
+e5-small dense,l05,zh,True,1.0,laplace:5,0.8730233907699585
+e5-small dense,l05,mixed,True,1.0,laplace:6,0.8852595090866089
+e5-small dense,l06,en,True,,laplace:3,0.8170672655105591
+e5-small dense,l06,zh,True,8.0,laplace:2,0.8706663846969604
+e5-small dense,l06,mixed,True,9.0,laplace:3,0.8696733117103577
+e5-small dense,l07,en,True,1.0,laplace:8,0.8326748609542847
+e5-small dense,l07,zh,True,4.0,laplace:12,0.8723844289779663
+e5-small dense,l07,mixed,True,2.0,laplace:9,0.8612694144248962
+e5-small dense,l08,en,True,1.0,laplace:9,0.7997905015945435
+e5-small dense,l08,zh,True,1.0,laplace:9,0.8626405596733093
+e5-small dense,l08,mixed,True,1.0,laplace:9,0.8602271676063538
+e5-small dense,l09,en,True,1.0,laplace:10,0.8588487505912781
+e5-small dense,l09,zh,True,1.0,laplace:10,0.8741902112960815
+e5-small dense,l09,mixed,True,1.0,laplace:10,0.8911023139953613
+e5-small dense,l10,en,True,1.0,laplace:11,0.8431641459465027
+e5-small dense,l10,zh,True,3.0,laplace:2,0.8834190368652344
+e5-small dense,l10,mixed,True,1.0,laplace:11,0.8834564685821533
+e5-small dense,l11,en,True,1.0,laplace:12,0.8362469673156738
+e5-small dense,l11,zh,True,1.0,laplace:12,0.8823407888412476
+e5-small dense,l11,mixed,True,1.0,laplace:12,0.8798284530639648
+e5-small dense,l12,en,True,1.0,laplace:13,0.8484424948692322
+e5-small dense,l12,zh,True,1.0,laplace:13,0.873022198677063
+e5-small dense,l12,mixed,True,1.0,laplace:13,0.8916621208190918
+e5-small dense,l13,en,True,1.0,laplace:14,0.8303484916687012
+e5-small dense,l13,zh,True,1.0,laplace:14,0.8510493040084839
+e5-small dense,l13,mixed,True,1.0,laplace:14,0.894632875919342
+e5-small dense,l14,en,True,1.0,laplace:14,0.8508744239807129
+e5-small dense,l14,zh,True,1.0,laplace:14,0.8889952898025513
+e5-small dense,l14,mixed,True,1.0,laplace:14,0.9020410180091858
+e5-small dense,o01,en,True,1.0,opamp:3,0.8593395948410034
+e5-small dense,o01,zh,True,,laplace:9,0.8461618423461914
+e5-small dense,o01,mixed,True,1.0,opamp:3,0.8477616310119629
+e5-small dense,o02,en,True,1.0,opamp:4,0.839152455329895
+e5-small dense,o02,zh,True,,hashing:13,0.8037077188491821
+e5-small dense,o02,mixed,True,4.0,hashing:7,0.8255723714828491
+e5-small dense,o03,en,True,1.0,opamp:5,0.8629565238952637
+e5-small dense,o03,zh,True,,hashing:10,0.8452457189559937
+e5-small dense,o03,mixed,True,2.0,opamp:11,0.8701996803283691
+e5-small dense,o04,en,True,1.0,opamp:6,0.8695017695426941
+e5-small dense,o04,zh,True,,hashing:10,0.8474199175834656
+e5-small dense,o04,mixed,True,2.0,hashing:10,0.8573179244995117
+e5-small dense,o05,en,True,1.0,opamp:7,0.8852403163909912
+e5-small dense,o05,zh,True,,laplace:9,0.845888614654541
+e5-small dense,o05,mixed,True,1.0,opamp:7,0.8616794347763062
+e5-small dense,o06,en,True,1.0,opamp:8,0.8968732953071594
+e5-small dense,o06,zh,True,,laplace:3,0.8454057574272156
+e5-small dense,o06,mixed,True,1.0,opamp:8,0.8689267635345459
+e5-small dense,o07,en,True,1.0,opamp:9,0.8121335506439209
+e5-small dense,o07,zh,True,,hashing:12,0.8381019830703735
+e5-small dense,o07,mixed,True,,hashing:5,0.8191356062889099
+e5-small dense,o08,en,True,2.0,opamp:3,0.8596838116645813
+e5-small dense,o08,zh,True,,laplace:9,0.828843355178833
+e5-small dense,o08,mixed,True,4.0,opamp:3,0.8571177124977112
+e5-small dense,o09,en,True,1.0,opamp:10,0.8575176000595093
+e5-small dense,o09,zh,True,,laplace:9,0.848242998123169
+e5-small dense,o09,mixed,True,2.0,laplace:3,0.8660643100738525
+e5-small dense,o10,en,True,1.0,opamp:11,0.8870816230773926
+e5-small dense,o10,zh,True,,hashing:10,0.8609791994094849
+e5-small dense,o10,mixed,True,1.0,opamp:11,0.8643345832824707
+e5-small dense,o11,en,True,1.0,opamp:12,0.8829809427261353
+e5-small dense,o11,zh,True,,laplace:3,0.8522316217422485
+e5-small dense,o11,mixed,True,1.0,opamp:12,0.8690997362136841
+e5-small dense,o12,en,True,1.0,opamp:13,0.8636338114738464
+e5-small dense,o12,zh,True,,laplace:12,0.8358186483383179
+e5-small dense,o12,mixed,True,1.0,opamp:13,0.8533796072006226
+e5-small dense,o13,en,True,1.0,opamp:14,0.8698071241378784
+e5-small dense,o13,zh,True,,laplace:12,0.8302637934684753
+e5-small dense,o13,mixed,True,1.0,opamp:14,0.8581216931343079
+e5-small dense,o14,en,True,1.0,opamp:14,0.8587924242019653
+e5-small dense,o14,zh,True,,hashing:7,0.8318397402763367
+e5-small dense,o14,mixed,True,,hashing:9,0.8522818684577942
+e5-small dense,h01,en,True,1.0,hashing:3,0.8174500465393066
+e5-small dense,h01,zh,True,1.0,hashing:3,0.8983093500137329
+e5-small dense,h01,mixed,True,1.0,hashing:3,0.8698217272758484
+e5-small dense,h02,en,True,1.0,hashing:4,0.8064358830451965
+e5-small dense,h02,zh,True,1.0,hashing:4,0.9010254144668579
+e5-small dense,h02,mixed,True,1.0,hashing:4,0.8721393346786499
+e5-small dense,h03,en,True,1.0,hashing:4,0.8009774088859558
+e5-small dense,h03,zh,True,1.0,hashing:4,0.8609201312065125
+e5-small dense,h03,mixed,True,1.0,hashing:4,0.868455171585083
+e5-small dense,h04,en,True,1.0,hashing:5,0.7874661684036255
+e5-small dense,h04,zh,True,1.0,hashing:5,0.8997926712036133
+e5-small dense,h04,mixed,True,1.0,hashing:5,0.887601375579834
+e5-small dense,h05,en,True,1.0,hashing:6,0.8167649507522583
+e5-small dense,h05,zh,True,1.0,hashing:6,0.8550372123718262
+e5-small dense,h05,mixed,True,1.0,hashing:6,0.8769603371620178
+e5-small dense,h06,en,True,2.0,laplace:5,0.7809028625488281
+e5-small dense,h06,zh,True,1.0,hashing:7,0.8503497242927551
+e5-small dense,h06,mixed,True,1.0,hashing:7,0.8850694894790649
+e5-small dense,h07,en,True,1.0,hashing:8,0.8018660545349121
+e5-small dense,h07,zh,True,1.0,hashing:8,0.8665431141853333
+e5-small dense,h07,mixed,True,1.0,hashing:8,0.8748537302017212
+e5-small dense,h08,en,True,2.0,laplace:12,0.7636100053787231
+e5-small dense,h08,zh,True,4.0,hashing:4,0.8834323287010193
+e5-small dense,h08,mixed,True,1.0,hashing:8,0.8496922254562378
+e5-small dense,h09,en,True,1.0,hashing:9,0.8103581070899963
+e5-small dense,h09,zh,True,1.0,hashing:9,0.894201397895813
+e5-small dense,h09,mixed,True,1.0,hashing:9,0.8825191855430603
+e5-small dense,h10,en,True,2.0,opamp:12,0.8079840540885925
+e5-small dense,h10,zh,True,1.0,hashing:10,0.8729033470153809
+e5-small dense,h10,mixed,True,1.0,hashing:10,0.8809007406234741
+e5-small dense,h11,en,True,1.0,hashing:11,0.828748345375061
+e5-small dense,h11,zh,True,1.0,hashing:11,0.8955775499343872
+e5-small dense,h11,mixed,True,1.0,hashing:11,0.8941738605499268
+e5-small dense,h12,en,True,1.0,hashing:12,0.7870247960090637
+e5-small dense,h12,zh,True,1.0,hashing:12,0.8537838459014893
+e5-small dense,h12,mixed,True,1.0,hashing:12,0.8648622035980225
+e5-small dense,h13,en,True,5.0,opamp:4,0.8110382556915283
+e5-small dense,h13,zh,True,2.0,hashing:15,0.8514188528060913
+e5-small dense,h13,mixed,True,2.0,hashing:15,0.8716579675674438
+e5-small dense,h14,en,True,1.0,hashing:14,0.8124750852584839
+e5-small dense,h14,zh,True,1.0,hashing:14,0.8787462711334229
+e5-small dense,h14,mixed,True,2.0,hashing:11,0.8754162192344666
+e5-small dense,n01,en,False,,opamp:4,0.8109962940216064
+e5-small dense,n01,zh,False,,hashing:7,0.8489080667495728
+e5-small dense,n02,en,False,,opamp:4,0.7763948440551758
+e5-small dense,n02,zh,False,,hashing:7,0.8503398895263672
+e5-small dense,n03,en,False,,hashing:14,0.7900148630142212
+e5-small dense,n03,zh,False,,hashing:14,0.8651279807090759
+e5-small dense,n04,en,False,,opamp:7,0.8396912813186646
+e5-small dense,n04,zh,False,,laplace:12,0.8224524259567261
+e5-small dense,n05,en,False,,laplace:4,0.8006661534309387
+e5-small dense,n05,zh,False,,laplace:12,0.8626667261123657
+e5-small dense,n06,en,False,,opamp:5,0.7937374711036682
+e5-small dense,n06,zh,False,,hashing:4,0.8463773727416992
+e5-small + BM25 (hybrid),l01,en,True,2.0,laplace:4,0.8521462678909302
+e5-small + BM25 (hybrid),l01,zh,True,1.0,laplace:3,0.9027714133262634
+e5-small + BM25 (hybrid),l01,mixed,True,2.0,laplace:4,0.8994698524475098
+e5-small + BM25 (hybrid),l02,en,True,1.0,laplace:4,0.8427447080612183
+e5-small + BM25 (hybrid),l02,zh,True,2.0,laplace:2,0.8805296421051025
+e5-small + BM25 (hybrid),l02,mixed,True,1.0,laplace:4,0.8962235450744629
+e5-small + BM25 (hybrid),l03,en,True,1.0,laplace:5,0.8257920145988464
+e5-small + BM25 (hybrid),l03,zh,True,1.0,laplace:5,0.8713468909263611
+e5-small + BM25 (hybrid),l03,mixed,True,1.0,laplace:5,0.8834322094917297
+e5-small + BM25 (hybrid),l04,en,True,1.0,laplace:5,0.866735577583313
+e5-small + BM25 (hybrid),l04,zh,True,1.0,laplace:5,0.8950052857398987
+e5-small + BM25 (hybrid),l04,mixed,True,1.0,laplace:5,0.9076229929924011
+e5-small + BM25 (hybrid),l05,en,True,1.0,laplace:6,0.845486044883728
+e5-small + BM25 (hybrid),l05,zh,True,1.0,laplace:5,0.8730233907699585
+e5-small + BM25 (hybrid),l05,mixed,True,1.0,laplace:6,0.8852595090866089
+e5-small + BM25 (hybrid),l06,en,True,9.0,laplace:4,0.8170672655105591
+e5-small + BM25 (hybrid),l06,zh,True,5.0,laplace:2,0.8706663846969604
+e5-small + BM25 (hybrid),l06,mixed,True,6.0,laplace:3,0.8696733117103577
+e5-small + BM25 (hybrid),l07,en,True,1.0,laplace:8,0.8326748609542847
+e5-small + BM25 (hybrid),l07,zh,True,1.0,laplace:8,0.8723844289779663
+e5-small + BM25 (hybrid),l07,mixed,True,1.0,laplace:8,0.8612694144248962
+e5-small + BM25 (hybrid),l08,en,True,1.0,laplace:9,0.7997905015945435
+e5-small + BM25 (hybrid),l08,zh,True,1.0,laplace:9,0.8626405596733093
+e5-small + BM25 (hybrid),l08,mixed,True,1.0,laplace:9,0.8602271676063538
+e5-small + BM25 (hybrid),l09,en,True,1.0,laplace:10,0.8588487505912781
+e5-small + BM25 (hybrid),l09,zh,True,1.0,laplace:10,0.8741902112960815
+e5-small + BM25 (hybrid),l09,mixed,True,1.0,laplace:10,0.8911023139953613
+e5-small + BM25 (hybrid),l10,en,True,2.0,laplace:16,0.8431641459465027
+e5-small + BM25 (hybrid),l10,zh,True,3.0,laplace:2,0.8834190368652344
+e5-small + BM25 (hybrid),l10,mixed,True,1.0,laplace:11,0.8834564685821533
+e5-small + BM25 (hybrid),l11,en,True,1.0,laplace:12,0.8362469673156738
+e5-small + BM25 (hybrid),l11,zh,True,1.0,laplace:12,0.8823407888412476
+e5-small + BM25 (hybrid),l11,mixed,True,1.0,laplace:12,0.8798284530639648
+e5-small + BM25 (hybrid),l12,en,True,1.0,laplace:13,0.8484424948692322
+e5-small + BM25 (hybrid),l12,zh,True,1.0,laplace:13,0.873022198677063
+e5-small + BM25 (hybrid),l12,mixed,True,1.0,laplace:13,0.8916621208190918
+e5-small + BM25 (hybrid),l13,en,True,1.0,laplace:14,0.8303484916687012
+e5-small + BM25 (hybrid),l13,zh,True,1.0,laplace:14,0.8510493040084839
+e5-small + BM25 (hybrid),l13,mixed,True,1.0,laplace:14,0.894632875919342
+e5-small + BM25 (hybrid),l14,en,True,1.0,laplace:14,0.8508744239807129
+e5-small + BM25 (hybrid),l14,zh,True,1.0,laplace:14,0.8889952898025513
+e5-small + BM25 (hybrid),l14,mixed,True,1.0,laplace:14,0.9020410180091858
+e5-small + BM25 (hybrid),o01,en,True,2.0,opamp:2,0.8593395948410034
+e5-small + BM25 (hybrid),o01,zh,True,,laplace:3,0.8461618423461914
+e5-small + BM25 (hybrid),o01,mixed,True,2.0,opamp:2,0.8477616310119629
+e5-small + BM25 (hybrid),o02,en,True,1.0,opamp:4,0.839152455329895
+e5-small + BM25 (hybrid),o02,zh,True,,laplace:5,0.8037077188491821
+e5-small + BM25 (hybrid),o02,mixed,True,1.0,opamp:4,0.8255723714828491
+e5-small + BM25 (hybrid),o03,en,True,1.0,opamp:5,0.8629565238952637
+e5-small + BM25 (hybrid),o03,zh,True,,laplace:3,0.8452457189559937
+e5-small + BM25 (hybrid),o03,mixed,True,2.0,opamp:6,0.8701996803283691
+e5-small + BM25 (hybrid),o04,en,True,1.0,opamp:6,0.8695017695426941
+e5-small + BM25 (hybrid),o04,zh,True,,laplace:3,0.8474199175834656
+e5-small + BM25 (hybrid),o04,mixed,True,1.0,opamp:6,0.8573179244995117
+e5-small + BM25 (hybrid),o05,en,True,1.0,opamp:7,0.8852403163909912
+e5-small + BM25 (hybrid),o05,zh,True,,laplace:10,0.845888614654541
+e5-small + BM25 (hybrid),o05,mixed,True,1.0,opamp:7,0.8616794347763062
+e5-small + BM25 (hybrid),o06,en,True,1.0,opamp:8,0.8968732953071594
+e5-small + BM25 (hybrid),o06,zh,True,,laplace:3,0.8454057574272156
+e5-small + BM25 (hybrid),o06,mixed,True,1.0,opamp:8,0.8689267635345459
+e5-small + BM25 (hybrid),o07,en,True,1.0,opamp:9,0.8121335506439209
+e5-small + BM25 (hybrid),o07,zh,True,,laplace:9,0.8381019830703735
+e5-small + BM25 (hybrid),o07,mixed,True,3.0,laplace:6,0.8191356062889099
+e5-small + BM25 (hybrid),o08,en,True,4.0,opamp:3,0.8596838116645813
+e5-small + BM25 (hybrid),o08,zh,True,,laplace:9,0.828843355178833
+e5-small + BM25 (hybrid),o08,mixed,True,2.0,opamp:3,0.8571177124977112
+e5-small + BM25 (hybrid),o09,en,True,1.0,opamp:10,0.8575176000595093
+e5-small + BM25 (hybrid),o09,zh,True,,laplace:9,0.848242998123169
+e5-small + BM25 (hybrid),o09,mixed,True,1.0,opamp:10,0.8660643100738525
+e5-small + BM25 (hybrid),o10,en,True,1.0,opamp:11,0.8870816230773926
+e5-small + BM25 (hybrid),o10,zh,True,,laplace:3,0.8609791994094849
+e5-small + BM25 (hybrid),o10,mixed,True,2.0,opamp:12,0.8643345832824707
+e5-small + BM25 (hybrid),o11,en,True,1.0,opamp:12,0.8829809427261353
+e5-small + BM25 (hybrid),o11,zh,True,10.0,laplace:3,0.8522316217422485
+e5-small + BM25 (hybrid),o11,mixed,True,1.0,opamp:12,0.8690997362136841
+e5-small + BM25 (hybrid),o12,en,True,1.0,opamp:13,0.8636338114738464
+e5-small + BM25 (hybrid),o12,zh,True,,laplace:2,0.8358186483383179
+e5-small + BM25 (hybrid),o12,mixed,True,1.0,opamp:13,0.8533796072006226
+e5-small + BM25 (hybrid),o13,en,True,1.0,opamp:14,0.8698071241378784
+e5-small + BM25 (hybrid),o13,zh,True,,laplace:4,0.8302637934684753
+e5-small + BM25 (hybrid),o13,mixed,True,1.0,opamp:14,0.8581216931343079
+e5-small + BM25 (hybrid),o14,en,True,1.0,opamp:14,0.8587924242019653
+e5-small + BM25 (hybrid),o14,zh,True,,laplace:1,0.8318397402763367
+e5-small + BM25 (hybrid),o14,mixed,True,8.0,laplace:2,0.8522818684577942
+e5-small + BM25 (hybrid),h01,en,True,1.0,hashing:3,0.8174500465393066
+e5-small + BM25 (hybrid),h01,zh,True,1.0,hashing:3,0.8983093500137329
+e5-small + BM25 (hybrid),h01,mixed,True,1.0,hashing:3,0.8698217272758484
+e5-small + BM25 (hybrid),h02,en,True,1.0,hashing:4,0.8064358830451965
+e5-small + BM25 (hybrid),h02,zh,True,1.0,hashing:4,0.9010254144668579
+e5-small + BM25 (hybrid),h02,mixed,True,1.0,hashing:4,0.8721393346786499
+e5-small + BM25 (hybrid),h03,en,True,1.0,hashing:4,0.8009774088859558
+e5-small + BM25 (hybrid),h03,zh,True,1.0,hashing:4,0.8609201312065125
+e5-small + BM25 (hybrid),h03,mixed,True,1.0,hashing:4,0.868455171585083
+e5-small + BM25 (hybrid),h04,en,True,1.0,hashing:5,0.7874661684036255
+e5-small + BM25 (hybrid),h04,zh,True,1.0,hashing:5,0.8997926712036133
+e5-small + BM25 (hybrid),h04,mixed,True,1.0,hashing:5,0.887601375579834
+e5-small + BM25 (hybrid),h05,en,True,1.0,hashing:6,0.8167649507522583
+e5-small + BM25 (hybrid),h05,zh,True,1.0,hashing:6,0.8550372123718262
+e5-small + BM25 (hybrid),h05,mixed,True,1.0,hashing:6,0.8769603371620178
+e5-small + BM25 (hybrid),h06,en,True,1.0,hashing:7,0.7809028625488281
+e5-small + BM25 (hybrid),h06,zh,True,2.0,hashing:2,0.8503497242927551
+e5-small + BM25 (hybrid),h06,mixed,True,2.0,hashing:6,0.8850694894790649
+e5-small + BM25 (hybrid),h07,en,True,1.0,hashing:8,0.8018660545349121
+e5-small + BM25 (hybrid),h07,zh,True,1.0,hashing:8,0.8665431141853333
+e5-small + BM25 (hybrid),h07,mixed,True,1.0,hashing:8,0.8748537302017212
+e5-small + BM25 (hybrid),h08,en,True,1.0,hashing:8,0.7636100053787231
+e5-small + BM25 (hybrid),h08,zh,True,3.0,hashing:4,0.8834323287010193
+e5-small + BM25 (hybrid),h08,mixed,True,1.0,hashing:8,0.8496922254562378
+e5-small + BM25 (hybrid),h09,en,True,3.0,hashing:3,0.8103581070899963
+e5-small + BM25 (hybrid),h09,zh,True,2.0,hashing:10,0.894201397895813
+e5-small + BM25 (hybrid),h09,mixed,True,8.0,hashing:8,0.8825191855430603
+e5-small + BM25 (hybrid),h10,en,True,1.0,hashing:10,0.8079840540885925
+e5-small + BM25 (hybrid),h10,zh,True,1.0,hashing:10,0.8729033470153809
+e5-small + BM25 (hybrid),h10,mixed,True,1.0,hashing:10,0.8809007406234741
+e5-small + BM25 (hybrid),h11,en,True,1.0,hashing:11,0.828748345375061
+e5-small + BM25 (hybrid),h11,zh,True,1.0,hashing:11,0.8955775499343872
+e5-small + BM25 (hybrid),h11,mixed,True,1.0,hashing:11,0.8941738605499268
+e5-small + BM25 (hybrid),h12,en,True,1.0,hashing:12,0.7870247960090637
+e5-small + BM25 (hybrid),h12,zh,True,1.0,hashing:12,0.8537838459014893
+e5-small + BM25 (hybrid),h12,mixed,True,1.0,hashing:12,0.8648622035980225
+e5-small + BM25 (hybrid),h13,en,True,3.0,opamp:4,0.8110382556915283
+e5-small + BM25 (hybrid),h13,zh,True,1.0,hashing:13,0.8514188528060913
+e5-small + BM25 (hybrid),h13,mixed,True,1.0,hashing:13,0.8716579675674438
+e5-small + BM25 (hybrid),h14,en,True,10.0,hashing:3,0.8124750852584839
+e5-small + BM25 (hybrid),h14,zh,True,1.0,hashing:14,0.8787462711334229
+e5-small + BM25 (hybrid),h14,mixed,True,3.0,hashing:3,0.8754162192344666
+e5-small + BM25 (hybrid),n01,en,False,,laplace:5,0.8109962940216064
+e5-small + BM25 (hybrid),n01,zh,False,,hashing:15,0.8489080667495728
+e5-small + BM25 (hybrid),n02,en,False,,laplace:3,0.7763948440551758
+e5-small + BM25 (hybrid),n02,zh,False,,laplace:3,0.8503398895263672
+e5-small + BM25 (hybrid),n03,en,False,,laplace:8,0.7900148630142212
+e5-small + BM25 (hybrid),n03,zh,False,,hashing:14,0.8651279807090759
+e5-small + BM25 (hybrid),n04,en,False,,opamp:7,0.8396912813186646
+e5-small + BM25 (hybrid),n04,zh,False,,laplace:3,0.8224524259567261
+e5-small + BM25 (hybrid),n05,en,False,,laplace:4,0.8006661534309387
+e5-small + BM25 (hybrid),n05,zh,False,,laplace:8,0.8626667261123657
+e5-small + BM25 (hybrid),n06,en,False,,laplace:6,0.7937374711036682
+e5-small + BM25 (hybrid),n06,zh,False,,hashing:4,0.8463773727416992
+e5-base dense,l01,en,True,1.0,laplace:3,0.8476166129112244
+e5-base dense,l01,zh,True,1.0,laplace:3,0.8721261620521545
+e5-base dense,l01,mixed,True,1.0,laplace:3,0.8735266923904419
+e5-base dense,l02,en,True,1.0,laplace:4,0.8598403930664062
+e5-base dense,l02,zh,True,3.0,laplace:2,0.845365047454834
+e5-base dense,l02,mixed,True,1.0,laplace:4,0.8937793970108032
+e5-base dense,l03,en,True,1.0,laplace:5,0.7927689552307129
+e5-base dense,l03,zh,True,1.0,laplace:5,0.8431065082550049
+e5-base dense,l03,mixed,True,1.0,laplace:5,0.8722714185714722
+e5-base dense,l04,en,True,1.0,laplace:5,0.8510429263114929
+e5-base dense,l04,zh,True,1.0,laplace:5,0.8554712533950806
+e5-base dense,l04,mixed,True,1.0,laplace:5,0.8999893069267273
+e5-base dense,l05,en,True,1.0,laplace:5,0.830305814743042
+e5-base dense,l05,zh,True,1.0,laplace:5,0.8384355902671814
+e5-base dense,l05,mixed,True,1.0,laplace:6,0.8582414388656616
+e5-base dense,l06,en,True,7.0,laplace:4,0.8304269313812256
+e5-base dense,l06,zh,True,6.0,laplace:2,0.8504527807235718
+e5-base dense,l06,mixed,True,6.0,laplace:4,0.8598815202713013
+e5-base dense,l07,en,True,1.0,laplace:8,0.7945391535758972
+e5-base dense,l07,zh,True,1.0,laplace:8,0.8458461165428162
+e5-base dense,l07,mixed,True,1.0,laplace:8,0.8358393907546997
+e5-base dense,l08,en,True,2.0,laplace:16,0.7801024913787842
+e5-base dense,l08,zh,True,1.0,laplace:9,0.8402495384216309
+e5-base dense,l08,mixed,True,1.0,laplace:9,0.8359279632568359
+e5-base dense,l09,en,True,1.0,laplace:10,0.8329251408576965
+e5-base dense,l09,zh,True,1.0,laplace:10,0.8621602654457092
+e5-base dense,l09,mixed,True,1.0,laplace:10,0.8849159479141235
+e5-base dense,l10,en,True,1.0,laplace:11,0.8457790613174438
+e5-base dense,l10,zh,True,2.0,laplace:2,0.8610215783119202
+e5-base dense,l10,mixed,True,1.0,laplace:11,0.8785947561264038
+e5-base dense,l11,en,True,1.0,laplace:12,0.8358026742935181
+e5-base dense,l11,zh,True,1.0,laplace:12,0.8429273366928101
+e5-base dense,l11,mixed,True,1.0,laplace:12,0.8545715808868408
+e5-base dense,l12,en,True,1.0,laplace:13,0.8400639295578003
+e5-base dense,l12,zh,True,1.0,laplace:13,0.8576186299324036
+e5-base dense,l12,mixed,True,1.0,laplace:13,0.8750794529914856
+e5-base dense,l13,en,True,1.0,laplace:14,0.8338243961334229
+e5-base dense,l13,zh,True,1.0,laplace:14,0.8551908731460571
+e5-base dense,l13,mixed,True,1.0,laplace:14,0.8751426339149475
+e5-base dense,l14,en,True,1.0,laplace:14,0.8440613150596619
+e5-base dense,l14,zh,True,1.0,laplace:14,0.8700006008148193
+e5-base dense,l14,mixed,True,1.0,laplace:14,0.8878511786460876
+e5-base dense,o01,en,True,1.0,opamp:3,0.8743696808815002
+e5-base dense,o01,zh,True,,hashing:13,0.8226755857467651
+e5-base dense,o01,mixed,True,1.0,opamp:3,0.8519515991210938
+e5-base dense,o02,en,True,1.0,opamp:4,0.7905374765396118
+e5-base dense,o02,zh,True,,laplace:10,0.7793925404548645
+e5-base dense,o02,mixed,True,1.0,opamp:4,0.7872569561004639
+e5-base dense,o03,en,True,2.0,opamp:11,0.8563095331192017
+e5-base dense,o03,zh,True,,laplace:11,0.8089898228645325
+e5-base dense,o03,mixed,True,2.0,opamp:11,0.870948076248169
+e5-base dense,o04,en,True,1.0,opamp:6,0.8505644798278809
+e5-base dense,o04,zh,True,5.0,laplace:11,0.8069447875022888
+e5-base dense,o04,mixed,True,1.0,opamp:6,0.8530846238136292
+e5-base dense,o05,en,True,1.0,opamp:7,0.8788250684738159
+e5-base dense,o05,zh,True,,laplace:3,0.8277466297149658
+e5-base dense,o05,mixed,True,1.0,opamp:7,0.8369845747947693
+e5-base dense,o06,en,True,1.0,opamp:8,0.8742356896400452
+e5-base dense,o06,zh,True,,laplace:3,0.8152738809585571
+e5-base dense,o06,mixed,True,1.0,opamp:8,0.8507314920425415
+e5-base dense,o07,en,True,1.0,opamp:9,0.8161885142326355
+e5-base dense,o07,zh,True,,laplace:7,0.7973122596740723
+e5-base dense,o07,mixed,True,1.0,opamp:9,0.7922050952911377
+e5-base dense,o08,en,True,5.0,opamp:3,0.8465495109558105
+e5-base dense,o08,zh,True,,laplace:9,0.8179787397384644
+e5-base dense,o08,mixed,True,9.0,opamp:3,0.8452184200286865
+e5-base dense,o09,en,True,1.0,opamp:10,0.8400993943214417
+e5-base dense,o09,zh,True,,laplace:3,0.8327997922897339
+e5-base dense,o09,mixed,True,3.0,laplace:3,0.8365352153778076
+e5-base dense,o10,en,True,1.0,opamp:11,0.8734539747238159
+e5-base dense,o10,zh,True,,hashing:10,0.8229196667671204
+e5-base dense,o10,mixed,True,3.0,laplace:10,0.8354359865188599
+e5-base dense,o11,en,True,1.0,opamp:12,0.8606956601142883
+e5-base dense,o11,zh,True,,laplace:3,0.8299028873443604
+e5-base dense,o11,mixed,True,1.0,opamp:12,0.8363205790519714
+e5-base dense,o12,en,True,1.0,opamp:13,0.8673728704452515
+e5-base dense,o12,zh,True,,laplace:2,0.8160011768341064
+e5-base dense,o12,mixed,True,1.0,opamp:13,0.8554092645645142
+e5-base dense,o13,en,True,1.0,opamp:14,0.8415672779083252
+e5-base dense,o13,zh,True,,laplace:12,0.814458429813385
+e5-base dense,o13,mixed,True,1.0,opamp:14,0.8375106453895569
+e5-base dense,o14,en,True,1.0,opamp:14,0.852635383605957
+e5-base dense,o14,zh,True,,laplace:2,0.8098307847976685
+e5-base dense,o14,mixed,True,,hashing:7,0.8254684805870056
+e5-base dense,h01,en,True,1.0,hashing:3,0.807621955871582
+e5-base dense,h01,zh,True,1.0,hashing:3,0.8731582164764404
+e5-base dense,h01,mixed,True,1.0,hashing:3,0.8647826910018921
+e5-base dense,h02,en,True,1.0,hashing:4,0.7981041669845581
+e5-base dense,h02,zh,True,1.0,hashing:4,0.8884210586547852
+e5-base dense,h02,mixed,True,1.0,hashing:4,0.8663754463195801
+e5-base dense,h03,en,True,6.0,opamp:9,0.7926844358444214
+e5-base dense,h03,zh,True,1.0,hashing:4,0.8193193674087524
+e5-base dense,h03,mixed,True,1.0,hashing:4,0.8528056740760803
+e5-base dense,h04,en,True,1.0,hashing:5,0.8109897375106812
+e5-base dense,h04,zh,True,1.0,hashing:5,0.8916707038879395
+e5-base dense,h04,mixed,True,1.0,hashing:5,0.8726969957351685
+e5-base dense,h05,en,True,1.0,hashing:6,0.7932907342910767
+e5-base dense,h05,zh,True,1.0,hashing:6,0.8562970161437988
+e5-base dense,h05,mixed,True,1.0,hashing:6,0.8599461317062378
+e5-base dense,h06,en,True,1.0,hashing:7,0.7723628282546997
+e5-base dense,h06,zh,True,1.0,hashing:7,0.8395461440086365
+e5-base dense,h06,mixed,True,1.0,hashing:7,0.8602951169013977
+e5-base dense,h07,en,True,1.0,hashing:8,0.805328905582428
+e5-base dense,h07,zh,True,1.0,hashing:8,0.8440760374069214
+e5-base dense,h07,mixed,True,1.0,hashing:8,0.8708868026733398
+e5-base dense,h08,en,True,3.0,hashing:1,0.7680774927139282
+e5-base dense,h08,zh,True,2.0,hashing:4,0.8631678223609924
+e5-base dense,h08,mixed,True,2.0,hashing:12,0.8367329835891724
+e5-base dense,h09,en,True,1.0,hashing:9,0.7804595232009888
+e5-base dense,h09,zh,True,1.0,hashing:9,0.8716248273849487
+e5-base dense,h09,mixed,True,1.0,hashing:9,0.8418512344360352
+e5-base dense,h10,en,True,1.0,hashing:10,0.7944471836090088
+e5-base dense,h10,zh,True,1.0,hashing:10,0.8637051582336426
+e5-base dense,h10,mixed,True,1.0,hashing:10,0.859228253364563
+e5-base dense,h11,en,True,1.0,hashing:11,0.8332257270812988
+e5-base dense,h11,zh,True,1.0,hashing:11,0.8719669580459595
+e5-base dense,h11,mixed,True,1.0,hashing:11,0.8754400014877319
+e5-base dense,h12,en,True,1.0,hashing:12,0.8061229586601257
+e5-base dense,h12,zh,True,1.0,hashing:12,0.8577057123184204
+e5-base dense,h12,mixed,True,1.0,hashing:12,0.8699865937232971
+e5-base dense,h13,en,True,2.0,opamp:4,0.7979838848114014
+e5-base dense,h13,zh,True,1.0,hashing:13,0.8309963345527649
+e5-base dense,h13,mixed,True,1.0,hashing:13,0.8426064848899841
+e5-base dense,h14,en,True,1.0,hashing:14,0.7951827049255371
+e5-base dense,h14,zh,True,1.0,hashing:14,0.8733518123626709
+e5-base dense,h14,mixed,True,1.0,hashing:14,0.8555855751037598
+e5-base dense,n01,en,False,,opamp:4,0.7847635746002197
+e5-base dense,n01,zh,False,,laplace:12,0.8124906420707703
+e5-base dense,n02,en,False,,hashing:7,0.7409758567810059
+e5-base dense,n02,zh,False,,hashing:8,0.8368830680847168
+e5-base dense,n03,en,False,,hashing:14,0.7771170139312744
+e5-base dense,n03,zh,False,,hashing:14,0.8476823568344116
+e5-base dense,n04,en,False,,opamp:4,0.8063482642173767
+e5-base dense,n04,zh,False,,laplace:10,0.8121778964996338
+e5-base dense,n05,en,False,,laplace:3,0.786933958530426
+e5-base dense,n05,zh,False,,laplace:3,0.8264503479003906
+e5-base dense,n06,en,False,,hashing:5,0.787437915802002
+e5-base dense,n06,zh,False,,hashing:4,0.8351994752883911
+e5-base + BM25 (hybrid),l01,en,True,1.0,laplace:3,0.8476166129112244
+e5-base + BM25 (hybrid),l01,zh,True,1.0,laplace:3,0.8721261620521545
+e5-base + BM25 (hybrid),l01,mixed,True,1.0,laplace:3,0.8735266923904419
+e5-base + BM25 (hybrid),l02,en,True,1.0,laplace:4,0.8598403930664062
+e5-base + BM25 (hybrid),l02,zh,True,4.0,laplace:1,0.845365047454834
+e5-base + BM25 (hybrid),l02,mixed,True,1.0,laplace:4,0.8937793970108032
+e5-base + BM25 (hybrid),l03,en,True,1.0,laplace:5,0.7927689552307129
+e5-base + BM25 (hybrid),l03,zh,True,1.0,laplace:5,0.8431065082550049
+e5-base + BM25 (hybrid),l03,mixed,True,1.0,laplace:5,0.8722714185714722
+e5-base + BM25 (hybrid),l04,en,True,1.0,laplace:5,0.8510429263114929
+e5-base + BM25 (hybrid),l04,zh,True,1.0,laplace:5,0.8554712533950806
+e5-base + BM25 (hybrid),l04,mixed,True,1.0,laplace:5,0.8999893069267273
+e5-base + BM25 (hybrid),l05,en,True,1.0,laplace:6,0.830305814743042
+e5-base + BM25 (hybrid),l05,zh,True,1.0,laplace:5,0.8384355902671814
+e5-base + BM25 (hybrid),l05,mixed,True,1.0,laplace:6,0.8582414388656616
+e5-base + BM25 (hybrid),l06,en,True,7.0,laplace:4,0.8304269313812256
+e5-base + BM25 (hybrid),l06,zh,True,4.0,laplace:1,0.8504527807235718
+e5-base + BM25 (hybrid),l06,mixed,True,4.0,laplace:4,0.8598815202713013
+e5-base + BM25 (hybrid),l07,en,True,1.0,laplace:8,0.7945391535758972
+e5-base + BM25 (hybrid),l07,zh,True,1.0,laplace:8,0.8458461165428162
+e5-base + BM25 (hybrid),l07,mixed,True,1.0,laplace:8,0.8358393907546997
+e5-base + BM25 (hybrid),l08,en,True,1.0,laplace:9,0.7801024913787842
+e5-base + BM25 (hybrid),l08,zh,True,1.0,laplace:9,0.8402495384216309
+e5-base + BM25 (hybrid),l08,mixed,True,1.0,laplace:9,0.8359279632568359
+e5-base + BM25 (hybrid),l09,en,True,1.0,laplace:10,0.8329251408576965
+e5-base + BM25 (hybrid),l09,zh,True,1.0,laplace:10,0.8621602654457092
+e5-base + BM25 (hybrid),l09,mixed,True,1.0,laplace:10,0.8849159479141235
+e5-base + BM25 (hybrid),l10,en,True,2.0,laplace:16,0.8457790613174438
+e5-base + BM25 (hybrid),l10,zh,True,3.0,laplace:2,0.8610215783119202
+e5-base + BM25 (hybrid),l10,mixed,True,2.0,laplace:16,0.8785947561264038
+e5-base + BM25 (hybrid),l11,en,True,1.0,laplace:12,0.8358026742935181
+e5-base + BM25 (hybrid),l11,zh,True,2.0,laplace:3,0.8429273366928101
+e5-base + BM25 (hybrid),l11,mixed,True,1.0,laplace:12,0.8545715808868408
+e5-base + BM25 (hybrid),l12,en,True,1.0,laplace:13,0.8400639295578003
+e5-base + BM25 (hybrid),l12,zh,True,1.0,laplace:13,0.8576186299324036
+e5-base + BM25 (hybrid),l12,mixed,True,1.0,laplace:13,0.8750794529914856
+e5-base + BM25 (hybrid),l13,en,True,1.0,laplace:14,0.8338243961334229
+e5-base + BM25 (hybrid),l13,zh,True,1.0,laplace:14,0.8551908731460571
+e5-base + BM25 (hybrid),l13,mixed,True,1.0,laplace:14,0.8751426339149475
+e5-base + BM25 (hybrid),l14,en,True,1.0,laplace:14,0.8440613150596619
+e5-base + BM25 (hybrid),l14,zh,True,1.0,laplace:14,0.8700006008148193
+e5-base + BM25 (hybrid),l14,mixed,True,1.0,laplace:14,0.8878511786460876
+e5-base + BM25 (hybrid),o01,en,True,1.0,opamp:3,0.8743696808815002
+e5-base + BM25 (hybrid),o01,zh,True,,laplace:9,0.8226755857467651
+e5-base + BM25 (hybrid),o01,mixed,True,1.0,opamp:3,0.8519515991210938
+e5-base + BM25 (hybrid),o02,en,True,1.0,opamp:4,0.7905374765396118
+e5-base + BM25 (hybrid),o02,zh,True,,laplace:10,0.7793925404548645
+e5-base + BM25 (hybrid),o02,mixed,True,1.0,opamp:4,0.7872569561004639
+e5-base + BM25 (hybrid),o03,en,True,2.0,opamp:6,0.8563095331192017
+e5-base + BM25 (hybrid),o03,zh,True,,laplace:3,0.8089898228645325
+e5-base + BM25 (hybrid),o03,mixed,True,2.0,opamp:6,0.870948076248169
+e5-base + BM25 (hybrid),o04,en,True,1.0,opamp:6,0.8505644798278809
+e5-base + BM25 (hybrid),o04,zh,True,,laplace:3,0.8069447875022888
+e5-base + BM25 (hybrid),o04,mixed,True,1.0,opamp:6,0.8530846238136292
+e5-base + BM25 (hybrid),o05,en,True,1.0,opamp:7,0.8788250684738159
+e5-base + BM25 (hybrid),o05,zh,True,,laplace:10,0.8277466297149658
+e5-base + BM25 (hybrid),o05,mixed,True,1.0,opamp:7,0.8369845747947693
+e5-base + BM25 (hybrid),o06,en,True,2.0,opamp:2,0.8742356896400452
+e5-base + BM25 (hybrid),o06,zh,True,,laplace:3,0.8152738809585571
+e5-base + BM25 (hybrid),o06,mixed,True,2.0,opamp:2,0.8507314920425415
+e5-base + BM25 (hybrid),o07,en,True,1.0,opamp:9,0.8161885142326355
+e5-base + BM25 (hybrid),o07,zh,True,,laplace:7,0.7973122596740723
+e5-base + BM25 (hybrid),o07,mixed,True,1.0,opamp:9,0.7922050952911377
+e5-base + BM25 (hybrid),o08,en,True,5.0,opamp:3,0.8465495109558105
+e5-base + BM25 (hybrid),o08,zh,True,,laplace:9,0.8179787397384644
+e5-base + BM25 (hybrid),o08,mixed,True,7.0,opamp:3,0.8452184200286865
+e5-base + BM25 (hybrid),o09,en,True,1.0,opamp:10,0.8400993943214417
+e5-base + BM25 (hybrid),o09,zh,True,,laplace:3,0.8327997922897339
+e5-base + BM25 (hybrid),o09,mixed,True,1.0,opamp:10,0.8365352153778076
+e5-base + BM25 (hybrid),o10,en,True,1.0,opamp:11,0.8734539747238159
+e5-base + BM25 (hybrid),o10,zh,True,,laplace:3,0.8229196667671204
+e5-base + BM25 (hybrid),o10,mixed,True,2.0,opamp:12,0.8354359865188599
+e5-base + BM25 (hybrid),o11,en,True,1.0,opamp:12,0.8606956601142883
+e5-base + BM25 (hybrid),o11,zh,True,10.0,laplace:3,0.8299028873443604
+e5-base + BM25 (hybrid),o11,mixed,True,1.0,opamp:12,0.8363205790519714
+e5-base + BM25 (hybrid),o12,en,True,1.0,opamp:13,0.8673728704452515
+e5-base + BM25 (hybrid),o12,zh,True,,laplace:2,0.8160011768341064
+e5-base + BM25 (hybrid),o12,mixed,True,1.0,opamp:13,0.8554092645645142
+e5-base + BM25 (hybrid),o13,en,True,1.0,opamp:14,0.8415672779083252
+e5-base + BM25 (hybrid),o13,zh,True,,laplace:2,0.814458429813385
+e5-base + BM25 (hybrid),o13,mixed,True,1.0,opamp:14,0.8375106453895569
+e5-base + BM25 (hybrid),o14,en,True,1.0,opamp:14,0.852635383605957
+e5-base + BM25 (hybrid),o14,zh,True,,laplace:2,0.8098307847976685
+e5-base + BM25 (hybrid),o14,mixed,True,3.0,laplace:2,0.8254684805870056
+e5-base + BM25 (hybrid),h01,en,True,1.0,hashing:3,0.807621955871582
+e5-base + BM25 (hybrid),h01,zh,True,1.0,hashing:3,0.8731582164764404
+e5-base + BM25 (hybrid),h01,mixed,True,1.0,hashing:3,0.8647826910018921
+e5-base + BM25 (hybrid),h02,en,True,1.0,hashing:4,0.7981041669845581
+e5-base + BM25 (hybrid),h02,zh,True,1.0,hashing:4,0.8884210586547852
+e5-base + BM25 (hybrid),h02,mixed,True,1.0,hashing:4,0.8663754463195801
+e5-base + BM25 (hybrid),h03,en,True,1.0,hashing:4,0.7926844358444214
+e5-base + BM25 (hybrid),h03,zh,True,1.0,hashing:4,0.8193193674087524
+e5-base + BM25 (hybrid),h03,mixed,True,1.0,hashing:4,0.8528056740760803
+e5-base + BM25 (hybrid),h04,en,True,1.0,hashing:5,0.8109897375106812
+e5-base + BM25 (hybrid),h04,zh,True,1.0,hashing:5,0.8916707038879395
+e5-base + BM25 (hybrid),h04,mixed,True,1.0,hashing:5,0.8726969957351685
+e5-base + BM25 (hybrid),h05,en,True,1.0,hashing:6,0.7932907342910767
+e5-base + BM25 (hybrid),h05,zh,True,1.0,hashing:6,0.8562970161437988
+e5-base + BM25 (hybrid),h05,mixed,True,1.0,hashing:6,0.8599461317062378
+e5-base + BM25 (hybrid),h06,en,True,1.0,hashing:7,0.7723628282546997
+e5-base + BM25 (hybrid),h06,zh,True,2.0,hashing:2,0.8395461440086365
+e5-base + BM25 (hybrid),h06,mixed,True,2.0,hashing:6,0.8602951169013977
+e5-base + BM25 (hybrid),h07,en,True,1.0,hashing:8,0.805328905582428
+e5-base + BM25 (hybrid),h07,zh,True,1.0,hashing:8,0.8440760374069214
+e5-base + BM25 (hybrid),h07,mixed,True,1.0,hashing:8,0.8708868026733398
+e5-base + BM25 (hybrid),h08,en,True,2.0,hashing:1,0.7680774927139282
+e5-base + BM25 (hybrid),h08,zh,True,3.0,hashing:4,0.8631678223609924
+e5-base + BM25 (hybrid),h08,mixed,True,1.0,hashing:8,0.8367329835891724
+e5-base + BM25 (hybrid),h09,en,True,3.0,hashing:3,0.7804595232009888
+e5-base + BM25 (hybrid),h09,zh,True,2.0,hashing:10,0.8716248273849487
+e5-base + BM25 (hybrid),h09,mixed,True,7.0,hashing:8,0.8418512344360352
+e5-base + BM25 (hybrid),h10,en,True,1.0,hashing:10,0.7944471836090088
+e5-base + BM25 (hybrid),h10,zh,True,1.0,hashing:10,0.8637051582336426
+e5-base + BM25 (hybrid),h10,mixed,True,1.0,hashing:10,0.859228253364563
+e5-base + BM25 (hybrid),h11,en,True,1.0,hashing:11,0.8332257270812988
+e5-base + BM25 (hybrid),h11,zh,True,1.0,hashing:11,0.8719669580459595
+e5-base + BM25 (hybrid),h11,mixed,True,1.0,hashing:11,0.8754400014877319
+e5-base + BM25 (hybrid),h12,en,True,1.0,hashing:12,0.8061229586601257
+e5-base + BM25 (hybrid),h12,zh,True,1.0,hashing:12,0.8577057123184204
+e5-base + BM25 (hybrid),h12,mixed,True,1.0,hashing:12,0.8699865937232971
+e5-base + BM25 (hybrid),h13,en,True,1.0,hashing:13,0.7979838848114014
+e5-base + BM25 (hybrid),h13,zh,True,1.0,hashing:13,0.8309963345527649
+e5-base + BM25 (hybrid),h13,mixed,True,1.0,hashing:13,0.8426064848899841
+e5-base + BM25 (hybrid),h14,en,True,,hashing:3,0.7951827049255371
+e5-base + BM25 (hybrid),h14,zh,True,1.0,hashing:14,0.8733518123626709
+e5-base + BM25 (hybrid),h14,mixed,True,3.0,hashing:5,0.8555855751037598
+e5-base + BM25 (hybrid),n01,en,False,,laplace:1,0.7847635746002197
+e5-base + BM25 (hybrid),n01,zh,False,,hashing:15,0.8124906420707703
+e5-base + BM25 (hybrid),n02,en,False,,laplace:1,0.7409758567810059
+e5-base + BM25 (hybrid),n02,zh,False,,laplace:3,0.8368830680847168
+e5-base + BM25 (hybrid),n03,en,False,,laplace:8,0.7771170139312744
+e5-base + BM25 (hybrid),n03,zh,False,,hashing:14,0.8476823568344116
+e5-base + BM25 (hybrid),n04,en,False,,opamp:7,0.8063482642173767
+e5-base + BM25 (hybrid),n04,zh,False,,laplace:3,0.8121778964996338
+e5-base + BM25 (hybrid),n05,en,False,,laplace:16,0.786933958530426
+e5-base + BM25 (hybrid),n05,zh,False,,laplace:3,0.8264503479003906
+e5-base + BM25 (hybrid),n06,en,False,,laplace:7,0.787437915802002
+e5-base + BM25 (hybrid),n06,zh,False,,hashing:4,0.8351994752883911
+bge-m3 dense,l01,en,True,1.0,laplace:3,0.6762438416481018
+bge-m3 dense,l01,zh,True,1.0,laplace:3,0.6852397322654724
+bge-m3 dense,l01,mixed,True,1.0,laplace:3,0.7089137434959412
+bge-m3 dense,l02,en,True,1.0,laplace:4,0.6289186477661133
+bge-m3 dense,l02,zh,True,1.0,laplace:4,0.6225175857543945
+bge-m3 dense,l02,mixed,True,1.0,laplace:4,0.6477741599082947
+bge-m3 dense,l03,en,True,1.0,laplace:5,0.5794171094894409
+bge-m3 dense,l03,zh,True,1.0,laplace:5,0.6297930479049683
+bge-m3 dense,l03,mixed,True,1.0,laplace:5,0.6151743531227112
+bge-m3 dense,l04,en,True,1.0,laplace:5,0.6522148847579956
+bge-m3 dense,l04,zh,True,1.0,laplace:5,0.6314887404441833
+bge-m3 dense,l04,mixed,True,1.0,laplace:5,0.6823368072509766
+bge-m3 dense,l05,en,True,1.0,laplace:6,0.6271023750305176
+bge-m3 dense,l05,zh,True,1.0,laplace:5,0.6281220316886902
+bge-m3 dense,l05,mixed,True,1.0,laplace:6,0.6554515957832336
+bge-m3 dense,l06,en,True,9.0,laplace:4,0.533959150314331
+bge-m3 dense,l06,zh,True,9.0,laplace:2,0.5891504883766174
+bge-m3 dense,l06,mixed,True,5.0,laplace:3,0.5505990386009216
+bge-m3 dense,l07,en,True,1.0,laplace:8,0.6181992888450623
+bge-m3 dense,l07,zh,True,2.0,laplace:3,0.6191954016685486
+bge-m3 dense,l07,mixed,True,2.0,laplace:9,0.6067021489143372
+bge-m3 dense,l08,en,True,1.0,laplace:9,0.48728805780410767
+bge-m3 dense,l08,zh,True,1.0,laplace:9,0.6082615256309509
+bge-m3 dense,l08,mixed,True,1.0,laplace:9,0.5334914326667786
+bge-m3 dense,l09,en,True,1.0,laplace:10,0.6496566534042358
+bge-m3 dense,l09,zh,True,1.0,laplace:10,0.6774534583091736
+bge-m3 dense,l09,mixed,True,1.0,laplace:10,0.6506192684173584
+bge-m3 dense,l10,en,True,1.0,laplace:11,0.6351395845413208
+bge-m3 dense,l10,zh,True,1.0,laplace:11,0.6589290499687195
+bge-m3 dense,l10,mixed,True,1.0,laplace:11,0.6540455222129822
+bge-m3 dense,l11,en,True,1.0,laplace:12,0.6082916855812073
+bge-m3 dense,l11,zh,True,1.0,laplace:12,0.635779619216919
+bge-m3 dense,l11,mixed,True,1.0,laplace:12,0.6151201725006104
+bge-m3 dense,l12,en,True,1.0,laplace:13,0.6689953804016113
+bge-m3 dense,l12,zh,True,1.0,laplace:13,0.6811756491661072
+bge-m3 dense,l12,mixed,True,1.0,laplace:13,0.6004632711410522
+bge-m3 dense,l13,en,True,1.0,laplace:14,0.6269792318344116
+bge-m3 dense,l13,zh,True,1.0,laplace:14,0.5908681154251099
+bge-m3 dense,l13,mixed,True,1.0,laplace:14,0.6560714840888977
+bge-m3 dense,l14,en,True,1.0,laplace:14,0.6777955889701843
+bge-m3 dense,l14,zh,True,1.0,laplace:14,0.6954085826873779
+bge-m3 dense,l14,mixed,True,1.0,laplace:14,0.6873123049736023
+bge-m3 dense,o01,en,True,1.0,opamp:3,0.6560360789299011
+bge-m3 dense,o01,zh,True,3.0,opamp:2,0.5259500741958618
+bge-m3 dense,o01,mixed,True,1.0,opamp:3,0.6799710392951965
+bge-m3 dense,o02,en,True,1.0,opamp:4,0.5008213520050049
+bge-m3 dense,o02,zh,True,1.0,opamp:4,0.44513949751853943
+bge-m3 dense,o02,mixed,True,1.0,opamp:4,0.5038852095603943
+bge-m3 dense,o03,en,True,1.0,opamp:5,0.6893876791000366
+bge-m3 dense,o03,zh,True,4.0,opamp:11,0.591102123260498
+bge-m3 dense,o03,mixed,True,2.0,opamp:11,0.7092053890228271
+bge-m3 dense,o04,en,True,1.0,opamp:6,0.6686277389526367
+bge-m3 dense,o04,zh,True,2.0,opamp:12,0.6004791855812073
+bge-m3 dense,o04,mixed,True,1.0,opamp:6,0.6166176199913025
+bge-m3 dense,o05,en,True,1.0,opamp:7,0.6620298027992249
+bge-m3 dense,o05,zh,True,1.0,opamp:7,0.5321913361549377
+bge-m3 dense,o05,mixed,True,1.0,opamp:7,0.6708139777183533
+bge-m3 dense,o06,en,True,1.0,opamp:8,0.6704436540603638
+bge-m3 dense,o06,zh,True,4.0,laplace:3,0.5709802508354187
+bge-m3 dense,o06,mixed,True,1.0,opamp:8,0.6640150547027588
+bge-m3 dense,o07,en,True,1.0,opamp:9,0.4573812782764435
+bge-m3 dense,o07,zh,True,1.0,opamp:9,0.488194078207016
+bge-m3 dense,o07,mixed,True,1.0,opamp:9,0.4598614275455475
+bge-m3 dense,o08,en,True,4.0,opamp:3,0.6323147416114807
+bge-m3 dense,o08,zh,True,1.0,opamp:10,0.5351544618606567
+bge-m3 dense,o08,mixed,True,4.0,opamp:3,0.6423378586769104
+bge-m3 dense,o09,en,True,1.0,opamp:10,0.6178487539291382
+bge-m3 dense,o09,zh,True,2.0,laplace:3,0.5837015509605408
+bge-m3 dense,o09,mixed,True,1.0,opamp:10,0.6527881026268005
+bge-m3 dense,o10,en,True,2.0,opamp:12,0.645063579082489
+bge-m3 dense,o10,zh,True,2.0,opamp:12,0.5332105159759521
+bge-m3 dense,o10,mixed,True,2.0,opamp:12,0.6663129925727844
+bge-m3 dense,o11,en,True,1.0,opamp:12,0.6740568280220032
+bge-m3 dense,o11,zh,True,1.0,opamp:12,0.630662739276886
+bge-m3 dense,o11,mixed,True,1.0,opamp:12,0.6873671412467957
+bge-m3 dense,o12,en,True,1.0,opamp:13,0.6968303322792053
+bge-m3 dense,o12,zh,True,1.0,opamp:13,0.5354077219963074
+bge-m3 dense,o12,mixed,True,1.0,opamp:13,0.7121986150741577
+bge-m3 dense,o13,en,True,1.0,opamp:14,0.6259573698043823
+bge-m3 dense,o13,zh,True,2.0,laplace:12,0.5210182070732117
+bge-m3 dense,o13,mixed,True,1.0,opamp:14,0.6288411021232605
+bge-m3 dense,o14,en,True,1.0,opamp:14,0.6636021733283997
+bge-m3 dense,o14,zh,True,1.0,opamp:14,0.5399079918861389
+bge-m3 dense,o14,mixed,True,1.0,opamp:14,0.5968390703201294
+bge-m3 dense,h01,en,True,1.0,hashing:3,0.6099416017532349
+bge-m3 dense,h01,zh,True,1.0,hashing:3,0.7360491156578064
+bge-m3 dense,h01,mixed,True,1.0,hashing:3,0.6431905627250671
+bge-m3 dense,h02,en,True,1.0,hashing:4,0.5406186580657959
+bge-m3 dense,h02,zh,True,1.0,hashing:4,0.6866430044174194
+bge-m3 dense,h02,mixed,True,1.0,hashing:4,0.5677986741065979
+bge-m3 dense,h03,en,True,1.0,hashing:4,0.5172328948974609
+bge-m3 dense,h03,zh,True,1.0,hashing:4,0.5030178427696228
+bge-m3 dense,h03,mixed,True,1.0,hashing:4,0.5525217056274414
+bge-m3 dense,h04,en,True,1.0,hashing:5,0.6170539259910583
+bge-m3 dense,h04,zh,True,1.0,hashing:5,0.7343177795410156
+bge-m3 dense,h04,mixed,True,1.0,hashing:5,0.6171244978904724
+bge-m3 dense,h05,en,True,1.0,hashing:6,0.5136290192604065
+bge-m3 dense,h05,zh,True,1.0,hashing:6,0.6071764826774597
+bge-m3 dense,h05,mixed,True,1.0,hashing:6,0.5711331963539124
+bge-m3 dense,h06,en,True,1.0,hashing:7,0.4469958245754242
+bge-m3 dense,h06,zh,True,1.0,hashing:7,0.5268243551254272
+bge-m3 dense,h06,mixed,True,2.0,hashing:6,0.5453410744667053
+bge-m3 dense,h07,en,True,1.0,hashing:8,0.5420591831207275
+bge-m3 dense,h07,zh,True,1.0,hashing:8,0.5241906046867371
+bge-m3 dense,h07,mixed,True,1.0,hashing:8,0.5743749141693115
+bge-m3 dense,h08,en,True,1.0,hashing:8,0.5162467360496521
+bge-m3 dense,h08,zh,True,2.0,hashing:4,0.6123529076576233
+bge-m3 dense,h08,mixed,True,1.0,hashing:8,0.5475724935531616
+bge-m3 dense,h09,en,True,1.0,hashing:9,0.5510042905807495
+bge-m3 dense,h09,zh,True,1.0,hashing:9,0.6553890705108643
+bge-m3 dense,h09,mixed,True,1.0,hashing:9,0.5284398794174194
+bge-m3 dense,h10,en,True,1.0,hashing:10,0.5187475681304932
+bge-m3 dense,h10,zh,True,1.0,hashing:10,0.6304483413696289
+bge-m3 dense,h10,mixed,True,1.0,hashing:10,0.6153563857078552
+bge-m3 dense,h11,en,True,1.0,hashing:11,0.5609517693519592
+bge-m3 dense,h11,zh,True,1.0,hashing:11,0.7162177562713623
+bge-m3 dense,h11,mixed,True,1.0,hashing:11,0.6822437644004822
+bge-m3 dense,h12,en,True,1.0,hashing:12,0.5713226795196533
+bge-m3 dense,h12,zh,True,1.0,hashing:12,0.6323070526123047
+bge-m3 dense,h12,mixed,True,1.0,hashing:12,0.5908459424972534
+bge-m3 dense,h13,en,True,1.0,hashing:13,0.4879944324493408
+bge-m3 dense,h13,zh,True,1.0,hashing:13,0.4925893545150757
+bge-m3 dense,h13,mixed,True,1.0,hashing:13,0.5065696239471436
+bge-m3 dense,h14,en,True,1.0,hashing:14,0.5399713516235352
+bge-m3 dense,h14,zh,True,1.0,hashing:14,0.6914977431297302
+bge-m3 dense,h14,mixed,True,1.0,hashing:14,0.5466288924217224
+bge-m3 dense,n01,en,False,,laplace:5,0.4427769184112549
+bge-m3 dense,n01,zh,False,,laplace:12,0.45216551423072815
+bge-m3 dense,n02,en,False,,hashing:5,0.4004398584365845
+bge-m3 dense,n02,zh,False,,hashing:7,0.45614588260650635
+bge-m3 dense,n03,en,False,,hashing:14,0.47752949595451355
+bge-m3 dense,n03,zh,False,,hashing:14,0.5532203316688538
+bge-m3 dense,n04,en,False,,opamp:13,0.485844224691391
+bge-m3 dense,n04,zh,False,,laplace:12,0.443785697221756
+bge-m3 dense,n05,en,False,,laplace:12,0.4672009348869324
+bge-m3 dense,n05,zh,False,,laplace:12,0.5153734683990479
+bge-m3 dense,n06,en,False,,hashing:13,0.4935474097728729
+bge-m3 dense,n06,zh,False,,hashing:13,0.5251392126083374
+bge-m3 + BM25 (hybrid),l01,en,True,1.0,laplace:3,0.6762438416481018
+bge-m3 + BM25 (hybrid),l01,zh,True,1.0,laplace:3,0.6852397322654724
+bge-m3 + BM25 (hybrid),l01,mixed,True,1.0,laplace:3,0.7089137434959412
+bge-m3 + BM25 (hybrid),l02,en,True,1.0,laplace:4,0.6289186477661133
+bge-m3 + BM25 (hybrid),l02,zh,True,2.0,laplace:2,0.6225175857543945
+bge-m3 + BM25 (hybrid),l02,mixed,True,1.0,laplace:4,0.6477741599082947
+bge-m3 + BM25 (hybrid),l03,en,True,1.0,laplace:5,0.5794171094894409
+bge-m3 + BM25 (hybrid),l03,zh,True,1.0,laplace:5,0.6297930479049683
+bge-m3 + BM25 (hybrid),l03,mixed,True,1.0,laplace:5,0.6151743531227112
+bge-m3 + BM25 (hybrid),l04,en,True,1.0,laplace:5,0.6522148847579956
+bge-m3 + BM25 (hybrid),l04,zh,True,1.0,laplace:5,0.6314887404441833
+bge-m3 + BM25 (hybrid),l04,mixed,True,1.0,laplace:5,0.6823368072509766
+bge-m3 + BM25 (hybrid),l05,en,True,1.0,laplace:6,0.6271023750305176
+bge-m3 + BM25 (hybrid),l05,zh,True,1.0,laplace:5,0.6281220316886902
+bge-m3 + BM25 (hybrid),l05,mixed,True,1.0,laplace:6,0.6554515957832336
+bge-m3 + BM25 (hybrid),l06,en,True,8.0,laplace:4,0.533959150314331
+bge-m3 + BM25 (hybrid),l06,zh,True,5.0,laplace:2,0.5891504883766174
+bge-m3 + BM25 (hybrid),l06,mixed,True,2.0,laplace:3,0.5505990386009216
+bge-m3 + BM25 (hybrid),l07,en,True,1.0,laplace:8,0.6181992888450623
+bge-m3 + BM25 (hybrid),l07,zh,True,1.0,laplace:8,0.6191954016685486
+bge-m3 + BM25 (hybrid),l07,mixed,True,1.0,laplace:8,0.6067021489143372
+bge-m3 + BM25 (hybrid),l08,en,True,1.0,laplace:9,0.48728805780410767
+bge-m3 + BM25 (hybrid),l08,zh,True,1.0,laplace:9,0.6082615256309509
+bge-m3 + BM25 (hybrid),l08,mixed,True,1.0,laplace:9,0.5334914326667786
+bge-m3 + BM25 (hybrid),l09,en,True,1.0,laplace:10,0.6496566534042358
+bge-m3 + BM25 (hybrid),l09,zh,True,1.0,laplace:10,0.6774534583091736
+bge-m3 + BM25 (hybrid),l09,mixed,True,1.0,laplace:10,0.6506192684173584
+bge-m3 + BM25 (hybrid),l10,en,True,2.0,laplace:16,0.6351395845413208
+bge-m3 + BM25 (hybrid),l10,zh,True,2.0,laplace:2,0.6589290499687195
+bge-m3 + BM25 (hybrid),l10,mixed,True,2.0,laplace:16,0.6540455222129822
+bge-m3 + BM25 (hybrid),l11,en,True,1.0,laplace:12,0.6082916855812073
+bge-m3 + BM25 (hybrid),l11,zh,True,1.0,laplace:12,0.635779619216919
+bge-m3 + BM25 (hybrid),l11,mixed,True,1.0,laplace:12,0.6151201725006104
+bge-m3 + BM25 (hybrid),l12,en,True,1.0,laplace:13,0.6689953804016113
+bge-m3 + BM25 (hybrid),l12,zh,True,1.0,laplace:13,0.6811756491661072
+bge-m3 + BM25 (hybrid),l12,mixed,True,1.0,laplace:13,0.6004632711410522
+bge-m3 + BM25 (hybrid),l13,en,True,1.0,laplace:14,0.6269792318344116
+bge-m3 + BM25 (hybrid),l13,zh,True,1.0,laplace:14,0.5908681154251099
+bge-m3 + BM25 (hybrid),l13,mixed,True,1.0,laplace:14,0.6560714840888977
+bge-m3 + BM25 (hybrid),l14,en,True,1.0,laplace:14,0.6777955889701843
+bge-m3 + BM25 (hybrid),l14,zh,True,1.0,laplace:14,0.6954085826873779
+bge-m3 + BM25 (hybrid),l14,mixed,True,1.0,laplace:14,0.6873123049736023
+bge-m3 + BM25 (hybrid),o01,en,True,2.0,opamp:2,0.6560360789299011
+bge-m3 + BM25 (hybrid),o01,zh,True,3.0,laplace:3,0.5259500741958618
+bge-m3 + BM25 (hybrid),o01,mixed,True,1.0,opamp:3,0.6799710392951965
+bge-m3 + BM25 (hybrid),o02,en,True,1.0,opamp:4,0.5008213520050049
+bge-m3 + BM25 (hybrid),o02,zh,True,5.0,laplace:4,0.44513949751853943
+bge-m3 + BM25 (hybrid),o02,mixed,True,1.0,opamp:4,0.5038852095603943
+bge-m3 + BM25 (hybrid),o03,en,True,1.0,opamp:5,0.6893876791000366
+bge-m3 + BM25 (hybrid),o03,zh,True,4.0,laplace:3,0.591102123260498
+bge-m3 + BM25 (hybrid),o03,mixed,True,2.0,opamp:6,0.7092053890228271
+bge-m3 + BM25 (hybrid),o04,en,True,1.0,opamp:6,0.6686277389526367
+bge-m3 + BM25 (hybrid),o04,zh,True,2.0,laplace:3,0.6004791855812073
+bge-m3 + BM25 (hybrid),o04,mixed,True,1.0,opamp:6,0.6166176199913025
+bge-m3 + BM25 (hybrid),o05,en,True,1.0,opamp:7,0.6620298027992249
+bge-m3 + BM25 (hybrid),o05,zh,True,3.0,opamp:11,0.5321913361549377
+bge-m3 + BM25 (hybrid),o05,mixed,True,1.0,opamp:7,0.6708139777183533
+bge-m3 + BM25 (hybrid),o06,en,True,2.0,opamp:2,0.6704436540603638
+bge-m3 + BM25 (hybrid),o06,zh,True,8.0,laplace:3,0.5709802508354187
+bge-m3 + BM25 (hybrid),o06,mixed,True,1.0,opamp:8,0.6640150547027588
+bge-m3 + BM25 (hybrid),o07,en,True,1.0,opamp:9,0.4573812782764435
+bge-m3 + BM25 (hybrid),o07,zh,True,5.0,laplace:5,0.488194078207016
+bge-m3 + BM25 (hybrid),o07,mixed,True,1.0,opamp:9,0.4598614275455475
+bge-m3 + BM25 (hybrid),o08,en,True,5.0,opamp:3,0.6323147416114807
+bge-m3 + BM25 (hybrid),o08,zh,True,5.0,laplace:9,0.5351544618606567
+bge-m3 + BM25 (hybrid),o08,mixed,True,5.0,opamp:3,0.6423378586769104
+bge-m3 + BM25 (hybrid),o09,en,True,1.0,opamp:10,0.6178487539291382
+bge-m3 + BM25 (hybrid),o09,zh,True,5.0,laplace:3,0.5837015509605408
+bge-m3 + BM25 (hybrid),o09,mixed,True,1.0,opamp:10,0.6527881026268005
+bge-m3 + BM25 (hybrid),o10,en,True,2.0,opamp:12,0.645063579082489
+bge-m3 + BM25 (hybrid),o10,zh,True,6.0,laplace:3,0.5332105159759521
+bge-m3 + BM25 (hybrid),o10,mixed,True,3.0,opamp:12,0.6663129925727844
+bge-m3 + BM25 (hybrid),o11,en,True,1.0,opamp:12,0.6740568280220032
+bge-m3 + BM25 (hybrid),o11,zh,True,1.0,opamp:12,0.630662739276886
+bge-m3 + BM25 (hybrid),o11,mixed,True,1.0,opamp:12,0.6873671412467957
+bge-m3 + BM25 (hybrid),o12,en,True,1.0,opamp:13,0.6968303322792053
+bge-m3 + BM25 (hybrid),o12,zh,True,10.0,laplace:2,0.5354077219963074
+bge-m3 + BM25 (hybrid),o12,mixed,True,1.0,opamp:13,0.7121986150741577
+bge-m3 + BM25 (hybrid),o13,en,True,1.0,opamp:14,0.6259573698043823
+bge-m3 + BM25 (hybrid),o13,zh,True,,laplace:12,0.5210182070732117
+bge-m3 + BM25 (hybrid),o13,mixed,True,1.0,opamp:14,0.6288411021232605
+bge-m3 + BM25 (hybrid),o14,en,True,1.0,opamp:14,0.6636021733283997
+bge-m3 + BM25 (hybrid),o14,zh,True,9.0,laplace:3,0.5399079918861389
+bge-m3 + BM25 (hybrid),o14,mixed,True,1.0,opamp:14,0.5968390703201294
+bge-m3 + BM25 (hybrid),h01,en,True,1.0,hashing:3,0.6099416017532349
+bge-m3 + BM25 (hybrid),h01,zh,True,1.0,hashing:3,0.7360491156578064
+bge-m3 + BM25 (hybrid),h01,mixed,True,1.0,hashing:3,0.6431905627250671
+bge-m3 + BM25 (hybrid),h02,en,True,1.0,hashing:4,0.5406186580657959
+bge-m3 + BM25 (hybrid),h02,zh,True,1.0,hashing:4,0.6866430044174194
+bge-m3 + BM25 (hybrid),h02,mixed,True,1.0,hashing:4,0.5677986741065979
+bge-m3 + BM25 (hybrid),h03,en,True,1.0,hashing:4,0.5172328948974609
+bge-m3 + BM25 (hybrid),h03,zh,True,1.0,hashing:4,0.5030178427696228
+bge-m3 + BM25 (hybrid),h03,mixed,True,1.0,hashing:4,0.5525217056274414
+bge-m3 + BM25 (hybrid),h04,en,True,1.0,hashing:5,0.6170539259910583
+bge-m3 + BM25 (hybrid),h04,zh,True,1.0,hashing:5,0.7343177795410156
+bge-m3 + BM25 (hybrid),h04,mixed,True,1.0,hashing:5,0.6171244978904724
+bge-m3 + BM25 (hybrid),h05,en,True,1.0,hashing:6,0.5136290192604065
+bge-m3 + BM25 (hybrid),h05,zh,True,1.0,hashing:6,0.6071764826774597
+bge-m3 + BM25 (hybrid),h05,mixed,True,1.0,hashing:6,0.5711331963539124
+bge-m3 + BM25 (hybrid),h06,en,True,1.0,hashing:7,0.4469958245754242
+bge-m3 + BM25 (hybrid),h06,zh,True,1.0,hashing:7,0.5268243551254272
+bge-m3 + BM25 (hybrid),h06,mixed,True,2.0,hashing:6,0.5453410744667053
+bge-m3 + BM25 (hybrid),h07,en,True,1.0,hashing:8,0.5420591831207275
+bge-m3 + BM25 (hybrid),h07,zh,True,1.0,hashing:8,0.5241906046867371
+bge-m3 + BM25 (hybrid),h07,mixed,True,1.0,hashing:8,0.5743749141693115
+bge-m3 + BM25 (hybrid),h08,en,True,1.0,hashing:8,0.5162467360496521
+bge-m3 + BM25 (hybrid),h08,zh,True,2.0,hashing:4,0.6123529076576233
+bge-m3 + BM25 (hybrid),h08,mixed,True,1.0,hashing:8,0.5475724935531616
+bge-m3 + BM25 (hybrid),h09,en,True,4.0,hashing:3,0.5510042905807495
+bge-m3 + BM25 (hybrid),h09,zh,True,1.0,hashing:9,0.6553890705108643
+bge-m3 + BM25 (hybrid),h09,mixed,True,10.0,hashing:8,0.5284398794174194
+bge-m3 + BM25 (hybrid),h10,en,True,1.0,hashing:10,0.5187475681304932
+bge-m3 + BM25 (hybrid),h10,zh,True,1.0,hashing:10,0.6304483413696289
+bge-m3 + BM25 (hybrid),h10,mixed,True,1.0,hashing:10,0.6153563857078552
+bge-m3 + BM25 (hybrid),h11,en,True,1.0,hashing:11,0.5609517693519592
+bge-m3 + BM25 (hybrid),h11,zh,True,1.0,hashing:11,0.7162177562713623
+bge-m3 + BM25 (hybrid),h11,mixed,True,1.0,hashing:11,0.6822437644004822
+bge-m3 + BM25 (hybrid),h12,en,True,1.0,hashing:12,0.5713226795196533
+bge-m3 + BM25 (hybrid),h12,zh,True,1.0,hashing:12,0.6323070526123047
+bge-m3 + BM25 (hybrid),h12,mixed,True,1.0,hashing:12,0.5908459424972534
+bge-m3 + BM25 (hybrid),h13,en,True,1.0,hashing:13,0.4879944324493408
+bge-m3 + BM25 (hybrid),h13,zh,True,1.0,hashing:13,0.4925893545150757
+bge-m3 + BM25 (hybrid),h13,mixed,True,1.0,hashing:13,0.5065696239471436
+bge-m3 + BM25 (hybrid),h14,en,True,10.0,hashing:3,0.5399713516235352
+bge-m3 + BM25 (hybrid),h14,zh,True,1.0,hashing:14,0.6914977431297302
+bge-m3 + BM25 (hybrid),h14,mixed,True,3.0,hashing:3,0.5466288924217224
+bge-m3 + BM25 (hybrid),n01,en,False,,laplace:2,0.4427769184112549
+bge-m3 + BM25 (hybrid),n01,zh,False,,hashing:15,0.45216551423072815
+bge-m3 + BM25 (hybrid),n02,en,False,,laplace:3,0.4004398584365845
+bge-m3 + BM25 (hybrid),n02,zh,False,,laplace:3,0.45614588260650635
+bge-m3 + BM25 (hybrid),n03,en,False,,laplace:8,0.47752949595451355
+bge-m3 + BM25 (hybrid),n03,zh,False,,hashing:14,0.5532203316688538
+bge-m3 + BM25 (hybrid),n04,en,False,,opamp:13,0.485844224691391
+bge-m3 + BM25 (hybrid),n04,zh,False,,laplace:4,0.443785697221756
+bge-m3 + BM25 (hybrid),n05,en,False,,laplace:16,0.4672009348869324
+bge-m3 + BM25 (hybrid),n05,zh,False,,laplace:3,0.5153734683990479
+bge-m3 + BM25 (hybrid),n06,en,False,,hashing:4,0.4935474097728729
+bge-m3 + BM25 (hybrid),n06,zh,False,,hashing:4,0.5251392126083374
+qwen3-0.6b dense,l01,en,True,1.0,laplace:3,0.7798615097999573
+qwen3-0.6b dense,l01,zh,True,1.0,laplace:3,0.7724922895431519
+qwen3-0.6b dense,l01,mixed,True,1.0,laplace:3,0.7739257216453552
+qwen3-0.6b dense,l02,en,True,1.0,laplace:4,0.7234861850738525
+qwen3-0.6b dense,l02,zh,True,2.0,laplace:2,0.6436474323272705
+qwen3-0.6b dense,l02,mixed,True,1.0,laplace:4,0.7353579998016357
+qwen3-0.6b dense,l03,en,True,1.0,laplace:5,0.7427423596382141
+qwen3-0.6b dense,l03,zh,True,1.0,laplace:5,0.5932708382606506
+qwen3-0.6b dense,l03,mixed,True,2.0,laplace:6,0.5218325853347778
+qwen3-0.6b dense,l04,en,True,1.0,laplace:5,0.6539269685745239
+qwen3-0.6b dense,l04,zh,True,1.0,laplace:5,0.6970971822738647
+qwen3-0.6b dense,l04,mixed,True,1.0,laplace:5,0.6660187244415283
+qwen3-0.6b dense,l05,en,True,1.0,laplace:6,0.7453019022941589
+qwen3-0.6b dense,l05,zh,True,1.0,laplace:5,0.6090583801269531
+qwen3-0.6b dense,l05,mixed,True,1.0,laplace:6,0.7358795404434204
+qwen3-0.6b dense,l06,en,True,5.0,laplace:4,0.6341964602470398
+qwen3-0.6b dense,l06,zh,True,5.0,laplace:2,0.6567497849464417
+qwen3-0.6b dense,l06,mixed,True,1.0,laplace:7,0.6251349449157715
+qwen3-0.6b dense,l07,en,True,1.0,laplace:8,0.685738742351532
+qwen3-0.6b dense,l07,zh,True,1.0,laplace:8,0.6334359049797058
+qwen3-0.6b dense,l07,mixed,True,1.0,laplace:8,0.7311300039291382
+qwen3-0.6b dense,l08,en,True,1.0,laplace:9,0.6500847339630127
+qwen3-0.6b dense,l08,zh,True,2.0,laplace:5,0.5396677851676941
+qwen3-0.6b dense,l08,mixed,True,1.0,laplace:9,0.6754286289215088
+qwen3-0.6b dense,l09,en,True,1.0,laplace:10,0.7901620864868164
+qwen3-0.6b dense,l09,zh,True,1.0,laplace:10,0.6557155847549438
+qwen3-0.6b dense,l09,mixed,True,1.0,laplace:10,0.785286009311676
+qwen3-0.6b dense,l10,en,True,1.0,laplace:11,0.7744163274765015
+qwen3-0.6b dense,l10,zh,True,2.0,laplace:2,0.7316785454750061
+qwen3-0.6b dense,l10,mixed,True,1.0,laplace:11,0.7464290261268616
+qwen3-0.6b dense,l11,en,True,1.0,laplace:12,0.6864153146743774
+qwen3-0.6b dense,l11,zh,True,1.0,laplace:12,0.5729839205741882
+qwen3-0.6b dense,l11,mixed,True,1.0,laplace:12,0.663513720035553
+qwen3-0.6b dense,l12,en,True,1.0,laplace:13,0.8098549842834473
+qwen3-0.6b dense,l12,zh,True,1.0,laplace:13,0.6984665989875793
+qwen3-0.6b dense,l12,mixed,True,1.0,laplace:13,0.7470699548721313
+qwen3-0.6b dense,l13,en,True,1.0,laplace:14,0.7932450771331787
+qwen3-0.6b dense,l13,zh,True,1.0,laplace:14,0.6895759105682373
+qwen3-0.6b dense,l13,mixed,True,1.0,laplace:14,0.7913211584091187
+qwen3-0.6b dense,l14,en,True,1.0,laplace:14,0.8012784123420715
+qwen3-0.6b dense,l14,zh,True,1.0,laplace:14,0.754427969455719
+qwen3-0.6b dense,l14,mixed,True,1.0,laplace:14,0.8091398477554321
+qwen3-0.6b dense,o01,en,True,1.0,opamp:3,0.7510786652565002
+qwen3-0.6b dense,o01,zh,True,2.0,opamp:2,0.6549239754676819
+qwen3-0.6b dense,o01,mixed,True,1.0,opamp:3,0.721677303314209
+qwen3-0.6b dense,o02,en,True,1.0,opamp:4,0.47253429889678955
+qwen3-0.6b dense,o02,zh,True,1.0,opamp:4,0.5439704060554504
+qwen3-0.6b dense,o02,mixed,True,1.0,opamp:4,0.4529380202293396
+qwen3-0.6b dense,o03,en,True,2.0,opamp:11,0.7193717956542969
+qwen3-0.6b dense,o03,zh,True,9.0,opamp:6,0.5950497984886169
+qwen3-0.6b dense,o03,mixed,True,1.0,opamp:5,0.6891353130340576
+qwen3-0.6b dense,o04,en,True,1.0,opamp:6,0.7724952697753906
+qwen3-0.6b dense,o04,zh,True,1.0,opamp:6,0.63978511095047
+qwen3-0.6b dense,o04,mixed,True,1.0,opamp:6,0.7294541597366333
+qwen3-0.6b dense,o05,en,True,1.0,opamp:7,0.7477748990058899
+qwen3-0.6b dense,o05,zh,True,1.0,opamp:7,0.5559285879135132
+qwen3-0.6b dense,o05,mixed,True,1.0,opamp:7,0.7103414535522461
+qwen3-0.6b dense,o06,en,True,1.0,opamp:8,0.7898331880569458
+qwen3-0.6b dense,o06,zh,True,1.0,opamp:8,0.600530743598938
+qwen3-0.6b dense,o06,mixed,True,1.0,opamp:8,0.7418975234031677
+qwen3-0.6b dense,o07,en,True,1.0,opamp:9,0.6449252367019653
+qwen3-0.6b dense,o07,zh,True,1.0,opamp:9,0.5474740266799927
+qwen3-0.6b dense,o07,mixed,True,1.0,opamp:9,0.6258988380432129
+qwen3-0.6b dense,o08,en,True,1.0,opamp:10,0.7233322262763977
+qwen3-0.6b dense,o08,zh,True,1.0,opamp:10,0.6291044354438782
+qwen3-0.6b dense,o08,mixed,True,1.0,opamp:10,0.6842176914215088
+qwen3-0.6b dense,o09,en,True,1.0,opamp:10,0.6861670613288879
+qwen3-0.6b dense,o09,zh,True,1.0,opamp:10,0.5801793932914734
+qwen3-0.6b dense,o09,mixed,True,1.0,opamp:10,0.6936609148979187
+qwen3-0.6b dense,o10,en,True,1.0,opamp:11,0.7360562086105347
+qwen3-0.6b dense,o10,zh,True,1.0,opamp:11,0.645481526851654
+qwen3-0.6b dense,o10,mixed,True,1.0,opamp:11,0.6950068473815918
+qwen3-0.6b dense,o11,en,True,1.0,opamp:12,0.7283632159233093
+qwen3-0.6b dense,o11,zh,True,1.0,opamp:12,0.6061641573905945
+qwen3-0.6b dense,o11,mixed,True,1.0,opamp:12,0.6328791379928589
+qwen3-0.6b dense,o12,en,True,1.0,opamp:13,0.7033431529998779
+qwen3-0.6b dense,o12,zh,True,9.0,laplace:2,0.4240545928478241
+qwen3-0.6b dense,o12,mixed,True,1.0,opamp:13,0.6420422792434692
+qwen3-0.6b dense,o13,en,True,1.0,opamp:14,0.7201991677284241
+qwen3-0.6b dense,o13,zh,True,1.0,opamp:14,0.6155036091804504
+qwen3-0.6b dense,o13,mixed,True,1.0,opamp:14,0.6711037158966064
+qwen3-0.6b dense,o14,en,True,1.0,opamp:14,0.7294431328773499
+qwen3-0.6b dense,o14,zh,True,1.0,opamp:14,0.6578287482261658
+qwen3-0.6b dense,o14,mixed,True,1.0,opamp:14,0.630450427532196
+qwen3-0.6b dense,h01,en,True,1.0,hashing:3,0.6748144030570984
+qwen3-0.6b dense,h01,zh,True,1.0,hashing:3,0.8212246894836426
+qwen3-0.6b dense,h01,mixed,True,1.0,hashing:3,0.7359747886657715
+qwen3-0.6b dense,h02,en,True,1.0,hashing:4,0.6826885938644409
+qwen3-0.6b dense,h02,zh,True,1.0,hashing:4,0.7497996091842651
+qwen3-0.6b dense,h02,mixed,True,1.0,hashing:4,0.7101122140884399
+qwen3-0.6b dense,h03,en,True,1.0,hashing:4,0.5083809494972229
+qwen3-0.6b dense,h03,zh,True,1.0,hashing:4,0.5591866970062256
+qwen3-0.6b dense,h03,mixed,True,1.0,hashing:4,0.5660548806190491
+qwen3-0.6b dense,h04,en,True,1.0,hashing:5,0.7676010131835938
+qwen3-0.6b dense,h04,zh,True,1.0,hashing:5,0.8531187176704407
+qwen3-0.6b dense,h04,mixed,True,1.0,hashing:5,0.8129578828811646
+qwen3-0.6b dense,h05,en,True,1.0,hashing:6,0.5810807943344116
+qwen3-0.6b dense,h05,zh,True,1.0,hashing:6,0.693290114402771
+qwen3-0.6b dense,h05,mixed,True,1.0,hashing:6,0.7229030132293701
+qwen3-0.6b dense,h06,en,True,1.0,hashing:7,0.7466439008712769
+qwen3-0.6b dense,h06,zh,True,1.0,hashing:7,0.61292564868927
+qwen3-0.6b dense,h06,mixed,True,1.0,hashing:7,0.7692282199859619
+qwen3-0.6b dense,h07,en,True,1.0,hashing:8,0.6815166473388672
+qwen3-0.6b dense,h07,zh,True,1.0,hashing:8,0.6015122532844543
+qwen3-0.6b dense,h07,mixed,True,1.0,hashing:8,0.694548487663269
+qwen3-0.6b dense,h08,en,True,2.0,hashing:12,0.5703698992729187
+qwen3-0.6b dense,h08,zh,True,6.0,hashing:12,0.6883458495140076
+qwen3-0.6b dense,h08,mixed,True,2.0,hashing:12,0.6010348200798035
+qwen3-0.6b dense,h09,en,True,1.0,hashing:9,0.7342357635498047
+qwen3-0.6b dense,h09,zh,True,1.0,hashing:9,0.789271354675293
+qwen3-0.6b dense,h09,mixed,True,1.0,hashing:9,0.7726276516914368
+qwen3-0.6b dense,h10,en,True,1.0,hashing:10,0.7268046736717224
+qwen3-0.6b dense,h10,zh,True,1.0,hashing:10,0.5703842043876648
+qwen3-0.6b dense,h10,mixed,True,1.0,hashing:10,0.7609683275222778
+qwen3-0.6b dense,h11,en,True,1.0,hashing:11,0.7307487726211548
+qwen3-0.6b dense,h11,zh,True,1.0,hashing:11,0.7746899724006653
+qwen3-0.6b dense,h11,mixed,True,1.0,hashing:11,0.7823871970176697
+qwen3-0.6b dense,h12,en,True,1.0,hashing:12,0.7270039319992065
+qwen3-0.6b dense,h12,zh,True,1.0,hashing:12,0.7317480444908142
+qwen3-0.6b dense,h12,mixed,True,1.0,hashing:12,0.7223971486091614
+qwen3-0.6b dense,h13,en,True,1.0,hashing:13,0.5177310109138489
+qwen3-0.6b dense,h13,zh,True,1.0,hashing:13,0.5834806561470032
+qwen3-0.6b dense,h13,mixed,True,1.0,hashing:13,0.5873304605484009
+qwen3-0.6b dense,h14,en,True,1.0,hashing:14,0.6751708388328552
+qwen3-0.6b dense,h14,zh,True,1.0,hashing:14,0.8148040771484375
+qwen3-0.6b dense,h14,mixed,True,1.0,hashing:14,0.7519517540931702
+qwen3-0.6b dense,n01,en,False,,hashing:15,0.34032711386680603
+qwen3-0.6b dense,n01,zh,False,,hashing:15,0.3549245297908783
+qwen3-0.6b dense,n02,en,False,,hashing:9,0.2937644124031067
+qwen3-0.6b dense,n02,zh,False,,hashing:14,0.39412906765937805
+qwen3-0.6b dense,n03,en,False,,hashing:14,0.6063680052757263
+qwen3-0.6b dense,n03,zh,False,,hashing:14,0.6591436266899109
+qwen3-0.6b dense,n04,en,False,,opamp:4,0.508820652961731
+qwen3-0.6b dense,n04,zh,False,,opamp:4,0.4482284188270569
+qwen3-0.6b dense,n05,en,False,,laplace:16,0.5630990862846375
+qwen3-0.6b dense,n05,zh,False,,laplace:2,0.5941561460494995
+qwen3-0.6b dense,n06,en,False,,hashing:4,0.30971214175224304
+qwen3-0.6b dense,n06,zh,False,,hashing:4,0.4071512520313263
+qwen3-0.6b + BM25 (hybrid),l01,en,True,1.0,laplace:3,0.7798615097999573
+qwen3-0.6b + BM25 (hybrid),l01,zh,True,1.0,laplace:3,0.7724922895431519
+qwen3-0.6b + BM25 (hybrid),l01,mixed,True,2.0,laplace:4,0.7739257216453552
+qwen3-0.6b + BM25 (hybrid),l02,en,True,1.0,laplace:4,0.7234861850738525
+qwen3-0.6b + BM25 (hybrid),l02,zh,True,3.0,laplace:2,0.6436474323272705
+qwen3-0.6b + BM25 (hybrid),l02,mixed,True,1.0,laplace:4,0.7353579998016357
+qwen3-0.6b + BM25 (hybrid),l03,en,True,1.0,laplace:5,0.7427423596382141
+qwen3-0.6b + BM25 (hybrid),l03,zh,True,1.0,laplace:5,0.5932708382606506
+qwen3-0.6b + BM25 (hybrid),l03,mixed,True,2.0,laplace:6,0.5218325853347778
+qwen3-0.6b + BM25 (hybrid),l04,en,True,1.0,laplace:5,0.6539269685745239
+qwen3-0.6b + BM25 (hybrid),l04,zh,True,1.0,laplace:5,0.6970971822738647
+qwen3-0.6b + BM25 (hybrid),l04,mixed,True,1.0,laplace:5,0.6660187244415283
+qwen3-0.6b + BM25 (hybrid),l05,en,True,1.0,laplace:6,0.7453019022941589
+qwen3-0.6b + BM25 (hybrid),l05,zh,True,1.0,laplace:5,0.6090583801269531
+qwen3-0.6b + BM25 (hybrid),l05,mixed,True,1.0,laplace:6,0.7358795404434204
+qwen3-0.6b + BM25 (hybrid),l06,en,True,6.0,laplace:4,0.6341964602470398
+qwen3-0.6b + BM25 (hybrid),l06,zh,True,4.0,laplace:2,0.6567497849464417
+qwen3-0.6b + BM25 (hybrid),l06,mixed,True,1.0,laplace:7,0.6251349449157715
+qwen3-0.6b + BM25 (hybrid),l07,en,True,1.0,laplace:8,0.685738742351532
+qwen3-0.6b + BM25 (hybrid),l07,zh,True,1.0,laplace:8,0.6334359049797058
+qwen3-0.6b + BM25 (hybrid),l07,mixed,True,1.0,laplace:8,0.7311300039291382
+qwen3-0.6b + BM25 (hybrid),l08,en,True,1.0,laplace:9,0.6500847339630127
+qwen3-0.6b + BM25 (hybrid),l08,zh,True,1.0,laplace:9,0.5396677851676941
+qwen3-0.6b + BM25 (hybrid),l08,mixed,True,1.0,laplace:9,0.6754286289215088
+qwen3-0.6b + BM25 (hybrid),l09,en,True,1.0,laplace:10,0.7901620864868164
+qwen3-0.6b + BM25 (hybrid),l09,zh,True,1.0,laplace:10,0.6557155847549438
+qwen3-0.6b + BM25 (hybrid),l09,mixed,True,1.0,laplace:10,0.785286009311676
+qwen3-0.6b + BM25 (hybrid),l10,en,True,2.0,laplace:16,0.7744163274765015
+qwen3-0.6b + BM25 (hybrid),l10,zh,True,2.0,laplace:2,0.7316785454750061
+qwen3-0.6b + BM25 (hybrid),l10,mixed,True,2.0,laplace:16,0.7464290261268616
+qwen3-0.6b + BM25 (hybrid),l11,en,True,1.0,laplace:12,0.6864153146743774
+qwen3-0.6b + BM25 (hybrid),l11,zh,True,1.0,laplace:12,0.5729839205741882
+qwen3-0.6b + BM25 (hybrid),l11,mixed,True,1.0,laplace:12,0.663513720035553
+qwen3-0.6b + BM25 (hybrid),l12,en,True,1.0,laplace:13,0.8098549842834473
+qwen3-0.6b + BM25 (hybrid),l12,zh,True,1.0,laplace:13,0.6984665989875793
+qwen3-0.6b + BM25 (hybrid),l12,mixed,True,1.0,laplace:13,0.7470699548721313
+qwen3-0.6b + BM25 (hybrid),l13,en,True,1.0,laplace:14,0.7932450771331787
+qwen3-0.6b + BM25 (hybrid),l13,zh,True,1.0,laplace:14,0.6895759105682373
+qwen3-0.6b + BM25 (hybrid),l13,mixed,True,1.0,laplace:14,0.7913211584091187
+qwen3-0.6b + BM25 (hybrid),l14,en,True,1.0,laplace:14,0.8012784123420715
+qwen3-0.6b + BM25 (hybrid),l14,zh,True,1.0,laplace:14,0.754427969455719
+qwen3-0.6b + BM25 (hybrid),l14,mixed,True,1.0,laplace:14,0.8091398477554321
+qwen3-0.6b + BM25 (hybrid),o01,en,True,2.0,opamp:2,0.7510786652565002
+qwen3-0.6b + BM25 (hybrid),o01,zh,True,3.0,opamp:2,0.6549239754676819
+qwen3-0.6b + BM25 (hybrid),o01,mixed,True,2.0,opamp:2,0.721677303314209
+qwen3-0.6b + BM25 (hybrid),o02,en,True,1.0,opamp:4,0.47253429889678955
+qwen3-0.6b + BM25 (hybrid),o02,zh,True,4.0,laplace:2,0.5439704060554504
+qwen3-0.6b + BM25 (hybrid),o02,mixed,True,1.0,opamp:4,0.4529380202293396
+qwen3-0.6b + BM25 (hybrid),o03,en,True,2.0,opamp:6,0.7193717956542969
+qwen3-0.6b + BM25 (hybrid),o03,zh,True,,laplace:2,0.5950497984886169
+qwen3-0.6b + BM25 (hybrid),o03,mixed,True,1.0,opamp:5,0.6891353130340576
+qwen3-0.6b + BM25 (hybrid),o04,en,True,1.0,opamp:6,0.7724952697753906
+qwen3-0.6b + BM25 (hybrid),o04,zh,True,3.0,opamp:2,0.63978511095047
+qwen3-0.6b + BM25 (hybrid),o04,mixed,True,1.0,opamp:6,0.7294541597366333
+qwen3-0.6b + BM25 (hybrid),o05,en,True,1.0,opamp:7,0.7477748990058899
+qwen3-0.6b + BM25 (hybrid),o05,zh,True,3.0,opamp:11,0.5559285879135132
+qwen3-0.6b + BM25 (hybrid),o05,mixed,True,1.0,opamp:7,0.7103414535522461
+qwen3-0.6b + BM25 (hybrid),o06,en,True,2.0,opamp:2,0.7898331880569458
+qwen3-0.6b + BM25 (hybrid),o06,zh,True,6.0,opamp:2,0.600530743598938
+qwen3-0.6b + BM25 (hybrid),o06,mixed,True,2.0,opamp:2,0.7418975234031677
+qwen3-0.6b + BM25 (hybrid),o07,en,True,1.0,opamp:9,0.6449252367019653
+qwen3-0.6b + BM25 (hybrid),o07,zh,True,3.0,laplace:6,0.5474740266799927
+qwen3-0.6b + BM25 (hybrid),o07,mixed,True,1.0,opamp:9,0.6258988380432129
+qwen3-0.6b + BM25 (hybrid),o08,en,True,3.0,opamp:2,0.7233322262763977
+qwen3-0.6b + BM25 (hybrid),o08,zh,True,7.0,laplace:9,0.6291044354438782
+qwen3-0.6b + BM25 (hybrid),o08,mixed,True,3.0,opamp:2,0.6842176914215088
+qwen3-0.6b + BM25 (hybrid),o09,en,True,1.0,opamp:10,0.6861670613288879
+qwen3-0.6b + BM25 (hybrid),o09,zh,True,7.0,laplace:9,0.5801793932914734
+qwen3-0.6b + BM25 (hybrid),o09,mixed,True,1.0,opamp:10,0.6936609148979187
+qwen3-0.6b + BM25 (hybrid),o10,en,True,1.0,opamp:11,0.7360562086105347
+qwen3-0.6b + BM25 (hybrid),o10,zh,True,4.0,laplace:2,0.645481526851654
+qwen3-0.6b + BM25 (hybrid),o10,mixed,True,2.0,opamp:12,0.6950068473815918
+qwen3-0.6b + BM25 (hybrid),o11,en,True,1.0,opamp:12,0.7283632159233093
+qwen3-0.6b + BM25 (hybrid),o11,zh,True,1.0,opamp:12,0.6061641573905945
+qwen3-0.6b + BM25 (hybrid),o11,mixed,True,1.0,opamp:12,0.6328791379928589
+qwen3-0.6b + BM25 (hybrid),o12,en,True,1.0,opamp:13,0.7033431529998779
+qwen3-0.6b + BM25 (hybrid),o12,zh,True,,laplace:2,0.4240545928478241
+qwen3-0.6b + BM25 (hybrid),o12,mixed,True,1.0,opamp:13,0.6420422792434692
+qwen3-0.6b + BM25 (hybrid),o13,en,True,1.0,opamp:14,0.7201991677284241
+qwen3-0.6b + BM25 (hybrid),o13,zh,True,9.0,laplace:2,0.6155036091804504
+qwen3-0.6b + BM25 (hybrid),o13,mixed,True,1.0,opamp:14,0.6711037158966064
+qwen3-0.6b + BM25 (hybrid),o14,en,True,1.0,opamp:14,0.7294431328773499
+qwen3-0.6b + BM25 (hybrid),o14,zh,True,5.0,laplace:2,0.6578287482261658
+qwen3-0.6b + BM25 (hybrid),o14,mixed,True,1.0,opamp:14,0.630450427532196
+qwen3-0.6b + BM25 (hybrid),h01,en,True,1.0,hashing:3,0.6748144030570984
+qwen3-0.6b + BM25 (hybrid),h01,zh,True,1.0,hashing:3,0.8212246894836426
+qwen3-0.6b + BM25 (hybrid),h01,mixed,True,1.0,hashing:3,0.7359747886657715
+qwen3-0.6b + BM25 (hybrid),h02,en,True,1.0,hashing:4,0.6826885938644409
+qwen3-0.6b + BM25 (hybrid),h02,zh,True,1.0,hashing:4,0.7497996091842651
+qwen3-0.6b + BM25 (hybrid),h02,mixed,True,1.0,hashing:4,0.7101122140884399
+qwen3-0.6b + BM25 (hybrid),h03,en,True,1.0,hashing:4,0.5083809494972229
+qwen3-0.6b + BM25 (hybrid),h03,zh,True,1.0,hashing:4,0.5591866970062256
+qwen3-0.6b + BM25 (hybrid),h03,mixed,True,1.0,hashing:4,0.5660548806190491
+qwen3-0.6b + BM25 (hybrid),h04,en,True,1.0,hashing:5,0.7676010131835938
+qwen3-0.6b + BM25 (hybrid),h04,zh,True,1.0,hashing:5,0.8531187176704407
+qwen3-0.6b + BM25 (hybrid),h04,mixed,True,1.0,hashing:5,0.8129578828811646
+qwen3-0.6b + BM25 (hybrid),h05,en,True,1.0,hashing:6,0.5810807943344116
+qwen3-0.6b + BM25 (hybrid),h05,zh,True,1.0,hashing:6,0.693290114402771
+qwen3-0.6b + BM25 (hybrid),h05,mixed,True,1.0,hashing:6,0.7229030132293701
+qwen3-0.6b + BM25 (hybrid),h06,en,True,1.0,hashing:7,0.7466439008712769
+qwen3-0.6b + BM25 (hybrid),h06,zh,True,2.0,hashing:2,0.61292564868927
+qwen3-0.6b + BM25 (hybrid),h06,mixed,True,1.0,hashing:7,0.7692282199859619
+qwen3-0.6b + BM25 (hybrid),h07,en,True,1.0,hashing:8,0.6815166473388672
+qwen3-0.6b + BM25 (hybrid),h07,zh,True,1.0,hashing:8,0.6015122532844543
+qwen3-0.6b + BM25 (hybrid),h07,mixed,True,1.0,hashing:8,0.694548487663269
+qwen3-0.6b + BM25 (hybrid),h08,en,True,1.0,hashing:8,0.5703698992729187
+qwen3-0.6b + BM25 (hybrid),h08,zh,True,5.0,hashing:13,0.6883458495140076
+qwen3-0.6b + BM25 (hybrid),h08,mixed,True,1.0,hashing:8,0.6010348200798035
+qwen3-0.6b + BM25 (hybrid),h09,en,True,4.0,hashing:8,0.7342357635498047
+qwen3-0.6b + BM25 (hybrid),h09,zh,True,1.0,hashing:9,0.789271354675293
+qwen3-0.6b + BM25 (hybrid),h09,mixed,True,8.0,hashing:8,0.7726276516914368
+qwen3-0.6b + BM25 (hybrid),h10,en,True,1.0,hashing:10,0.7268046736717224
+qwen3-0.6b + BM25 (hybrid),h10,zh,True,1.0,hashing:10,0.5703842043876648
+qwen3-0.6b + BM25 (hybrid),h10,mixed,True,1.0,hashing:10,0.7609683275222778
+qwen3-0.6b + BM25 (hybrid),h11,en,True,1.0,hashing:11,0.7307487726211548
+qwen3-0.6b + BM25 (hybrid),h11,zh,True,1.0,hashing:11,0.7746899724006653
+qwen3-0.6b + BM25 (hybrid),h11,mixed,True,1.0,hashing:11,0.7823871970176697
+qwen3-0.6b + BM25 (hybrid),h12,en,True,1.0,hashing:12,0.7270039319992065
+qwen3-0.6b + BM25 (hybrid),h12,zh,True,2.0,hashing:2,0.7317480444908142
+qwen3-0.6b + BM25 (hybrid),h12,mixed,True,1.0,hashing:12,0.7223971486091614
+qwen3-0.6b + BM25 (hybrid),h13,en,True,1.0,hashing:13,0.5177310109138489
+qwen3-0.6b + BM25 (hybrid),h13,zh,True,1.0,hashing:13,0.5834806561470032
+qwen3-0.6b + BM25 (hybrid),h13,mixed,True,1.0,hashing:13,0.5873304605484009
+qwen3-0.6b + BM25 (hybrid),h14,en,True,,hashing:3,0.6751708388328552
+qwen3-0.6b + BM25 (hybrid),h14,zh,True,1.0,hashing:14,0.8148040771484375
+qwen3-0.6b + BM25 (hybrid),h14,mixed,True,3.0,hashing:3,0.7519517540931702
+qwen3-0.6b + BM25 (hybrid),n01,en,False,,laplace:5,0.34032711386680603
+qwen3-0.6b + BM25 (hybrid),n01,zh,False,,hashing:15,0.3549245297908783
+qwen3-0.6b + BM25 (hybrid),n02,en,False,,laplace:2,0.2937644124031067
+qwen3-0.6b + BM25 (hybrid),n02,zh,False,,laplace:2,0.39412906765937805
+qwen3-0.6b + BM25 (hybrid),n03,en,False,,laplace:8,0.6063680052757263
+qwen3-0.6b + BM25 (hybrid),n03,zh,False,,hashing:14,0.6591436266899109
+qwen3-0.6b + BM25 (hybrid),n04,en,False,,opamp:7,0.508820652961731
+qwen3-0.6b + BM25 (hybrid),n04,zh,False,,laplace:2,0.4482284188270569
+qwen3-0.6b + BM25 (hybrid),n05,en,False,,laplace:16,0.5630990862846375
+qwen3-0.6b + BM25 (hybrid),n05,zh,False,,laplace:2,0.5941561460494995
+qwen3-0.6b + BM25 (hybrid),n06,en,False,,hashing:4,0.30971214175224304
+qwen3-0.6b + BM25 (hybrid),n06,zh,False,,hashing:4,0.4071512520313263
+"qwen3-0.6b dense, navigation pages -0.05",l01,en,True,1.0,laplace:3,0.7798615097999573
+"qwen3-0.6b dense, navigation pages -0.05",l01,zh,True,1.0,laplace:3,0.7724922895431519
+"qwen3-0.6b dense, navigation pages -0.05",l01,mixed,True,1.0,laplace:3,0.7739257216453552
+"qwen3-0.6b dense, navigation pages -0.05",l02,en,True,1.0,laplace:4,0.7234861850738525
+"qwen3-0.6b dense, navigation pages -0.05",l02,zh,True,1.0,laplace:4,0.6436474323272705
+"qwen3-0.6b dense, navigation pages -0.05",l02,mixed,True,1.0,laplace:4,0.7353579998016357
+"qwen3-0.6b dense, navigation pages -0.05",l03,en,True,1.0,laplace:5,0.7427423596382141
+"qwen3-0.6b dense, navigation pages -0.05",l03,zh,True,1.0,laplace:5,0.5932708382606506
+"qwen3-0.6b dense, navigation pages -0.05",l03,mixed,True,2.0,laplace:6,0.5218325853347778
+"qwen3-0.6b dense, navigation pages -0.05",l04,en,True,1.0,laplace:5,0.6539269685745239
+"qwen3-0.6b dense, navigation pages -0.05",l04,zh,True,1.0,laplace:5,0.6970971822738647
+"qwen3-0.6b dense, navigation pages -0.05",l04,mixed,True,1.0,laplace:5,0.6660187244415283
+"qwen3-0.6b dense, navigation pages -0.05",l05,en,True,1.0,laplace:6,0.7453019022941589
+"qwen3-0.6b dense, navigation pages -0.05",l05,zh,True,1.0,laplace:5,0.6090583801269531
+"qwen3-0.6b dense, navigation pages -0.05",l05,mixed,True,1.0,laplace:6,0.7358795404434204
+"qwen3-0.6b dense, navigation pages -0.05",l06,en,True,3.0,laplace:4,0.6341964602470398
+"qwen3-0.6b dense, navigation pages -0.05",l06,zh,True,4.0,laplace:3,0.6567497849464417
+"qwen3-0.6b dense, navigation pages -0.05",l06,mixed,True,1.0,laplace:7,0.6251349449157715
+"qwen3-0.6b dense, navigation pages -0.05",l07,en,True,1.0,laplace:8,0.685738742351532
+"qwen3-0.6b dense, navigation pages -0.05",l07,zh,True,1.0,laplace:8,0.6334359049797058
+"qwen3-0.6b dense, navigation pages -0.05",l07,mixed,True,1.0,laplace:8,0.7311300039291382
+"qwen3-0.6b dense, navigation pages -0.05",l08,en,True,1.0,laplace:9,0.6500847339630127
+"qwen3-0.6b dense, navigation pages -0.05",l08,zh,True,2.0,laplace:5,0.5396677851676941
+"qwen3-0.6b dense, navigation pages -0.05",l08,mixed,True,1.0,laplace:9,0.6754286289215088
+"qwen3-0.6b dense, navigation pages -0.05",l09,en,True,1.0,laplace:10,0.7901620864868164
+"qwen3-0.6b dense, navigation pages -0.05",l09,zh,True,1.0,laplace:10,0.6557155847549438
+"qwen3-0.6b dense, navigation pages -0.05",l09,mixed,True,1.0,laplace:10,0.785286009311676
+"qwen3-0.6b dense, navigation pages -0.05",l10,en,True,1.0,laplace:11,0.7744163274765015
+"qwen3-0.6b dense, navigation pages -0.05",l10,zh,True,1.0,laplace:11,0.7316785454750061
+"qwen3-0.6b dense, navigation pages -0.05",l10,mixed,True,1.0,laplace:11,0.7464290261268616
+"qwen3-0.6b dense, navigation pages -0.05",l11,en,True,1.0,laplace:12,0.6864153146743774
+"qwen3-0.6b dense, navigation pages -0.05",l11,zh,True,1.0,laplace:12,0.5729839205741882
+"qwen3-0.6b dense, navigation pages -0.05",l11,mixed,True,1.0,laplace:12,0.663513720035553
+"qwen3-0.6b dense, navigation pages -0.05",l12,en,True,1.0,laplace:13,0.8098549842834473
+"qwen3-0.6b dense, navigation pages -0.05",l12,zh,True,1.0,laplace:13,0.6984665989875793
+"qwen3-0.6b dense, navigation pages -0.05",l12,mixed,True,1.0,laplace:13,0.7470699548721313
+"qwen3-0.6b dense, navigation pages -0.05",l13,en,True,1.0,laplace:14,0.7932450771331787
+"qwen3-0.6b dense, navigation pages -0.05",l13,zh,True,1.0,laplace:14,0.6895759105682373
+"qwen3-0.6b dense, navigation pages -0.05",l13,mixed,True,1.0,laplace:14,0.7913211584091187
+"qwen3-0.6b dense, navigation pages -0.05",l14,en,True,1.0,laplace:14,0.8012784123420715
+"qwen3-0.6b dense, navigation pages -0.05",l14,zh,True,1.0,laplace:14,0.754427969455719
+"qwen3-0.6b dense, navigation pages -0.05",l14,mixed,True,1.0,laplace:14,0.8091398477554321
+"qwen3-0.6b dense, navigation pages -0.05",o01,en,True,1.0,opamp:3,0.7510786652565002
+"qwen3-0.6b dense, navigation pages -0.05",o01,zh,True,1.0,opamp:3,0.6549239754676819
+"qwen3-0.6b dense, navigation pages -0.05",o01,mixed,True,1.0,opamp:3,0.721677303314209
+"qwen3-0.6b dense, navigation pages -0.05",o02,en,True,1.0,opamp:4,0.47253429889678955
+"qwen3-0.6b dense, navigation pages -0.05",o02,zh,True,1.0,opamp:4,0.5439704060554504
+"qwen3-0.6b dense, navigation pages -0.05",o02,mixed,True,1.0,opamp:4,0.4529380202293396
+"qwen3-0.6b dense, navigation pages -0.05",o03,en,True,2.0,opamp:11,0.7193717956542969
+"qwen3-0.6b dense, navigation pages -0.05",o03,zh,True,7.0,opamp:6,0.5950497984886169
+"qwen3-0.6b dense, navigation pages -0.05",o03,mixed,True,1.0,opamp:5,0.6891353130340576
+"qwen3-0.6b dense, navigation pages -0.05",o04,en,True,1.0,opamp:6,0.7724952697753906
+"qwen3-0.6b dense, navigation pages -0.05",o04,zh,True,1.0,opamp:6,0.63978511095047
+"qwen3-0.6b dense, navigation pages -0.05",o04,mixed,True,1.0,opamp:6,0.7294541597366333
+"qwen3-0.6b dense, navigation pages -0.05",o05,en,True,1.0,opamp:7,0.7477748990058899
+"qwen3-0.6b dense, navigation pages -0.05",o05,zh,True,1.0,opamp:7,0.5559285879135132
+"qwen3-0.6b dense, navigation pages -0.05",o05,mixed,True,1.0,opamp:7,0.7103414535522461
+"qwen3-0.6b dense, navigation pages -0.05",o06,en,True,1.0,opamp:8,0.7898331880569458
+"qwen3-0.6b dense, navigation pages -0.05",o06,zh,True,1.0,opamp:8,0.600530743598938
+"qwen3-0.6b dense, navigation pages -0.05",o06,mixed,True,1.0,opamp:8,0.7418975234031677
+"qwen3-0.6b dense, navigation pages -0.05",o07,en,True,1.0,opamp:9,0.6449252367019653
+"qwen3-0.6b dense, navigation pages -0.05",o07,zh,True,1.0,opamp:9,0.5474740266799927
+"qwen3-0.6b dense, navigation pages -0.05",o07,mixed,True,1.0,opamp:9,0.6258988380432129
+"qwen3-0.6b dense, navigation pages -0.05",o08,en,True,1.0,opamp:10,0.7233322262763977
+"qwen3-0.6b dense, navigation pages -0.05",o08,zh,True,1.0,opamp:10,0.6291044354438782
+"qwen3-0.6b dense, navigation pages -0.05",o08,mixed,True,1.0,opamp:10,0.6842176914215088
+"qwen3-0.6b dense, navigation pages -0.05",o09,en,True,1.0,opamp:10,0.6861670613288879
+"qwen3-0.6b dense, navigation pages -0.05",o09,zh,True,1.0,opamp:10,0.5801793932914734
+"qwen3-0.6b dense, navigation pages -0.05",o09,mixed,True,1.0,opamp:10,0.6936609148979187
+"qwen3-0.6b dense, navigation pages -0.05",o10,en,True,1.0,opamp:11,0.7360562086105347
+"qwen3-0.6b dense, navigation pages -0.05",o10,zh,True,1.0,opamp:11,0.645481526851654
+"qwen3-0.6b dense, navigation pages -0.05",o10,mixed,True,1.0,opamp:11,0.6950068473815918
+"qwen3-0.6b dense, navigation pages -0.05",o11,en,True,1.0,opamp:12,0.7283632159233093
+"qwen3-0.6b dense, navigation pages -0.05",o11,zh,True,1.0,opamp:12,0.6061641573905945
+"qwen3-0.6b dense, navigation pages -0.05",o11,mixed,True,1.0,opamp:12,0.6328791379928589
+"qwen3-0.6b dense, navigation pages -0.05",o12,en,True,1.0,opamp:13,0.7033431529998779
+"qwen3-0.6b dense, navigation pages -0.05",o12,zh,True,7.0,hashing:10,0.4240545928478241
+"qwen3-0.6b dense, navigation pages -0.05",o12,mixed,True,1.0,opamp:13,0.6420422792434692
+"qwen3-0.6b dense, navigation pages -0.05",o13,en,True,1.0,opamp:14,0.7201991677284241
+"qwen3-0.6b dense, navigation pages -0.05",o13,zh,True,1.0,opamp:14,0.6155036091804504
+"qwen3-0.6b dense, navigation pages -0.05",o13,mixed,True,1.0,opamp:14,0.6711037158966064
+"qwen3-0.6b dense, navigation pages -0.05",o14,en,True,1.0,opamp:14,0.7294431328773499
+"qwen3-0.6b dense, navigation pages -0.05",o14,zh,True,1.0,opamp:14,0.6578287482261658
+"qwen3-0.6b dense, navigation pages -0.05",o14,mixed,True,1.0,opamp:14,0.630450427532196
+"qwen3-0.6b dense, navigation pages -0.05",h01,en,True,1.0,hashing:3,0.6748144030570984
+"qwen3-0.6b dense, navigation pages -0.05",h01,zh,True,1.0,hashing:3,0.8212246894836426
+"qwen3-0.6b dense, navigation pages -0.05",h01,mixed,True,1.0,hashing:3,0.7359747886657715
+"qwen3-0.6b dense, navigation pages -0.05",h02,en,True,1.0,hashing:4,0.6826885938644409
+"qwen3-0.6b dense, navigation pages -0.05",h02,zh,True,1.0,hashing:4,0.7497996091842651
+"qwen3-0.6b dense, navigation pages -0.05",h02,mixed,True,1.0,hashing:4,0.7101122140884399
+"qwen3-0.6b dense, navigation pages -0.05",h03,en,True,1.0,hashing:4,0.5083809494972229
+"qwen3-0.6b dense, navigation pages -0.05",h03,zh,True,1.0,hashing:4,0.5591866970062256
+"qwen3-0.6b dense, navigation pages -0.05",h03,mixed,True,1.0,hashing:4,0.5660548806190491
+"qwen3-0.6b dense, navigation pages -0.05",h04,en,True,1.0,hashing:5,0.7676010131835938
+"qwen3-0.6b dense, navigation pages -0.05",h04,zh,True,1.0,hashing:5,0.8531187176704407
+"qwen3-0.6b dense, navigation pages -0.05",h04,mixed,True,1.0,hashing:5,0.8129578828811646
+"qwen3-0.6b dense, navigation pages -0.05",h05,en,True,1.0,hashing:6,0.5810807943344116
+"qwen3-0.6b dense, navigation pages -0.05",h05,zh,True,1.0,hashing:6,0.693290114402771
+"qwen3-0.6b dense, navigation pages -0.05",h05,mixed,True,1.0,hashing:6,0.7229030132293701
+"qwen3-0.6b dense, navigation pages -0.05",h06,en,True,1.0,hashing:7,0.7466439008712769
+"qwen3-0.6b dense, navigation pages -0.05",h06,zh,True,1.0,hashing:7,0.61292564868927
+"qwen3-0.6b dense, navigation pages -0.05",h06,mixed,True,1.0,hashing:7,0.7692282199859619
+"qwen3-0.6b dense, navigation pages -0.05",h07,en,True,1.0,hashing:8,0.6815166473388672
+"qwen3-0.6b dense, navigation pages -0.05",h07,zh,True,1.0,hashing:8,0.6015122532844543
+"qwen3-0.6b dense, navigation pages -0.05",h07,mixed,True,1.0,hashing:8,0.694548487663269
+"qwen3-0.6b dense, navigation pages -0.05",h08,en,True,2.0,hashing:12,0.5703698992729187
+"qwen3-0.6b dense, navigation pages -0.05",h08,zh,True,6.0,hashing:12,0.6883458495140076
+"qwen3-0.6b dense, navigation pages -0.05",h08,mixed,True,2.0,hashing:12,0.6010348200798035
+"qwen3-0.6b dense, navigation pages -0.05",h09,en,True,1.0,hashing:9,0.7342357635498047
+"qwen3-0.6b dense, navigation pages -0.05",h09,zh,True,1.0,hashing:9,0.789271354675293
+"qwen3-0.6b dense, navigation pages -0.05",h09,mixed,True,1.0,hashing:9,0.7726276516914368
+"qwen3-0.6b dense, navigation pages -0.05",h10,en,True,1.0,hashing:10,0.7268046736717224
+"qwen3-0.6b dense, navigation pages -0.05",h10,zh,True,1.0,hashing:10,0.5703842043876648
+"qwen3-0.6b dense, navigation pages -0.05",h10,mixed,True,1.0,hashing:10,0.7609683275222778
+"qwen3-0.6b dense, navigation pages -0.05",h11,en,True,1.0,hashing:11,0.7307487726211548
+"qwen3-0.6b dense, navigation pages -0.05",h11,zh,True,1.0,hashing:11,0.7746899724006653
+"qwen3-0.6b dense, navigation pages -0.05",h11,mixed,True,1.0,hashing:11,0.7823871970176697
+"qwen3-0.6b dense, navigation pages -0.05",h12,en,True,1.0,hashing:12,0.7270039319992065
+"qwen3-0.6b dense, navigation pages -0.05",h12,zh,True,1.0,hashing:12,0.7317480444908142
+"qwen3-0.6b dense, navigation pages -0.05",h12,mixed,True,1.0,hashing:12,0.7223971486091614
+"qwen3-0.6b dense, navigation pages -0.05",h13,en,True,1.0,hashing:13,0.5177310109138489
+"qwen3-0.6b dense, navigation pages -0.05",h13,zh,True,1.0,hashing:13,0.5834806561470032
+"qwen3-0.6b dense, navigation pages -0.05",h13,mixed,True,1.0,hashing:13,0.5873304605484009
+"qwen3-0.6b dense, navigation pages -0.05",h14,en,True,1.0,hashing:14,0.6751708388328552
+"qwen3-0.6b dense, navigation pages -0.05",h14,zh,True,1.0,hashing:14,0.8148040771484375
+"qwen3-0.6b dense, navigation pages -0.05",h14,mixed,True,1.0,hashing:14,0.7519517540931702
+"qwen3-0.6b dense, navigation pages -0.05",n01,en,False,,hashing:6,0.34032711386680603
+"qwen3-0.6b dense, navigation pages -0.05",n01,zh,False,,hashing:6,0.3549245297908783
+"qwen3-0.6b dense, navigation pages -0.05",n02,en,False,,hashing:9,0.2937644124031067
+"qwen3-0.6b dense, navigation pages -0.05",n02,zh,False,,hashing:14,0.39412906765937805
+"qwen3-0.6b dense, navigation pages -0.05",n03,en,False,,hashing:14,0.6063680052757263
+"qwen3-0.6b dense, navigation pages -0.05",n03,zh,False,,hashing:14,0.6591436266899109
+"qwen3-0.6b dense, navigation pages -0.05",n04,en,False,,opamp:4,0.508820652961731
+"qwen3-0.6b dense, navigation pages -0.05",n04,zh,False,,opamp:4,0.4482284188270569
+"qwen3-0.6b dense, navigation pages -0.05",n05,en,False,,laplace:7,0.5630990862846375
+"qwen3-0.6b dense, navigation pages -0.05",n05,zh,False,,laplace:7,0.5941561460494995
+"qwen3-0.6b dense, navigation pages -0.05",n06,en,False,,hashing:4,0.30971214175224304
+"qwen3-0.6b dense, navigation pages -0.05",n06,zh,False,,hashing:4,0.4071512520313263

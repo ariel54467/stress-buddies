@@ -1,0 +1,66 @@
+[20:20:51] loading data (HLR backend: cuda)
+[20:20:52] train 10,283,365  val 1,285,433  test 1,285,428
+[20:20:53] Always predict the average                 test log-loss 0.3154  AUC 0.5000  MAE 0.1743
+[20:21:03] Global forgetting curve a*2^(-t/h)         test log-loss 0.3148  AUC 0.5341  MAE 0.1689
+[20:21:05] Leitner system                             test log-loss 1.0674  AUC 0.5449  MAE 0.2348
+[20:21:06] Pimsleur method                            test log-loss 4.8450  AUC 0.5189  MAE 0.4452
+[20:21:35] HLR alpha=0.01 l2=0.1: val log-loss 0.6316 (29s, {'iterations': 300, 'loss': 153.02569006393588, 'converged': False, 'backend': 'cuda'})
+[20:22:05] HLR alpha=0.01 l2=0.001: val log-loss 0.6311 (29s, {'iterations': 300, 'loss': 147.2807317991059, 'converged': False, 'backend': 'cuda'})
+[20:22:09] HLR alpha=0.0 l2=0.0001: val log-loss 0.6726 (3s, {'iterations': 13, 'loss': 0.08414723530270413, 'converged': True, 'backend': 'cuda'})
+[20:22:10] HLR (ours, alpha=0.01, l2=0.001)           test log-loss 0.6267  AUC 0.5374  MAE 0.1271
+[20:22:13] HLR -lex (3 weights)                       test log-loss 0.6674  AUC 0.5341  MAE 0.1187
+[20:22:13] paper-loss HLR -lex weights: {'bias': 1.9031190653368055, 'sqrt_right': 2.6914170833930138, 'sqrt_wrong': 1.9031191325541266}
+[20:22:21] HLR, log-loss objective (ours)             test log-loss 0.5941  AUC 0.5465  MAE 0.1566
+[20:22:27] HLR -lex, log-loss objective               test log-loss 0.5946  AUC 0.5462  MAE 0.1563
+[20:22:27] log-loss HLR -lex weights (API fallback): {'bias': 6.648035455989697, 'sqrt_right': 0.11798688976848248, 'sqrt_wrong': -0.8368093178031031}
+[100]	val's cross_entropy: 0.314849
+[20:22:47] LightGBM (Phase 1 version, unweighted)     test log-loss 0.3013  AUC 0.6497  MAE 0.1669
+[100]	val's cross_entropy: 0.299811
+[20:23:09] LightGBM                                   test log-loss 0.3005  AUC 0.6511  MAE 0.1631
+[100]	val's cross_entropy: 0.299624
+[200]	val's cross_entropy: 0.299602
+[20:23:39] LightGBM                                   test log-loss 0.3003  AUC 0.6522  MAE 0.1628
+[0]	val-logloss:0.31205
+[100]	val-logloss:0.29969
+[193]	val-logloss:0.29966
+[20:23:57] XGBoost (cuda)                             test log-loss 0.3003  AUC 0.6524  MAE 0.1628
+  epoch 1/6  val BCE 0.30034
+  epoch 2/6  val BCE 0.30009
+  epoch 3/6  val BCE 0.29983
+  epoch 4/6  val BCE 0.29970
+  epoch 5/6  val BCE 0.29966
+  epoch 6/6  val BCE 0.29962
+[20:24:26] Small neural net (cuda)                    test log-loss 0.3003  AUC 0.6520  MAE 0.1628
+
+| Model | Features | Log-loss (lower=better) | AUC (higher=better) | MAE | AUC, new users | Train time (s) |
+|---|---|---|---|---|---|---|
+| Always predict the average | - | 0.3154 | 0.5000 | 0.1743 | 0.5000 | 0 |
+| Global forgetting curve a*2^(-t/h) | - | 0.3148 | 0.5341 | 0.1689 | 0.5449 | 10 |
+| Leitner system | - | 1.0674 | 0.5449 | 0.2348 | 0.5537 | 0 |
+| Pimsleur method | - | 4.8450 | 0.5189 | 0.4452 | 0.5353 | 0 |
+| HLR (ours, alpha=0.01, l2=0.001) | counts + word id | 0.6267 | 0.5374 | 0.1271 | 0.5464 | 29 |
+| HLR -lex (3 weights) | counts | 0.6674 | 0.5341 | 0.1187 | 0.5449 | 2 |
+| HLR, log-loss objective (ours) | counts + word id | 0.5941 | 0.5465 | 0.1566 | 0.5500 | 7 |
+| HLR -lex, log-loss objective | counts | 0.5946 | 0.5462 | 0.1563 | 0.5496 | 4 |
+| LightGBM (Phase 1 version, unweighted) | portable v1 (8) | 0.3013 | 0.6497 | 0.1669 | 0.6262 | 17 |
+| LightGBM | portable (+ recent form) | 0.3005 | 0.6511 | 0.1631 | 0.6275 | 20 |
+| LightGBM | full (+language, part of speech) | 0.3003 | 0.6522 | 0.1628 | 0.6289 | 28 |
+| XGBoost (cuda) | full (+language, part of speech) | 0.3003 | 0.6524 | 0.1628 | 0.6289 | 17 |
+| Small neural net (cuda) | full (+language, part of speech) | **0.3003** | 0.6520 | 0.1628 | 0.6279 | 28 |
+
+[20:24:27] scheduler: recall curves monotone = True
+ was_overdue  rows  actual_recall  predicted_recall
+       False 13023       0.923477          0.924441
+        True  6977       0.843585          0.850405
+ history_seen  history_correct  recall_right_after_review  lgbm_days_until_90pct  lgbm_days_relative_90pct  hlr_lex_days_until_90pct
+            1                1                      0.904                  0.026                     365.0                     9.582
+            1                0                      0.864                  0.007                     365.0                     7.284
+            2                2                      0.911                  2.979                     365.0                     9.834
+            3                2                      0.890                  0.007                     365.0                     7.734
+            5                5                      0.926                 15.716                     365.0                    10.428
+            5                3                      0.882                  0.007                     365.0                     6.574
+           10               10                      0.935                226.030                     365.0                    11.194
+           10                6                      0.881                  0.007                     365.0                     5.174
+           25               24                      0.935                 45.901                     365.0                    10.103
+[20:24:27] total run time 3.6 min
+[20:24:28] saved models; best full-feature tree model = LightGBM

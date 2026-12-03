@@ -1,0 +1,139 @@
+id,deck,pages,lang,question
+l01,laplace,3,en,Why do we need the Laplace transform when we already have the Fourier transform?
+l01,laplace,3,zh,已經有傅立葉轉換了，為什麼還需要拉普拉斯轉換？
+l01,laplace,3,mixed,為什麼 Fourier transform 不夠用，還要 Laplace？
+l02,laplace,4,en,What is the definition of the bilateral Laplace transform?
+l02,laplace,4,zh,雙邊拉普拉斯轉換的定義是什麼？
+l02,laplace,4,mixed,bilateral Laplace transform 的定義是什麼？
+l03,laplace,5,en,What is the region of convergence?
+l03,laplace,5,zh,收斂區是什麼？
+l03,laplace,5,mixed,ROC 是什麼意思？
+l04,laplace,5,en,What does the ROC of a right-sided signal look like?
+l04,laplace,5,zh,右邊訊號的收斂區長什麼樣子？
+l04,laplace,5,mixed,right-sided signal 的 ROC 是哪一塊？
+l05,laplace,6;5,en,Why do we always have to write the ROC next to X(s)?
+l05,laplace,6;5,zh,為什麼一定要寫出收斂區？
+l05,laplace,6;5,mixed,為什麼 X(s) 一定要附上 ROC？
+l06,laplace,7,en,What is the Laplace transform of the unit step?
+l06,laplace,7,zh,單位步階函數的拉普拉斯轉換是什麼？
+l06,laplace,7,mixed,unit step u(t) 的 Laplace transform 是多少？
+l07,laplace,8,en,What happens to X(s) when the signal is shifted in time?
+l07,laplace,8,zh,訊號時間平移之後轉換會怎麼變？
+l07,laplace,8,mixed,time shift 之後 X(s) 要乘上什麼？
+l08,laplace,9,en,What does convolution become in the s-domain?
+l08,laplace,9,zh,摺積在 s 域會變成什麼？
+l08,laplace,9,mixed,convolution 在 s-domain 變成什麼運算？
+l09,laplace,10,en,When can I use the final value theorem?
+l09,laplace,10,zh,什麼時候可以用終值定理？
+l09,laplace,10,mixed,final value theorem 什麼情況下才能用？
+l10,laplace,11,en,How do I find the inverse Laplace transform using partial fractions?
+l10,laplace,11,zh,怎麼用部分分式求反拉普拉斯轉換？
+l10,laplace,11,mixed,partial fraction 怎麼算 inverse Laplace？
+l11,laplace,12,en,How do I get the transfer function from a differential equation?
+l11,laplace,12,zh,怎麼從微分方程求轉移函數？
+l11,laplace,12,mixed,從 differential equation 求 H(s) 的方法？
+l12,laplace,13,en,What are poles and zeros?
+l12,laplace,13,zh,極點和零點是什麼？
+l12,laplace,13,mixed,poles 跟 zeros 差在哪？
+l13,laplace,14,en,When is a causal system stable?
+l13,laplace,14,zh,因果系統什麼時候是穩定的？
+l13,laplace,14,mixed,causal system 要怎樣才會 stable？
+l14,laplace,14,en,"If the system is causal, is H(s) = 1/(s - 1) stable?"
+l14,laplace,14,zh,如果系統是因果的，H(s) = 1/(s − 1) 穩定嗎？
+l14,laplace,14,mixed,causal 的 H(s) = 1/(s − 1) 是 stable 嗎？
+o01,opamp,3,en,What are the characteristics of an ideal op-amp?
+o01,opamp,3,zh,理想運算放大器有哪些特性？
+o01,opamp,3,mixed,ideal op-amp 有什麼特性？
+o02,opamp,4,en,What is a virtual short?
+o02,opamp,4,zh,什麼是虛短路？
+o02,opamp,4,mixed,virtual short 是什麼？
+o03,opamp,5,en,What is the gain of an inverting amplifier?
+o03,opamp,5,zh,反相放大器的增益是多少？
+o03,opamp,5,mixed,inverting amplifier 的 gain 怎麼算？
+o04,opamp,6,en,What is the gain of a non-inverting amplifier?
+o04,opamp,6,zh,非反相放大器的增益是多少？
+o04,opamp,6,mixed,non-inverting amp 的增益公式？
+o05,opamp,7,en,Why would I use a voltage follower if its gain is only one?
+o05,opamp,7,zh,電壓隨耦器增益只有 1，為什麼還要用它？
+o05,opamp,7,mixed,voltage follower 的 gain 只有 1 為什麼還要用？
+o06,opamp,8,en,How does a summing amplifier work?
+o06,opamp,8,zh,加法放大器怎麼運作？
+o06,opamp,8,mixed,summing amplifier 的輸出公式是什麼？
+o07,opamp,9,en,What does CMRR measure?
+o07,opamp,9,zh,共模拒斥比是在衡量什麼？
+o07,opamp,9,mixed,CMRR 在衡量什麼？
+o08,opamp,10,en,What is the output of an op-amp integrator?
+o08,opamp,10,zh,積分器的輸出電壓是什麼？
+o08,opamp,10,mixed,op-amp integrator 的 output 是什麼？
+o09,opamp,10,en,Why are differentiator circuits noisy?
+o09,opamp,10,zh,為什麼微分器電路容易有雜訊？
+o09,opamp,10,mixed,differentiator 為什麼會放大 noise？
+o10,opamp,11,en,How does a finite open-loop gain change the closed-loop gain?
+o10,opamp,11,zh,有限的開迴路增益會怎麼影響閉迴路增益？
+o10,opamp,11,mixed,open-loop gain 有限的時候 closed-loop gain 會怎樣？
+o11,opamp,12,en,"If the unity-gain frequency is 1 MHz and the gain is 10, what is the bandwidth?"
+o11,opamp,12,zh,單位增益頻率 1 MHz、增益 10 倍時，頻寬是多少？
+o11,opamp,12,mixed,f_t = 1 MHz、gain 10 的話 bandwidth 是多少？
+o12,opamp,13,en,What is slew rate?
+o12,opamp,13,zh,迴轉率是什麼？
+o12,opamp,13,mixed,slew rate 是什麼？
+o13,opamp,14,en,What is input offset voltage?
+o13,opamp,14,zh,輸入偏移電壓是什麼？
+o13,opamp,14,mixed,input offset voltage 是什麼意思？
+o14,opamp,14,en,How can I cancel the effect of the input bias currents?
+o14,opamp,14,zh,怎麼抵消輸入偏壓電流的影響？
+o14,opamp,14,mixed,bias current 的影響要怎麼消掉？
+h01,hashing,3,en,Why use a hash table instead of direct addressing?
+h01,hashing,3,zh,為什麼不用直接定址而要用雜湊表？
+h01,hashing,3,mixed,為什麼要用 hash table，不直接用陣列？
+h02,hashing,4,en,What makes a good hash function?
+h02,hashing,4,zh,好的雜湊函數要有什麼條件？
+h02,hashing,4,mixed,好的 hash function 要符合什麼？
+h03,hashing,4,en,How should I choose m in the division method?
+h03,hashing,4,zh,除法法的 m 要怎麼選？
+h03,hashing,4,mixed,division method 的 m 怎麼選比較好？
+h04,hashing,5,en,How does Rabin-Karp use hashing?
+h04,hashing,5,zh,Rabin-Karp 字串搜尋怎麼用到雜湊？
+h04,hashing,5,mixed,Rabin-Karp 是怎麼用 rolling hash 的？
+h05,hashing,6,en,Why are collisions unavoidable?
+h05,hashing,6,zh,為什麼碰撞一定會發生？
+h05,hashing,6,mixed,collision 為什麼避免不了？
+h06,hashing,7,en,What is separate chaining?
+h06,hashing,7,zh,什麼是鏈結法？
+h06,hashing,7,mixed,separate chaining 怎麼處理碰撞？
+h07,hashing,8,en,What is primary clustering in linear probing?
+h07,hashing,8,zh,線性探測的主要群聚是什麼？
+h07,hashing,8,mixed,linear probing 的 primary clustering 是什麼？
+h08,hashing,8,en,What condition must h2 satisfy in double hashing?
+h08,hashing,8,zh,雙重雜湊的第二個雜湊函數要滿足什麼條件？
+h08,hashing,8,mixed,double hashing 的 h2 要滿足什麼條件？
+h09,hashing,9,en,How do you delete a key in open addressing?
+h09,hashing,9,zh,開放定址法要怎麼刪除元素？
+h09,hashing,9,mixed,open addressing 要怎麼 delete？
+h10,hashing,10,en,What is the load factor?
+h10,hashing,10,zh,負載因子是什麼？
+h10,hashing,10,mixed,load factor α 怎麼定義？
+h11,hashing,11,en,Why is insertion still O(1) amortized even with rehashing?
+h11,hashing,11,zh,為什麼有 rehashing，插入還是攤銷 O(1)？
+h11,hashing,11,mixed,rehash 要 O(n)，為什麼 insert 還是 amortized O(1)？
+h12,hashing,12,en,What is universal hashing?
+h12,hashing,12,zh,什麼是通用雜湊？
+h12,hashing,12,mixed,universal hashing 是什麼？
+h13,hashing,13,en,Can a Bloom filter give false negatives?
+h13,hashing,13,zh,布隆過濾器會有偽陰性嗎？
+h13,hashing,13,mixed,Bloom filter 會不會有 false negative？
+h14,hashing,14,en,What is the worst-case search time in a hash table?
+h14,hashing,14,zh,雜湊表最壞情況的搜尋時間是多少？
+h14,hashing,14,mixed,hash table worst case 搜尋要多久？
+n01,,,en,How does TCP congestion control work?
+n01,,,zh,TCP 壅塞控制是怎麼運作的？
+n02,,,en,What is Dijkstra's shortest path algorithm?
+n02,,,zh,Dijkstra 最短路徑演算法怎麼做？
+n03,,,en,What is the time complexity of quicksort?
+n03,,,zh,快速排序的時間複雜度是多少？
+n04,,,en,Explain Kirchhoff's voltage law.
+n04,,,zh,克希荷夫電壓定律是什麼？
+n05,,,en,What is the Z-transform of a discrete-time signal?
+n05,,,zh,離散時間訊號的 Z 轉換是什麼？
+n06,,,en,How do I simplify a Boolean function with a Karnaugh map?
+n06,,,zh,怎麼用卡諾圖化簡布林函數？

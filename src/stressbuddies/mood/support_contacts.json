@@ -1,0 +1,36 @@
+{
+  "last_checked": "2026-12-01",
+  "note": "Re-check every number before the beta. Sources: NTHU Counseling Center (counsel.site.nthu.edu.tw, counsel-en.site.nthu.edu.tw); Taiwan Ministry of Health and Welfare (mohw.gov.tw) for 1925 / 1995 / 1980.",
+  "contacts": [
+    {
+      "name": "NTHU Counseling Center 清華大學諮商中心",
+      "detail": "free and confidential for NTHU students; crisis line 03-5715131 ext. 34725 / 34726 (main campus), ext. 76602 / 76620 (Nanda campus)",
+      "phone": "03-5715131",
+      "url": "https://counsel-en.site.nthu.edu.tw"
+    },
+    {
+      "name": "1925 安心專線 (Ministry of Health and Welfare)",
+      "detail": "24 hours, free",
+      "phone": "1925",
+      "url": "https://www.mohw.gov.tw"
+    },
+    {
+      "name": "1995 生命線 Lifeline",
+      "detail": "listening and support line",
+      "phone": "1995",
+      "url": null
+    },
+    {
+      "name": "1980 張老師 Teacher Chang",
+      "detail": "listening and support line",
+      "phone": "1980",
+      "url": null
+    },
+    {
+      "name": "Emergency 緊急求助",
+      "detail": "immediate danger: ambulance 119, police 110",
+      "phone": "119",
+      "url": null
+    }
+  ]
+}

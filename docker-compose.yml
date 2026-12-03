@@ -1,0 +1,26 @@
+# PostgreSQL for the API. The pgvector image is plain Postgres 16 + the vector extension,
+# so the same database also serves Phase 2 (RAG over lecture PDFs).
+#
+#   docker compose up -d db
+#   set DATABASE_URL=postgresql+psycopg://stress:buddies@localhost:5432/stressbuddies
+#   uv run uvicorn api.main:app --reload
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: stressbuddies-db
+    environment:
+      POSTGRES_USER: stress
+      POSTGRES_PASSWORD: buddies   # local development only
+      POSTGRES_DB: stressbuddies
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./api/sql/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stress -d stressbuddies"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  pgdata:

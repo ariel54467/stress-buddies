@@ -1,0 +1,26 @@
+[20:44:29] GoEmotions train 43,410 / dev 5,426 / test 5,427; study chat 60 messages
+[20:44:29] state shares (train): motivated 30.9%, okay 43.5%, tired 6.1%, stressed 2.4%, frustrated 17.2%
+[20:44:29] Always 'okay' (majority class)           test acc 0.441  macro-F1 0.122 | study chat 0.38 (en 0.40, zh 0.40, mixed 0.33)
+[20:44:29] Keyword rules (English + 中文)             test acc 0.496  macro-F1 0.276 | study chat 0.93 (en 0.96, zh 0.90, mixed 0.93)
+[20:44:57] TF-IDF + logistic regression             test acc 0.705  macro-F1 0.626 | study chat 0.55 (en 0.76, zh 0.40, mixed 0.40)
+[20:44:57] fine-tuning distilbert-base-uncased
+[transformers] [1mDistilBertModel LOAD REPORT[0m from: distilbert-base-uncased
+  epoch 1: train loss 0.9007  dev macro-F1 0.6667  (46s)
+  epoch 2: train loss 0.6293  dev macro-F1 0.6890  (47s)
+  epoch 3: train loss 0.4453  dev macro-F1 0.6748  (47s)
+  epoch 4: train loss 0.3015  dev macro-F1 0.6788  (47s)
+[20:48:14] Fine-tuned DistilBERT (English)          test acc 0.733  macro-F1 0.666 | study chat 0.62 (en 0.96, zh 0.40, mixed 0.33)
+[20:48:14] fine-tuning sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+  epoch 1: train loss 0.9024  dev macro-F1 0.6801  (54s)
+  epoch 2: train loss 0.6534  dev macro-F1 0.6961  (54s)
+  epoch 3: train loss 0.5270  dev macro-F1 0.6812  (54s)
+  epoch 4: train loss 0.4257  dev macro-F1 0.6802  (53s)
+[20:51:53] Fine-tuned multilingual MiniLM           test acc 0.742  macro-F1 0.682 | study chat 0.82 (en 0.88, zh 0.85, mixed 0.67)
+| Model | Accuracy | Macro-F1 | F1 motivated | F1 okay | F1 tired | F1 stressed | F1 frustrated | Study chat (all) | en | 中文 | mixed | Train (s) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Always 'okay' (majority class) | 0.441 | 0.122 | 0.00 | 0.61 | 0.00 | 0.00 | 0.00 | 0.38 | 0.40 | 0.40 | 0.33 | 0 |
+| Keyword rules (English + 中文) | 0.496 | 0.276 | 0.29 | 0.63 | 0.00 | 0.31 | 0.15 | 0.93 | 0.96 | 0.90 | 0.93 | 0 |
+| TF-IDF + logistic regression | 0.705 | 0.626 | 0.79 | 0.75 | 0.55 | 0.53 | 0.51 | 0.55 | 0.76 | 0.40 | 0.40 | 27 |
+| Fine-tuned DistilBERT (English) | 0.733 | 0.666 | 0.83 | 0.75 | 0.61 | 0.55 | 0.60 | 0.62 | 0.96 | 0.40 | 0.33 | 195 |
+| Fine-tuned multilingual MiniLM | 0.742 | 0.682 | 0.83 | 0.76 | 0.62 | 0.60 | 0.60 | 0.82 | 0.88 | 0.85 | 0.67 | 217 |
+[20:51:53] saved C:\Users\USER\Documents\GitHub\Stress Buddies\models\mood_text and C:\Users\USER\Documents\GitHub\Stress Buddies\models\mood_tfidf.joblib

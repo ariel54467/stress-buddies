@@ -1,0 +1,41 @@
+{
+  "model": "LightGBM, portable features + recent form, trained per answer (session_seen weights)",
+  "features": [
+    "delta_days",
+    "history_correct",
+    "history_wrong",
+    "hist_acc",
+    "user_prior_n",
+    "user_prior_acc",
+    "item_prior_n",
+    "item_prior_acc",
+    "user_acc_last20",
+    "user_acc_last100"
+  ],
+  "prior_mean": 0.9044966839911837,
+  "prior_strength": 20.0,
+  "monotone_rules": {
+    "delta_days": -1,
+    "history_correct": 1,
+    "history_wrong": -1,
+    "hist_acc": 1,
+    "user_prior_acc": 1,
+    "item_prior_acc": 1,
+    "user_acc_last20": 1,
+    "user_acc_last100": 1
+  },
+  "trained_on": "Duolingo HLR (Settles & Meeder 2016), first 80% of time",
+  "train_rows": 10283365,
+  "best_iteration": 116,
+  "test_metrics": {
+    "test_log_loss": 0.30053617936236876,
+    "test_AUC": 0.6510872945138824,
+    "test_MAE": 0.1630782774123426
+  },
+  "scheduler_threshold": 0.9,
+  "global_forgetting_curve": {
+    "a": 0.9066283621639544,
+    "half_life_days": 2204.2149689442267,
+    "mean_recall": 0.8961671590805054
+  }
+}

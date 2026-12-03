@@ -1,0 +1,48 @@
+{
+  "embedder": "qwen3-0.6b",
+  "mode": "dense",
+  "min_similarity": 0.5407,
+  "thresholds": {
+    "hashing": 0.0779,
+    "minilm": 0.3434,
+    "e5-small": 0.8023,
+    "e5-base": 0.791,
+    "bge-m3": 0.4893,
+    "qwen3-0.6b": 0.5407
+  },
+  "navigation_penalty": 0.05,
+  "with_navigation_penalty": {
+    "recall@1": 0.9206,
+    "recall@3": 0.9683,
+    "mrr@10": 0.9487,
+    "recall@1_en": 0.9286,
+    "recall@1_zh": 0.881,
+    "recall@1_mixed": 0.9524
+  },
+  "in_notes_check": {
+    "threshold": 0.5407,
+    "answerable_kept": 0.9444444444444444,
+    "unanswerable_rejected": 0.6666666666666666,
+    "auc_top1_similarity": 0.9292328042328043
+  },
+  "in_notes_check_with_keywords": {
+    "answerable_kept": 0.9841269841269841,
+    "unanswerable_rejected": 0.6666666666666666,
+    "rule": "similarity >= threshold, or >= threshold - 0.1 and the best page contains >= 50% of the question's words"
+  },
+  "metrics": {
+    "recall@1": 0.8968,
+    "recall@3": 0.9603,
+    "recall@5": 0.9762,
+    "mrr@10": 0.9348,
+    "recall@1_en": 0.9286,
+    "recall@1_zh": 0.8095,
+    "recall@1_mixed": 0.9524,
+    "mrr@10_en": 0.9571,
+    "mrr@10_zh": 0.8712,
+    "mrr@10_mixed": 0.9762
+  },
+  "cpu_ms_per_query": 135.0,
+  "evaluated_at": "2026-12-01T18:39:39.908192+00:00",
+  "test_set": "126 answerable + 12 unanswerable questions on the 3 sample decks (retrieval_check.csv)"
+}

@@ -1,0 +1,80 @@
+[project]
+name = "stressbuddies"
+version = "0.1.0"
+description = "Stress Buddies: a casual AI study buddy that predicts what you're about to forget."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # data + classic ML
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "pyarrow>=17",
+    "scipy>=1.13",
+    "scikit-learn>=1.5",
+    "lightgbm>=4.5",
+    "xgboost>=2.1",
+    "joblib>=1.4",
+    # deep learning (CUDA build on Windows/Linux, see [tool.uv.sources])
+    "torch>=2.9",
+    # plots, downloads, progress bars
+    "matplotlib>=3.9",
+    "requests>=2.32",
+    "tqdm>=4.66",
+    # API + database
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "sqlalchemy>=2.0",
+    "psycopg[binary]>=3.2",
+    "transformers>=5.0",  # chat-mood model (Phase 1b) + notes embeddings (Phase 2); v5 `dtype=` API
+    "python-multipart>=0.0.20",  # PDF uploads (FastAPI form data)
+    # Phase 2: chat with your notes + quizzes
+    "pymupdf>=1.26",  # PDF text extraction
+    "pgvector>=0.4",  # vector column + <=> search in PostgreSQL
+    "anthropic>=2.16",  # Claude: cited answers, structured quiz output, refusal fallbacks (optional at runtime)
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "httpx>=0.27",
+    "jupyter>=1.1",
+    "nbconvert>=7.16",
+    "ipykernel>=6.29",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/stressbuddies", "api"]
+
+# PyTorch with CUDA 13.0 (needed for RTX 50-series / Blackwell GPUs).
+# macOS falls back to the normal PyPI build.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu130", marker = "sys_platform == 'win32' or sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "postgres: tests that need a real PostgreSQL server (set TEST_DATABASE_URL)",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["notebooks"]  # generated demo notebooks (sources: cells built by a script)
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "RUF"]
+ignore = [
+    "B008",  # FastAPI's `param = Query(...)` defaults are the documented pattern
+    "RUF001", "RUF002", "RUF003",  # full-width 中文 punctuation (，！) in strings is intended
+]
