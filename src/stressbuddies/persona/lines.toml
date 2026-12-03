@@ -259,3 +259,140 @@ mixed = "最接近的是 {pages}，可以去 check 一下。"
 en = "I can't help with that one. Want to ask about your notes instead?"
 zh = "這題我沒辦法回答，要不要問問筆記裡的內容？"
 mixed = "這題我沒辦法回答，要不要問筆記裡的東西？"
+
+# ------------------------------------------------------------------------------------------- the coach's reasons + chips
+# coach.py writes its reasons, methods and breaks in English; these are the same words for the screen.
+[reason.hour]
+en = "it's {hour}:00"
+zh = "現在 {hour} 點"
+mixed = "現在 {hour} 點"
+
+[reason.mood]
+en = "mood: {mood}"
+zh = "心情：{mood}"
+mixed = "mood：{mood}"
+
+[reason.exam]
+en = "exam {exam}"
+zh = "{exam}考試"
+mixed = "{exam}考試"
+
+[reason.no_exam]
+en = "no exam soon"
+zh = "最近沒有考試"
+mixed = "最近沒有 exam"
+
+[reason.no_exam_week]
+en = "no exam this week"
+zh = "這週沒有考試"
+mixed = "這週沒有 exam"
+
+[reason.trend]
+en = "progress: {trend}"
+zh = "進度：{trend}"
+mixed = "progress：{trend}"
+
+[reason.fading]
+en = "{n} topics below 90% recall"
+zh = "{n} 個主題記憶低於 90%"
+mixed = "{n} 個 topic 低於 90% recall"
+
+[reason.default]
+en = "default plan"
+zh = "預設計畫"
+mixed = "預設 plan"
+
+[mood.motivated]
+en = "motivated"
+zh = "有動力"
+mixed = "motivated"
+
+[mood.okay]
+en = "okay"
+zh = "還好"
+mixed = "okay"
+
+[mood.tired]
+en = "tired"
+zh = "累"
+mixed = "tired"
+
+[mood.stressed]
+en = "stressed"
+zh = "壓力大"
+mixed = "stressed"
+
+[mood.frustrated]
+en = "frustrated"
+zh = "挫折"
+mixed = "frustrated"
+
+[trend.plateau]
+en = "plateau"
+zh = "停滯"
+mixed = "plateau"
+
+[trend.declining]
+en = "slipping"
+zh = "下滑"
+mixed = "下滑"
+
+[method.pomodoro]
+en = "Pomodoro (25 min focus, 5 min break)"
+zh = "番茄鐘（專心 25 分鐘、休息 5 分鐘）"
+mixed = "Pomodoro（專心 25 分鐘、break 5 分鐘）"
+
+[method.feynman]
+en = "Feynman explain-back (teach it in your own words)"
+zh = "費曼學習法（用自己的話講一遍）"
+mixed = "Feynman explain-back（用自己的話講一遍）"
+
+[method.flashcards]
+en = "Flashcards / quick recall"
+zh = "閃卡 / 快速回想"
+mixed = "Flashcards / quick recall"
+
+[method.worked_examples]
+en = "Worked examples (study a solved problem, then try a twin)"
+zh = "例題（先看解好的題目，再做一題類似的）"
+mixed = "Worked examples（先看解好的題目，再做一題類似的）"
+
+[method.mock_exam]
+en = "Interleaved mock exam questions"
+zh = "混合模擬考題"
+mixed = "Mixed mock exam 題目"
+
+[then.walk5]
+en = "5-minute walk"
+zh = "走走 5 分鐘"
+mixed = "走走 5 分鐘"
+
+[then.music5]
+en = "5 minutes of music"
+zh = "聽 5 分鐘音樂"
+mixed = "聽 5 分鐘 music"
+
+[then.rest]
+en = "rest: music or a short nap"
+zh = "休息：聽音樂或小睡一下"
+mixed = "休息：聽 music 或小睡一下"
+
+[then.proper]
+en = "a proper break"
+zh = "好好休息"
+mixed = "好好 break"
+
+[then.break5]
+en = "5-minute break"
+zh = "休息 5 分鐘"
+mixed = "break 5 分鐘"
+
+[then.break10]
+en = "10-minute break"
+zh = "休息 10 分鐘"
+mixed = "break 10 分鐘"
+
+[then.between]
+en = "5-minute break between rounds"
+zh = "兩輪之間休息 5 分鐘"
+mixed = "兩輪之間 break 5 分鐘"

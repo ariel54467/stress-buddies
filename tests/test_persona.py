@@ -174,3 +174,22 @@ def test_nudges_say_the_chance_of_forgetting_by_a_named_day():
     assert out[0]["p_forget_by"] == pytest.approx(0.62)
     assert nudge_mod.nudges(pd.DataFrame(), pd.DataFrame(), by, False, date(2026, 12, 4), "Asia/Taipei",
                             str, "en", "s") == []
+
+
+# ------------------------------------------------------------------------------- fix/m9-language-leaks
+@pytest.mark.parametrize("lang", voice.LANGS)
+def test_plan_reasons_and_chips_are_in_the_users_language(lang):
+    from stressbuddies.coach import CoachInput, recommend
+
+    inputs = {"mood": "tired", "local_hour": 2, "days_until_exam": 2.0, "trend": "plateau"}
+    for x in (CoachInput(mood="tired", local_hour=2), CoachInput(mood="stressed", days_until_exam=1),
+              CoachInput(mood="stressed"), CoachInput(mood="tired"), CoachInput(mood="frustrated"),
+              CoachInput(trend="plateau"), CoachInput(days_until_exam=2), CoachInput(mood="motivated"),
+              CoachInput(reviews=[{"concept_id": f"c{i}", "p_recall_now": 0.5} for i in range(6)]), CoachInput()):
+        rec = recommend(x).to_dict()
+        plan = voice.localize_plan(rec, {**inputs, "mood": x.mood, "days_until_exam": x.days_until_exam}, lang, str)
+        shown = " ".join([plan["message"], *plan["reasons"], plan["method_name"] or "", plan["then"] or ""])
+        assert plan["reasons"] and "{" not in shown, (rec["rule"], plan)
+        if lang == "zh":  # nothing left in coach.py's English
+            assert not re.search(r"\b(mood|exam|break|minute|default plan|recall|Pomodoro|Flashcards)\b", shown), shown
+    assert voice.plan_reasons({"rule": 1}, {"local_hour": 2, "mood": "tired"}, "zh") == ["現在 02 點", "心情：累"]

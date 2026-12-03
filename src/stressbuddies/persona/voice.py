@@ -179,6 +179,50 @@ def coach_line(rec: dict, inputs: dict, lang: str, name: Callable[[str], str]) -
                hour=inputs.get("local_hour", 0), exam=exam_phrase(inputs.get("days_until_exam"), lang))
 
 
+# coach.py's `then` texts -> lines.toml keys (unknown texts are shown as they are)
+THEN_KEYS = {"5-minute walk": "then.walk5", "5 minutes of music": "then.music5",
+             "rest: music or a short nap": "then.rest", "a proper break": "then.proper",
+             "5-minute break": "then.break5", "10-minute break": "then.break10",
+             "5-minute break between rounds": "then.between"}
+
+
+def _mood(state: str, lang: str) -> str:
+    return say(f"mood.{state}", lang) if f"mood.{state}" in lines() else state
+
+
+def plan_reasons(rec: dict, inputs: dict, lang: str) -> list[str]:
+    """Why the coach picked this rule, in the user's language (coach.py's own reasons are English)."""
+    rule, days = rec["rule"], inputs.get("days_until_exam")
+    mood = say("reason.mood", lang, mood=_mood(inputs.get("mood", "okay"), lang))
+    exam = say("reason.exam", lang, exam=exam_phrase(days, lang)) if days is not None else None
+    trend = inputs.get("trend", "")
+    by_rule = {
+        1: [say("reason.hour", lang, hour=f"{inputs.get('local_hour', 0):02d}"), mood],
+        2: [mood, exam],
+        3: [mood, exam or say("reason.no_exam", lang)],
+        4: [mood, say("reason.no_exam_week", lang)],
+        5: [mood, exam],
+        6: [mood],
+        7: [say("reason.trend", lang, trend=say(f"trend.{trend}", lang) if f"trend.{trend}" in lines() else trend)],
+        8: [exam],
+        9: [say("reason.fading", lang, n=len(rec.get("focus") or []))],
+        10: [mood],
+        11: [say("reason.default", lang)],
+    }
+    return [r for r in by_rule.get(rule, rec.get("reasons", [])) if r]
+
+
+def localize_plan(rec: dict, inputs: dict, lang: str, name: Callable[[str], str]) -> dict:
+    """The coach's recommendation with every text the screen shows in the user's language."""
+    method = rec.get("method")
+    then = rec.get("then")
+    return {**rec, "message": coach_line(rec, inputs, lang, name),
+            "reasons": plan_reasons(rec, inputs, lang) if rec["rule"] else rec.get("reasons", []),
+            "method_name": say(f"method.{method}", lang) if method and f"method.{method}" in lines()
+            else rec.get("method_name"),
+            "then": say(THEN_KEYS[then], lang) if then in THEN_KEYS else then}
+
+
 def local_now(at: datetime, tz: str) -> datetime:
     from zoneinfo import ZoneInfo
 

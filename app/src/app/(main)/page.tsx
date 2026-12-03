@@ -124,13 +124,14 @@ export default function TodayPage() {
           }}
         />
       )}
-      {checkin?.reply && (
+      {checkin && (b?.checkin.reply ?? checkin.reply) && (
         <div className="flex items-start gap-2">
           <div className="flex-1 rounded-2xl rounded-tl-md border border-line bg-card px-3.5 py-2.5 text-sm">
             <span className="mr-1" aria-hidden>
               {batteryEmoji(checkin.energy)}
             </span>
-            {checkin.reply}
+            {/* the server's reply is in today's language; the saved one is a fallback while loading */}
+            {b?.checkin.reply ?? checkin.reply}
           </div>
           <button
             className="shrink-0 pt-2 text-xs text-ink-2 underline"
