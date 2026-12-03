@@ -285,6 +285,25 @@ class QuizGenOut(BaseModel):
     rejected_reasons: dict[str, int] = Field(default_factory=dict)
 
 
+class ConceptDocOut(BaseModel):
+    document_id: int
+    document_title: str
+    pages: list[int]
+
+
+class ConceptCatalogItem(BaseModel):
+    concept_id: str
+    name: str
+    course: str
+    documents: list[ConceptDocOut]
+    n_questions: int
+
+
+class ConceptCatalogOut(BaseModel):
+    user_id: str
+    items: list[ConceptCatalogItem]
+
+
 class QuizItem(BaseModel):
     question_id: int
     document_id: int

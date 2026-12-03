@@ -1,0 +1,8 @@
+# keep LF line endings in the repo and the working tree (Windows + macOS classmates)
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.joblib binary
+*.npz binary
+*.pt binary
+*.ico binary

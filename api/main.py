@@ -23,6 +23,7 @@ Chat with your notes + quizzes (Phase 2)
     DELETE /documents/{id}          delete a PDF's text, chunks and questions
     POST   /chat                    ask about your notes: answer + the pages it cites
     POST   /documents/{id}/quiz     generate questions (each tagged with a concept_id)
+    GET    /concepts                the concepts in the user's PDFs, with readable names (for the UI)
     GET    /quiz/next               next questions: fading concepts first (forgetting model), then weak/new
     POST   /quiz/answer             grade an answer and log it through POST /log_answer
     GET  /health          which models and database are in use
@@ -50,6 +51,7 @@ from api.schemas import (
     CheckinOut,
     CoachIn,
     CoachOut,
+    ConceptCatalogOut,
     ConceptOut,
     DeleteDocumentOut,
     DeleteMoodOut,
@@ -290,12 +292,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                           n_questions=r["n_questions"], n_rejected=len(r["rejected"]),
                           rejected_reasons=dict(Counter(reason for reason, _ in r["rejected"])))
 
+    @app.get("/concepts", response_model=ConceptCatalogOut)
+    def concepts(user_id: str) -> ConceptCatalogOut:
+        return ConceptCatalogOut(user_id=user_id, items=notes.concept_catalog(user_id))
+
     @app.get("/quiz/next", response_model=QuizOut)
     def next_quiz(user_id: str, n: int = Query(5, ge=1, le=50), document_id: int | None = None,
+                  concept_id: str | None = Query(None, max_length=128, description="only this concept"),
                   at: datetime | None = Query(None, description="default: now (UTC)")) -> QuizOut:
         at = as_utc(at)
         try:
-            items = notes.next_questions(user_id, n, document_id, at)
+            items = notes.next_questions(user_id, n, document_id, at, concept_id)
         except NotFound as exc:
             raise HTTPException(404, str(exc)) from exc
         return QuizOut(user_id=user_id, at=at, items=[QuizItem(**i) for i in items])

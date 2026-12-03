@@ -163,3 +163,20 @@ def test_delete_document_keeps_the_learning_history(client, user, pdfs):
 def test_health_lists_notes_models(client):
     models = client.get("/health").json()["models"]
     assert models["notes_search"].startswith("hashing") and models["llm"].startswith("offline")
+
+
+def test_concept_catalog_and_single_concept_quiz(client, user, pdfs):
+    assert client.get("/concepts", params={"user_id": user}).json()["items"] == []
+    doc = upload(client, user, pdfs["opamp"]).json()
+    client.post(f"/documents/{doc['id']}/quiz", json={"user_id": user})
+    items = client.get("/concepts", params={"user_id": user}).json()["items"]
+    assert len(items) >= 6 and all(c["name"] for c in items)
+    assert sum(c["n_questions"] for c in items) == client.get("/documents", params={"user_id": user}).json()[
+        "items"][0]["n_questions"]  # concepts whose questions all failed validation show 0
+    assert items[0]["documents"][0]["document_id"] == doc["id"] and items[0]["documents"][0]["pages"]
+    pick = next(c for c in items if c["n_questions"] >= 2)
+    quiz = client.get("/quiz/next", params={"user_id": user, "n": 10, "concept_id": pick["concept_id"]}).json()
+    assert {q["concept_id"] for q in quiz["items"]} == {pick["concept_id"]}
+    assert len(quiz["items"]) == pick["n_questions"]  # every question of that concept, nothing else
+    assert client.get("/quiz/next", params={"user_id": user, "concept_id": "nope:x"}).json()["items"] == []
+    assert client.get("/concepts", params={"user_id": f"{user}-other"}).json()["items"] == []

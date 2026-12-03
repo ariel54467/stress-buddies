@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+/* `dark:` follows the data-theme attribute that the inline script in layout.tsx sets before first paint
+   (light / dark / the system setting). */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+:root {
+  color-scheme: light;
+  --page: #f6f5fb;
+  --card: #ffffff;
+  --muted: #f0eef8;
+  --line: #e4e1ef;
+  --ink: #1d1b2a;
+  --ink-2: #5f5c72;
+  --brand: #6a4ce2;
+  --brand-soft: #ece8fd;
+  --brand-ink: #ffffff;
+  /* data: one sequential blue ramp; the meter track is a lighter step of the same ramp */
+  --data: #257de0;
+  --data-track: #cce3fd;
+  /* status: always shown with an icon + a word, never colour alone */
+  --good: #0aac23;
+  --good-ink: #006c10;
+  --warn: #fbb315;
+  --warn-ink: #8a5a00;
+  --bad: #dc3c3d;
+  --bad-ink: #b42324;
+  --flame: #f47230;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #121117;
+  --card: #1c1b23;
+  --muted: #26242f;
+  --line: #34313f;
+  --ink: #efeef3;
+  --ink-2: #a5a2b6;
+  --brand: #9887ef;
+  --brand-soft: #2c2648;
+  --brand-ink: #15121f;
+  --data: #338ced;
+  --data-track: #0e3d7e;
+  --good: #0aac23;
+  --good-ink: #4fd665;
+  --warn: #fbb315;
+  --warn-ink: #fbc54a;
+  --bad: #eb6263;
+  --bad-ink: #f28b8b;
+  --flame: #e76624;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-ink: var(--brand-ink);
+  --color-data: var(--data);
+  --color-data-track: var(--data-track);
+  --color-good: var(--good);
+  --color-good-ink: var(--good-ink);
+  --color-warn: var(--warn);
+  --color-warn-ink: var(--warn-ink);
+  --color-bad: var(--bad);
+  --color-bad-ink: var(--bad-ink);
+  --color-flame: var(--flame);
+  /* system fonts: no download at build time, and the CJK fallbacks cover 繁體中文 */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC",
+    "Microsoft JhengHei", "Helvetica Neue", Arial, sans-serif;
+}
+
+html,
+body {
+  background: var(--page);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* the bottom tab bar sits above the phone's home indicator */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

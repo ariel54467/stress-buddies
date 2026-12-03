@@ -263,6 +263,23 @@ class NotesService:
             return list(s.scalars(select(DocConcept).where(DocConcept.document_id.in_(document_ids))
                                   .order_by(DocConcept.document_id, DocConcept.id)))
 
+    def concept_catalog(self, user_id: str) -> list[dict]:
+        """Every concept in the user's documents with a readable name (for the UI), page order. A concept
+        shared by two PDFs of the same course is listed once, with all its pages."""
+        docs = {d.id: d for d in self.documents(user_id)}
+        with self.db.Session() as s:
+            counts = dict(s.execute(select(QuizQuestion.concept_id, func.count())
+                                    .where(QuizQuestion.document_id.in_(list(docs)))
+                                    .group_by(QuizQuestion.concept_id)).all()) if docs else {}
+        out: dict[str, dict] = {}
+        for c in self.concepts(list(docs)):
+            doc = docs[c.document_id]
+            item = out.setdefault(c.concept_id, {"concept_id": c.concept_id, "name": c.name, "course": doc.course,
+                                                 "documents": [], "n_questions": counts.get(c.concept_id, 0)})
+            item["documents"].append({"document_id": doc.id, "document_title": doc.title,
+                                      "pages": sorted(int(p) for p in c.pages)})
+        return list(out.values())
+
     def generate_quiz(self, user_id: str, document_id: int, per_page: int = 2, pages: list[int] | None = None,
                       regenerate: bool = False) -> dict:
         doc = self.document(user_id, document_id)
@@ -291,17 +308,21 @@ class NotesService:
                 "n_questions": len(qb.questions), "rejected": qb.rejected}
 
     def next_questions(self, user_id: str, n: int = 5, document_id: int | None = None,
-                       at: datetime | None = None) -> list[dict]:
+                       at: datetime | None = None, concept_id: str | None = None) -> list[dict]:
         """The plan's review queue: concepts the forgetting model says are fading come first (lowest recall
         first, at most DAILY_REVIEW_CAP), then weak spots (low BKT mastery), then concepts never practised,
-        then the rest. One question per concept per round; unanswered questions before repeats."""
+        then the rest. One question per concept per round; unanswered questions before repeats.
+        concept_id: only that concept (a "2-minute review" of one fading topic)."""
         at = as_utc(at)
         docs = [d for d in self.documents(user_id) if document_id is None or d.id == document_id]
         if document_id is not None and not docs:
             raise NotFound(f"no document {document_id} for user {user_id!r}")
         doc_ids = [d.id for d in docs]
+        q_filter = [QuizQuestion.document_id.in_(doc_ids)]
+        if concept_id is not None:
+            q_filter.append(QuizQuestion.concept_id == concept_id)
         with self.db.Session() as s:
-            questions = list(s.scalars(select(QuizQuestion).where(QuizQuestion.document_id.in_(doc_ids))
+            questions = list(s.scalars(select(QuizQuestion).where(*q_filter)
                                        .order_by(QuizQuestion.document_id, QuizQuestion.page, QuizQuestion.id)))
             attempts = s.execute(select(QuizAttempt.question_id, QuizAttempt.correct, QuizAttempt.timestamp)
                                  .where(QuizAttempt.user_id == user_id, QuizAttempt.timestamp <= at)).all()
