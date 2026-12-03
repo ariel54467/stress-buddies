@@ -55,3 +55,31 @@ def test_env_file_parser(tmp_path):
     f = tmp_path / ".env"
     f.write_text("# comment\nSIGNUP_CODE = 'nthu-ee'\nAUTH_REQUIRED=true\n#OFF=1\n", encoding="utf-8")
     assert beta_server.read_env_file(f) == {"SIGNUP_CODE": "nthu-ee", "AUTH_REQUIRED": "true"}
+
+
+def test_env_file_inline_comments(tmp_path):
+    """fix/p4a-launcher: `KEY=value  # note` kept "# note" as part of the value."""
+    f = tmp_path / ".env"
+    f.write_text("SIGNUP_CODE=nthu-ee   # for the EE class\nURL=https://x.org/#frag\nQ='a # b'\n", encoding="utf-8")
+    assert beta_server.read_env_file(f) == {"SIGNUP_CODE": "nthu-ee", "URL": "https://x.org/#frag", "Q": "a # b"}
+
+
+def test_app_is_rebuilt_when_its_config_changes(tmp_path, monkeypatch):
+    """fix/p4a-launcher: only app/src was compared with the build, so a changed next.config.ts (e.g. the
+    upload size fix) kept serving the old build."""
+    import os
+    import time
+
+    app = tmp_path / "app"
+    (app / "src").mkdir(parents=True)
+    (app / ".next").mkdir()
+    (app / "src" / "page.tsx").write_text("x")
+    (app / "next.config.ts").write_text("x")
+    (app / ".next" / "BUILD_ID").write_text("1")
+    old = time.time() - 100
+    os.utime(app / "src" / "page.tsx", (old, old))
+    os.utime(app / ".next" / "BUILD_ID", (old + 10, old + 10))
+    monkeypatch.setattr(beta_server, "APP", app)
+    assert beta_server.needs_build() is True  # next.config.ts is newer than the build
+    os.utime(app / "next.config.ts", (old, old))
+    assert beta_server.needs_build() is False
