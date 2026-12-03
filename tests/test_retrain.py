@@ -114,3 +114,23 @@ def test_too_little_data_is_reported(tmp_path, monkeypatch, sim):
     csv = tmp_path / "tiny.csv"
     tiny.to_csv(csv, index=False)
     assert retrain_own_data.main(["--events", str(csv)]) == 1
+
+
+def test_served_bkt_is_scored_like_the_app_without_the_students_own_answers(sim, monkeypatch):
+    """fix/p4b-bkt-leave-one-out: "classmates" for a student's personal start must not contain that
+    student's own answers (the API uses item_stats(exclude_user=...)); the first version passed everyone's."""
+    from stressbuddies.tracing.bkt import BKT
+
+    events = sim[0]
+    split = retrain.time_split(events)
+    seen = []
+    original = BKT.predict_as_new_concepts
+
+    def spy(self, ev, classmates, personal=None):
+        seen.append((set(ev["user_id"]), set(classmates["user_id"])))
+        return original(self, ev, classmates, personal)
+
+    monkeypatch.setattr(BKT, "predict_as_new_concepts", spy)
+    retrain.compare_bkt(events, BKT.load(MODELS / "bkt_params.json"), split.val_start, split.test_start)
+    assert len(seen) == events["user_id"].nunique()
+    assert all(len(users) == 1 and not users & mates for users, mates in seen)

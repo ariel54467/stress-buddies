@@ -154,8 +154,14 @@ def compare_bkt(events: pd.DataFrame, served: BKT, val_start: pd.Timestamp, test
     train = ev[in_train]
     y = ev["correct"].to_numpy()[scored]
     refit = BKT().fit(train)  # per concept, on our answers before the validation window
+    # as served: every student's personal start uses CLASSMATES' answers only (the API's exclude_user),
+    # so each student is predicted with a classmates table that leaves them out
+    as_served = np.empty(len(ev))
+    for user, rows in ev.groupby("user_id").groups.items():
+        mates = train[train["user_id"] != user]
+        as_served[rows] = served.predict_as_new_concepts(ev.loc[rows], mates, served.personal)
     preds = {
-        "BKT as served (defaults + personal start)": served.predict_as_new_concepts(ev, train, served.personal),
+        "BKT as served (defaults + personal start)": as_served,
         "BKT refitted per concept on our answers": refit.predict(ev),
     }
     out = []

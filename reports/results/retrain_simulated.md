@@ -31,7 +31,7 @@ SIMULATED students (15 students, 21 days, seed 0; stressbuddies/simulation.py) -
 
 | model | test_log_loss | test_AUC | test_answers |
 |---|---|---|---|
-| BKT as served (defaults + personal start) | 0.7062 | 0.7057 | 303 |
+| BKT as served (defaults + personal start) | 0.7044 | 0.7011 | 303 |
 | BKT refitted per concept on our answers | 0.7907 | 0.6872 | 303 |
 
 ## Over 5 simulated classes (seeds 0-4)
@@ -49,4 +49,4 @@ Own LightGBM beat the public model in 5 of 5 classes.
 Served: no (--serve not given)
 
 Figure: `reports/figures/p4b_simulated_forgetting.png`
-Run time: 2.6 s
+Run time: 2.7 s
