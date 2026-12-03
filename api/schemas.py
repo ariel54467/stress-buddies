@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 from datetime import date, datetime
-from typing import Any
+from typing import Any, Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from pydantic import BaseModel, Field, field_validator
 
 UserId = Field(min_length=1, max_length=64, examples=["student-1"])
+# the buddy's language: auto = follow how the user writes; mixed = 中文 with English technical terms
+Lang = Literal["auto", "en", "zh", "mixed"]
 ConceptId = Field(min_length=1, max_length=128, examples=["op-amps"])
 
 
@@ -237,6 +239,7 @@ class ChatIn(BaseModel):
     history: list[ChatTurn] = Field(default_factory=list, max_length=20,
                                     description="earlier turns of this chat (the server stores no chat text)")
     k: int = Field(default=6, ge=1, le=12, description="how many pages to read before answering")
+    lang: Lang = Field(default="auto", description="reply language; auto = the language of the message")
 
 
 class CitationOut(BaseModel):
@@ -254,7 +257,7 @@ class ChatOut(BaseModel):
     grounded: bool = Field(description="the answer cites the user's notes")
     in_notes: bool = Field(description="search found a page that looks relevant")
     mode: str = Field(description="claude | offline (quotes from the notes) | support (distress: no study tips)")
-    language: str
+    language: str = Field(description="the reply language: en | zh | mixed")
     note: str | None = None
     support: dict[str, Any] | None = Field(default=None, description="counselling contacts when distress is detected")
     mood_state: str | None = Field(default=None, description="mood read from this message (stored only if opted in)")
@@ -332,6 +335,7 @@ class QuizAnswerIn(BaseModel):
     answer: str | None = Field(default=None, max_length=500, description="short answer text")
     response_time: float | None = Field(default=None, ge=0, description="seconds to answer")
     timestamp: datetime | None = None
+    lang: Lang = Field(default="auto", description="language of the buddy's reaction; auto = the question's")
 
 
 class QuizAnswerOut(BaseModel):
@@ -344,3 +348,32 @@ class QuizAnswerOut(BaseModel):
     explanation: str
     citation: dict[str, Any] = Field(description="document_id, document_title, page")
     logged: AnswerOut = Field(description="what POST /log_answer recorded: recall + mastery after this answer")
+    buddy: dict[str, str] | None = Field(default=None, description="the buddy's reaction: kind (mastered / streak / "
+                                                                     "remembered / right / wrong) + message")
+
+
+# ---------------------------------------------------------------- Phase 3 (M9): the buddy
+class BuddyHomeIn(BaseModel):
+    user_id: str = UserId
+    lang: Lang = "auto"
+    name: str = Field(default="", max_length=40, description="what the buddy calls the user")
+    energy: int | None = Field(default=None, ge=1, le=5, description="check-in: 1 = 🪫 dead, 5 = 🔋 full")
+    stress: int | None = Field(default=None, ge=1, le=5, description="check-in: 1 = relaxed, 5 = very stressed")
+    exam_weights: dict[str, float] = Field(default_factory=dict)
+    at: datetime | None = None
+
+
+class BuddyHomeOut(BaseModel):
+    user_id: str
+    at: datetime
+    lang: str
+    greeting: str
+    headline: str
+    checkin: dict[str, Any] = Field(description="prompt, done_today (null = mood tracking off), reply, stored")
+    plan: dict[str, Any] = Field(description="the coach's recommendation in the buddy's voice + session "
+                                             "(quick / full / break: minutes, questions)")
+    nudges: list[dict[str, Any]] = Field(description="concepts about to be forgotten + P(forget) by a named day")
+    wins: list[dict[str, Any]] = Field(description="praise from real data, most important first")
+    streak_days: int
+    exam: dict[str, Any]
+    inputs: dict[str, Any]

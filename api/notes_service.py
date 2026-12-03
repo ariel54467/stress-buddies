@@ -250,10 +250,16 @@ class NotesService:
                         chunk_id=idx.rows[i][0]) for i in order]
 
     def chat(self, user_id: str, message: str, document_ids: list[int] | None = None,
-             history: list[dict] | None = None, k: int = 6) -> ChatAnswer:
+             history: list[dict] | None = None, k: int = 6, lang: str = "auto") -> ChatAnswer:
         passages = self.search(user_id, message, document_ids, k)
         return answer_question(message, passages, self.min_similarity, client=self.client, cfg=self.llm_cfg,
-                               history=history)
+                               history=history, lang_choice=lang)
+
+    def concept_names(self, user_id: str) -> dict[str, str]:
+        with self.db.Session() as s:
+            rows = s.execute(select(DocConcept.concept_id, DocConcept.name).join(
+                Document, Document.id == DocConcept.document_id).where(Document.user_id == user_id)).all()
+        return dict(rows)
 
     # ----- quizzes ---------------------------------------------------------------------------------
     def concepts(self, document_ids: list[int]) -> list[DocConcept]:

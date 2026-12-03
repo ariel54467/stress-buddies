@@ -23,6 +23,7 @@ from stressbuddies.coach import CoachInput, recommend
 from stressbuddies.mood.behaviour import DEFAULT_TZ, read_behaviour
 from stressbuddies.mood.fusion import fuse
 from stressbuddies.mood.safety import support_response
+from stressbuddies.mood.states import checkin_state
 from stressbuddies.mood.text_model import analyze_text, available_mood_model, load_mood_model
 from stressbuddies.progress import weekly_progress
 from stressbuddies.tracing.weak_spots import weak_spots
@@ -145,14 +146,23 @@ class MoodBrain:
         return weekly_progress(events, pd.Timestamp(at), mastery_fn, self.settings(user_id).timezone)
 
     def coach(self, user_id: str, at: datetime | None = None, days_until_exam: float | None = None,
-              exam_weights: dict[str, float] | None = None, message: str | None = None) -> dict:
-        """Everything the coach needs, computed once from one read of the user's answers."""
+              exam_weights: dict[str, float] | None = None, message: str | None = None,
+              checkin: tuple[int, int] | None = None) -> dict:
+        """Everything the coach needs, computed once from one read of the user's answers.
+        checkin = (energy, stress) from the "How's your brain today?" tap: stored like POST /checkin when
+        mood tracking is on; otherwise used for this one suggestion and not stored (opt-in rule)."""
         at = as_utc(at)
         settings = self.settings(user_id)
+        stored = False
+        if checkin is not None and settings.mood_tracking:
+            self.add_checkin(user_id, checkin[0], checkin[1], at)
+            stored = True
         analysis = self.analyze_message(user_id, message, at) if message else None
         events = self.study.user_events(user_id, at)
         mood = self.mood(user_id, at, events)
         state = mood["reading"]["state"] if mood["tracking"] else "okay"
+        if checkin is not None and not mood["tracking"]:
+            state = checkin_state(*checkin)
         if days_until_exam is None and settings.exam_date is not None:
             local_today = pd.Timestamp(at).tz_convert(settings.timezone).date()
             days_until_exam = float((settings.exam_date - local_today).days)
@@ -176,7 +186,7 @@ class MoodBrain:
         if rec["kind"] == "support":
             rec["support"] = analysis["support"]
         return {"recommendation": rec,
-                "inputs": {"mood": state, "mood_tracking": mood["tracking"], "trend": x.trend,
+                "inputs": {"mood": state, "mood_tracking": mood["tracking"], "checkin_stored": stored, "trend": x.trend,
                            "days_until_exam": days_until_exam, "local_hour": x.local_hour,
                            "fading_concepts": sum(r["p_recall_now"] < 0.9 for r in x.reviews),
                            "progress_headline": progress["headline"]}}

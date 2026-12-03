@@ -24,6 +24,7 @@ import urllib.request
 import uuid
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from playwright.sync_api import Page, expect, sync_playwright
 
@@ -108,9 +109,27 @@ def main() -> int:
         run.shot("03_me_notes")
         run.step("uploaded 2 PDFs; questions generated")
 
+        # 2b. M9 check-in: "How's your brain today?" -> dead battery -> a 5-minute quick review
+        #     (after midnight the coach's sleep rule wins: a dead battery at 2 am means "go to bed")
+        page.goto(args.base)
+        expect(page.get_by_text("How's your brain today?")).to_be_visible()
+        page.get_by_role("button", name="1/5 dead").click()
+        expect(page.get_by_text(re.compile("🪫")).first).to_be_visible()
+        late_night = datetime.now(ZoneInfo("Asia/Taipei")).hour < 5
+        if late_night:
+            expect(page.get_by_text("☕ Break first")).to_be_visible()
+        else:
+            expect(page.get_by_text("⚡ 5-min quick review · 3 questions")).to_be_visible()
+            expect(page.get_by_role("link", name=re.compile("Start 5-min session"))).to_have_attribute(
+                "href", "/quiz?n=3")
+        expect(page.get_by_text("How's your brain today?")).to_have_count(0)  # once a day
+        run.shot("03b_today_checkin")
+        run.step("check-in: dead battery -> " + ("sleep (it's after midnight)" if late_night
+                                                 else "5-min quick review (3 questions)"))
+
         # 3. a quiz round: answer every question (first option / a short text), feedback, summary
         page.goto(f"{args.base}/quiz?n=5")
-        answered = 0
+        answered, reactions = 0, []
         while True:
             next_btn = page.get_by_role("button", name=re.compile("^(Next|See results)$"))
             q_text = page.get_by_text(re.compile(r"^Question \d+ of \d+$"))
@@ -122,6 +141,7 @@ def main() -> int:
                 page.locator("ul button").first.click()
             expect(next_btn).to_be_visible()
             expect(page.get_by_text("Recall now")).to_be_visible()
+            reactions.append(page.locator("[aria-live=polite] .text-lg").first.inner_text())
             answered += 1
             if answered == 1:
                 run.shot("04_quiz_feedback")
@@ -131,15 +151,15 @@ def main() -> int:
                 break
         expect(page.get_by_text(re.compile(r"\d+ / 5 right"))).to_be_visible()
         run.shot("05_quiz_summary")
-        run.step(f"quiz round: {answered} answers logged, summary shown")
+        run.step(f"quiz round: {answered} answers logged, summary shown; buddy said: {reactions[:2]}")
 
-        # 4. chat: English question -> cited answer; 中文 question on English slides
+        # 4. chat: 中文 question on English slides, then English -> cited answers
         page.goto(f"{args.base}/chat")
         box = page.get_by_placeholder(re.compile("Ask your notes"))
-        box.fill("What is slew rate?")
+        box.fill("什麼是虛短路？")
         box.press("Enter")
         expect(page.get_by_role("button", name=re.compile(r"^\[1\] .+ · p\. \d+"))).to_be_visible()
-        box.fill("什麼是虛短路？")
+        box.fill("What is slew rate?")
         box.press("Enter")
         expect(page.locator("ol > li")).to_have_count(4)
         page.get_by_role("button", name=re.compile(r"^\[1\]")).last.click()
@@ -155,6 +175,11 @@ def main() -> int:
                 api(args.api, "POST", "/log_answer", {
                     "user_id": user_id, "concept_id": c["concept_id"], "correct": correct, "response_time": 9.0,
                     "timestamp": (now - timedelta(days=9 - k * 2, hours=i)).isoformat()}, token=token)
+        # ... and a comeback today on the last of them: 3 right in a row after last week's miss (a "finally" win)
+        for k in range(3):
+            api(args.api, "POST", "/log_answer", {
+                "user_id": user_id, "concept_id": concepts[5]["concept_id"], "correct": True, "response_time": 5.0,
+                "timestamp": (now - timedelta(minutes=30 - k * 10)).isoformat()}, token=token)
 
         # 6. progress: stat tiles + mastery per topic
         page.goto(f"{args.base}/progress")
@@ -168,11 +193,43 @@ def main() -> int:
         expect(page.get_by_text("Buddy's plan for right now")).to_be_visible()
         expect(page.get_by_text("Today's reviews")).to_be_visible()
         expect(page.get_by_role("link", name="Review").first).to_be_visible()
+        expect(page.get_by_text(re.compile(r"chance you'll forget it by")).first).to_be_visible()  # nudge + its why
+        expect(page.get_by_role("link", name=re.compile("2-min review")).first).to_be_visible()
+        expect(page.get_by_text(re.compile("in a row|mastered|Still remembered")).first).to_be_visible()  # a win
         run.shot("08_today")
         page.get_by_role("link", name="Review").first.click()
         page.wait_for_url(re.compile(r"/quiz\?concept="))
         expect(page.get_by_role("heading", level=1)).to_contain_text("Review:")
         run.step("today shows the coach + due reviews; Review opens a one-topic quiz")
+
+        # 7b. M9 language: 中文, then mixed; the buddy's lines and the UI follow
+        page.goto(f"{args.base}/me")
+        page.get_by_role("radio", name="中文").click()
+        page.goto(args.base)
+        expect(page.get_by_role("link", name="今天")).to_be_visible()
+        expect(page.get_by_text(re.compile("忘記的機率")).first).to_be_visible()
+        run.shot("10_today_zh")
+        page.goto(f"{args.base}/me")
+        page.get_by_role("radio", name="中英混合").click()
+        page.goto(args.base)
+        expect(page.get_by_text(re.compile("的機率會忘記")).first).to_be_visible()
+        run.shot("11_today_mixed")
+        page.goto(f"{args.base}/me")
+        page.get_by_role("radiogroup", name="語言").get_by_role("radio", name="自動").click()
+        expect(page.get_by_role("heading", name="Me")).to_be_visible()
+        # auto follows how you write: mostly 中文 in chat -> the buddy switches to 中文
+        page.goto(f"{args.base}/chat")
+        expect(page.locator("ol > li").first).to_be_visible()  # the earlier chat is still in this tab
+        n0 = page.locator("ol > li").count()
+        for i, q in enumerate(("op-amp 的增益是多少？", "什麼是迴轉率？")):
+            page.get_by_placeholder(re.compile("Ask your notes")).fill(q)
+            page.get_by_placeholder(re.compile("Ask your notes")).press("Enter")
+            expect(page.get_by_text("Reading your notes…")).to_have_count(0)  # the spinner is a list item too
+            expect(page.locator("ol > li")).to_have_count(n0 + 2 * (i + 1))  # question + answer
+        page.goto(args.base)
+        expect(page.get_by_text(re.compile("忘記的機率")).first).to_be_visible()
+        expect(page.get_by_role("link", name="Today")).to_be_visible()  # the app's own text stays English
+        run.step("language: 中文 and mixed lines on Today; auto follows how you write in chat")
 
         # 8. dark mode, set on the Me screen, survives a reload with no white flash
         page.goto(f"{args.base}/me")

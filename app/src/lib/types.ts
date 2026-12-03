@@ -160,7 +160,7 @@ export type ChatOut = {
   grounded: boolean;
   in_notes: boolean;
   mode: "claude" | "offline" | "support";
-  language: string;
+  language: "en" | "zh" | "mixed";
   note: string | null;
   support: Support | null;
   mood_state: string | null;
@@ -204,6 +204,7 @@ export type QuizAnswerOut = {
   explanation: string;
   citation: { document_id: number; document_title: string; page: number };
   logged: AnswerOut;
+  buddy: { kind: string; message: string } | null;
 };
 
 export type ConceptCatalogItem = {
@@ -222,4 +223,38 @@ export type Health = {
   database: string;
   recall_threshold: number;
   models: Record<string, string>;
+};
+
+// ---------------------------------------------------------------- Phase 3 (M9): the buddy
+export type BuddyLang = "en" | "zh" | "mixed";
+
+export type Nudge = {
+  concept_id: string;
+  name: string;
+  message: string;
+  why: string; // "62% chance you'll forget it by Friday"
+  p_recall_now: number;
+  p_forget_by: number;
+  by: string;
+  by_label: string;
+  by_exam: boolean;
+};
+
+export type Win = { kind: string; message: string; concept_id: string | null; at: string | null; n: number | null };
+
+export type Session = { kind: "quick" | "full" | "break" | "support"; minutes: number | null; questions: number; label: string };
+
+export type BuddyHome = {
+  user_id: string;
+  at: string;
+  lang: BuddyLang;
+  greeting: string;
+  headline: string;
+  checkin: { prompt: string; done_today: boolean | null; reply: string | null; stored: boolean };
+  plan: Recommendation & { focus_names: string[]; session: Session };
+  nudges: Nudge[];
+  wins: Win[];
+  streak_days: number;
+  exam: { date: string | null; days: number | null };
+  inputs: CoachOut["inputs"];
 };

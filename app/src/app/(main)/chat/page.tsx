@@ -5,7 +5,7 @@ import { ErrorNote } from "@/components/ErrorNote";
 import { SupportCard } from "@/components/SupportCard";
 import { Button, ButtonLink, Card, EmptyState, PageTitle, Spinner, cx } from "@/components/ui";
 import { api } from "@/lib/api";
-import { useT } from "@/lib/i18n";
+import { rememberWriting, useLang, useT } from "@/lib/i18n";
 import { useUser } from "@/lib/session";
 import type { ChatOut, ChatTurn, Citation } from "@/lib/types";
 import { useApi } from "@/lib/useApi";
@@ -26,6 +26,7 @@ function loadChat(key: string): Msg[] {
 
 export default function ChatPage() {
   const t = useT();
+  const { choice } = useLang();
   const { userId: uid } = useUser();
   const storeKey = `sb.chat.${uid}`;
   const docs = useApi(`docs:${uid}`, () => api.documents(uid));
@@ -57,7 +58,8 @@ export default function ChatPage() {
     setInput("");
     setBusy(true);
     try {
-      const out = await api.chat(uid, message, history, only);
+      const out = await api.chat(uid, message, history, only, choice);
+      if (choice === "auto") rememberWriting(out.language); // "auto" = the buddy follows how you write
       setMsgs((m) => [...m, { id: id + 1, role: "assistant", content: out.answer, out }]);
     } catch (error) {
       setMsgs((m) => [...m, { id: id + 1, role: "assistant", content: "", error }]);

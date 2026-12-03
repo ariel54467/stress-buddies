@@ -1,0 +1,261 @@
+# Everything the buddy says that is NOT written by Claude: greetings, check-in replies, nudges, praise,
+# quiz reactions, the coach's plan, offline chat lines. One table per line, three languages each:
+#   en = English · zh = 繁體中文 (Taiwan) · mixed = 中文 with English technical terms, how NTHU students talk
+# A list = variants; the app picks one per user and day (stable within a day, varies across days).
+# {placeholders} are filled in by stressbuddies/persona/voice.py; every language must use the same ones
+# (tests/test_persona.py checks this). Tune the tone here; keep the facts in the placeholders.
+
+# ------------------------------------------------------------------------------------------- greeting
+[greeting.morning]
+en = ["Morning, {name}! ☀️", "Good morning, {name} 👋", "Rise and grind, {name} ☀️"]
+zh = ["早安，{name}！☀️", "{name} 早～ 👋"]
+mixed = ["{name} 早安！今天也一起 study 吧 ☀️", "Morning {name}～ 👋"]
+
+[greeting.afternoon]
+en = ["Hey {name} 👋", "Afternoon, {name}!", "Yo {name}, ready for a round? 👋"]
+zh = ["嗨，{name} 👋", "{name} 午安！"]
+mixed = ["Hey {name} 👋", "{name} 午安，來讀一下？"]
+
+[greeting.evening]
+en = ["Evening, {name} 🌙", "Hey {name}, evening session? 🌙"]
+zh = ["晚安，{name} 🌙", "{name}，晚上來讀一下？🌙"]
+mixed = ["{name} 晚安 🌙", "Evening {name}，今晚讀什麼？🌙"]
+
+[greeting.night]
+en = ["Still up, {name}? 🦉", "Late-night grind, {name}? 🌙"]
+zh = ["{name} 還沒睡啊？🦉", "{name}，熬夜讀書喔？🌙"]
+mixed = ["{name} 這麼晚還在 grind？🦉", "Still up 喔 {name}？🌙"]
+
+# ------------------------------------------------------------------------------------------- progress
+[headline.none]
+en = "No answers this week yet. One quick quiz and we're rolling 🌱"
+zh = "這週還沒作答。來一輪小測驗就開始囉 🌱"
+mixed = "這週還沒有 answer，來一輪 quick quiz 就開始了 🌱"
+
+[headline.up]
+en = "Scores up {pct} this week ({from_pct} → {to_pct}) 📈"
+zh = "這週分數進步 {pct}（{from_pct} → {to_pct}）📈"
+mixed = "這週 score 上升 {pct}（{from_pct} → {to_pct}）📈"
+
+[headline.down]
+en = "Tougher week ({from_pct} → {to_pct}). Happens to everyone. Shorter sessions help 💪"
+zh = "這週比較辛苦（{from_pct} → {to_pct}），大家都會這樣。短一點的讀書時間會有幫助 💪"
+mixed = "這週比較 rough（{from_pct} → {to_pct}），很正常啦。短一點的 session 會有幫助 💪"
+
+[headline.few]
+en = "{n} answers this week. Keep them coming 🌱"
+zh = "這週答了 {n} 題，繼續加油 🌱"
+mixed = "這週答了 {n} 題，keep going 🌱"
+
+[headline.plateau]
+en = "Same level for a few days now. Time to switch methods 🔄"
+zh = "好幾天都卡在同一個程度了，換個讀書方法吧 🔄"
+mixed = "已經卡在同一個 level 好幾天了，換個 method 吧 🔄"
+
+[headline.steady]
+en = "{acc} right this week. Steady 👌"
+zh = "這週答對 {acc}，很穩 👌"
+mixed = "這週答對 {acc}，很 steady 👌"
+
+[headline.streak]
+en = "{n}-day streak 🔥"
+zh = "連續 {n} 天 🔥"
+mixed = "{n} 天 streak 🔥"
+
+# ------------------------------------------------------------------------------------------- check-in
+[checkin.prompt]
+en = "How's your brain today?"
+zh = "今天腦袋狀況如何？"
+mixed = "今天的 brain 還有幾格電？"
+
+[checkin.dead]
+en = ["Low battery mode it is 🪫 Short and sweet: a 5-minute review, then rest.", "Running on fumes? 🪫 5 minutes, then you're free."]
+zh = ["低電量模式 🪫 我們來個 5 分鐘快速複習就好，然後休息。", "快沒電了？🪫 5 分鐘就好，然後去休息。"]
+mixed = ["低電量 mode 🪫 來個 5 分鐘 quick review 就好，然後休息。", "快沒電了喔 🪫 5 分鐘就放你走。"]
+
+[checkin.meh]
+en = ["Okay-ish. A normal round, no heroics 🙂", "Middle battery. Let's keep it simple 🙂"]
+zh = ["普普通通，那就正常讀一輪，不用硬撐 🙂"]
+mixed = ["普普的話，就正常一輪，不用太 hardcore 🙂"]
+
+[checkin.full]
+en = ["Full battery! 🔋 Let's put it to work: a full quiz round.", "Charged up 🔋 Perfect time for a full round."]
+zh = ["電量滿格！🔋 來做一整輪測驗吧。"]
+mixed = ["Full battery 🔋 來一整輪 quiz 吧！"]
+
+[checkin.stressed]
+en = ["Stress level: high. Got it 🫶 We keep it calm and short.", "Lots on your plate? 🫶 One small step at a time."]
+zh = ["壓力很大，我懂 🫶 我們慢慢來、短短的就好。"]
+mixed = ["壓力有點大齁 🫶 那我們 calm 一點、短短的就好。"]
+
+# ------------------------------------------------------------------------------------------- session
+[session.quick]
+en = "⚡ 5-min quick review · {q} questions"
+zh = "⚡ 5 分鐘快速複習 · {q} 題"
+mixed = "⚡ 5 分鐘 quick review · {q} 題"
+
+[session.full]
+en = "🎯 {minutes}-min session · about {q} questions"
+zh = "🎯 {minutes} 分鐘 · 大約 {q} 題"
+mixed = "🎯 {minutes} 分鐘 session · 大約 {q} 題"
+
+[session.break]
+en = "☕ Break first"
+zh = "☕ 先休息"
+mixed = "☕ 先 break 一下"
+
+# ------------------------------------------------------------------------------------------- nudges
+[nudge.line]
+en = ["Psst, you're about to forget {concept}. 2-minute review?", "{concept} is slipping away 👀 Quick 2-minute rescue?"]
+zh = ["欸，你快忘記 {concept} 了，花 2 分鐘複習一下？", "{concept} 快從腦袋溜走了 👀 2 分鐘救回來？"]
+mixed = ["Psst，{concept} 快忘光了，來個 2 分鐘 review？", "{concept} 快溜走了 👀 2 分鐘 rescue 一下？"]
+
+[nudge.why]
+en = "{pct} chance you'll forget it by {day}"
+zh = "{day}前忘記的機率：{pct}"
+mixed = "{day}前有 {pct} 的機率會忘記"
+
+[nudge.why_exam]
+en = "{pct} chance you'll forget it by the exam ({day})"
+zh = "考試前（{day}）忘記的機率：{pct}"
+mixed = "考試前（{day}）有 {pct} 的機率會忘記"
+
+# ------------------------------------------------------------------------------------------- wins
+[win.streak_finally]
+en = ["You finally nailed {concept} — {n} in a row 🔥", "{concept}: {n} in a row after a rough start 🔥 That's real progress."]
+zh = ["你終於搞定 {concept} 了，連續答對 {n} 題 🔥"]
+mixed = ["終於 nail 了 {concept}，連續 {n} 題答對 🔥"]
+
+[win.streak]
+en = ["{n} in a row on {concept} 🔥", "{concept}: {n} for {n}. Clean 🔥"]
+zh = ["{concept} 連續答對 {n} 題 🔥"]
+mixed = ["{concept} 連續 {n} 題全對 🔥"]
+
+[win.mastered]
+en = ["{concept}: mastered ✓ I'm pretty sure you've got this one now 😎"]
+zh = ["{concept}：已掌握 ✓ 我很確定你會了 😎"]
+mixed = ["{concept}：mastered ✓ 這個你真的會了 😎"]
+
+[win.remembered]
+en = ["Still remembered {concept} after {n} days 🧠 That's how it sticks."]
+zh = ["隔了 {n} 天還記得 {concept} 🧠 這樣才記得牢。"]
+mixed = ["隔了 {n} 天還記得 {concept} 🧠 這樣才會 stick。"]
+
+[win.accuracy_up]
+en = ["Scores up {pct} this week ({from_pct} → {to_pct}) 📈"]
+zh = ["這週分數進步 {pct}（{from_pct} → {to_pct}）📈"]
+mixed = ["這週 score 上升 {pct}（{from_pct} → {to_pct}）📈"]
+
+[win.study_streak]
+en = ["{n}-day study streak 🔥 Don't break the chain!"]
+zh = ["連續讀書 {n} 天 🔥 不要斷掉喔！"]
+mixed = ["{n} 天 study streak 🔥 不要斷！"]
+
+# ------------------------------------------------------------------------------------------- quiz reactions
+[answer.right]
+en = ["Nice! ✅", "Yep, that's it 👌", "Nailed it ✅", "Correct. Your brain is working 🧠"]
+zh = ["答對了！✅", "沒錯 👌", "漂亮 ✅"]
+mixed = ["答對 ✅", "Yep，就是這個 👌", "Nice ✅"]
+
+[answer.wrong]
+en = ["Not quite. It's on my review list now 📌", "Close one. I'll bring it back soon 📌", "Nope, but now we know what to review 📌"]
+zh = ["差一點，我把它加進複習清單了 📌", "不對喔，我會再拿出來考你 📌"]
+mixed = ["差一點，已經加進 review list 了 📌", "不對喔，之後會再 quiz 你 📌"]
+
+# ------------------------------------------------------------------------------------------- the coach
+# One line per coach rule (stressbuddies/coach.py). {focus} = topic names, {exam} = "in 2 days" etc.
+[coach.r1]
+en = "It's {hour}:00 and you're running on empty 🪫 Sleep now. Your brain files today's stuff overnight; that's literally how memory works."
+zh = "已經 {hour} 點了，你電量快見底了 🪫 去睡吧，大腦會在睡覺時整理今天讀的東西。"
+mixed = "已經 {hour} 點了，電量快沒了 🪫 去睡吧，大腦睡覺時會幫你整理今天的 memory。"
+
+[coach.r2]
+en = "Exam {exam} and stress is high. Totally normal 😅 Panic is optional, mock questions are not: 15 minutes on {focus}, then a walk."
+zh = "{exam}就考試了，壓力大很正常 😅 慌張可以省略，模擬題不行：{focus} 練 15 分鐘，然後去走走。"
+mixed = "{exam}就考試了，壓力大很正常 😅 Panic 可以 skip，mock questions 不行：{focus} 練 15 分鐘，然後去走走。"
+
+[coach.r3]
+en = "Feeling the pressure? One calm 25-minute Pomodoro on {focus}. Just one. Then music 🎧"
+zh = "壓力有點大？針對 {focus} 做一個 25 分鐘的番茄鐘就好，一個就好，然後聽個音樂 🎧"
+mixed = "壓力有點大？{focus} 來一個 25 分鐘 Pomodoro，一個就好，然後聽音樂 🎧"
+
+[coach.r4]
+en = "Low battery mode 🪫 A 10-minute flashcard round on what's fading, then rest. That's enough for today."
+zh = "低電量模式 🪫 快忘的東西複習 10 分鐘，然後休息，今天這樣就夠了。"
+mixed = "低電量 mode 🪫 快忘的東西 flashcard 10 分鐘，然後休息，今天這樣就夠。"
+
+[coach.r5]
+en = "Tired, but the exam's coming 😮‍💨 15 minutes of flashcards on {focus}, then a real break."
+zh = "很累但考試快到了 😮‍💨 {focus} 複習 15 分鐘，然後好好休息。"
+mixed = "很累但 exam 快到了 😮‍💨 {focus} flashcard 15 分鐘，然後好好 break。"
+
+[coach.r6]
+en = "Stuck on {focus}? Let's stop banging our head on it 🧱 Walk through a solved example, then try a twin."
+zh = "卡在 {focus} 了嗎？別再硬撞了 🧱 先看一題解好的例題，再做一題類似的。"
+mixed = "卡在 {focus} 嗎？別再硬撞了 🧱 先看一題 worked example，再做一題類似的。"
+
+[coach.r7]
+en = "We've been stuck at the same level for a while. Switch it up: explain {focus} to me like I'm a first-year 🗣️"
+zh = "好一陣子都卡在同一個程度了，換個方法：把 {focus} 講給我聽，假裝我是大一新生 🗣️"
+mixed = "卡在同一個 level 一陣子了，換個 method：把 {focus} explain 給我聽，假裝我是大一 🗣️"
+
+[coach.r8]
+en = "Exam mode 🔥 A 45-minute mixed mock exam on {focus}. Like the real thing, but I'm nicer."
+zh = "考試模式 🔥 {focus} 來一場 45 分鐘的混合模擬考，跟真的一樣，但我比較溫柔。"
+mixed = "Exam mode 🔥 {focus} 來一場 45 分鐘 mixed mock exam，跟真的一樣，但我比較 nice。"
+
+[coach.r9]
+en = "{n} topics are fading 👀 Quick 15-minute flashcard round, weakest first."
+zh = "有 {n} 個主題快忘了 👀 快速複習 15 分鐘，最弱的先。"
+mixed = "有 {n} 個 topic 快忘了 👀 15 分鐘 quick flashcard，最弱的先。"
+
+[coach.r10]
+en = "You're on fire 🔥 Two 25-minute Pomodoros on {focus}. Let's go!"
+zh = "狀態超好 🔥 {focus} 來兩個 25 分鐘番茄鐘，衝！"
+mixed = "狀態超好 🔥 {focus} 來兩個 25 分鐘 Pomodoro，衝！"
+
+[coach.r11]
+en = "One 25-minute Pomodoro: due reviews first, then {focus}."
+zh = "一個 25 分鐘番茄鐘：先複習到期的，再讀 {focus}。"
+mixed = "一個 25 分鐘 Pomodoro：先 review 到期的，再讀 {focus}。"
+
+[coach.weakest]
+en = "your weakest topics"
+zh = "你最弱的主題"
+mixed = "你最弱的 topic"
+
+[exam.today]
+en = "today"
+zh = "今天"
+mixed = "今天"
+
+[exam.tomorrow]
+en = "tomorrow"
+zh = "明天"
+mixed = "明天"
+
+[exam.days]
+en = "in {n} days"
+zh = "{n} 天後"
+mixed = "{n} 天後"
+
+# ------------------------------------------------------------------------------------------- chat (offline answers)
+[chat.offline_intro]
+en = "Straight from your notes 👇"
+zh = "直接從你的筆記抓來的 👇"
+mixed = "你的 notes 是這樣寫的 👇"
+
+[chat.not_found]
+en = "Hmm, I couldn't find this in your notes 🤔"
+zh = "嗯…你的筆記裡好像沒有提到這個 🤔"
+mixed = "嗯…你的筆記裡好像沒有這個 🤔"
+
+[chat.maybe]
+en = "The closest pages are {pages}, if you want to check."
+zh = "最接近的是 {pages}，可以去翻翻看。"
+mixed = "最接近的是 {pages}，可以去 check 一下。"
+
+[chat.refused]
+en = "I can't help with that one. Want to ask about your notes instead?"
+zh = "這題我沒辦法回答，要不要問問筆記裡的內容？"
+mixed = "這題我沒辦法回答，要不要問筆記裡的東西？"

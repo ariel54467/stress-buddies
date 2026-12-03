@@ -13,7 +13,8 @@ from dataclasses import asdict, dataclass, field
 
 from stressbuddies.notes.chunking import is_navigation
 from stressbuddies.notes.llm import LLMConfig, LLMRefused, LLMUnavailable, create, prompt
-from stressbuddies.notes.text import language, tokens
+from stressbuddies.notes.text import tokens
+from stressbuddies.persona.voice import resolve_lang, say, system_prompt
 
 MAX_HISTORY_TURNS = 6
 # "Is this in my notes?": the best page's similarity must reach the calibrated threshold, OR come within
@@ -74,21 +75,10 @@ def in_notes(question: str, passages: list[Passage], min_similarity: float) -> b
     return best.similarity >= min_similarity - KEYWORD_MARGIN and keyword_share(question, best.text) >= KEYWORD_SHARE
 
 
-def _reply_lang(question: str) -> str:
-    lang = language(question)
-    return "zh" if lang in ("zh", "mixed") else "en"
-
-
-TEXT = {
-    "not_found": {"en": "I couldn't find this in your notes.",
-                  "zh": "你的筆記裡好像沒有提到這個。"},
-    "maybe": {"en": "The closest pages are {pages}, if you want to check.",
-              "zh": "最接近的是 {pages}，可以去翻翻看。"},
-    "offline": {"en": "Here's what your notes say (quoting the closest lines):",
-                "zh": "你的筆記是這樣寫的（直接引用最相關的內容）："},
-    "refused": {"en": "I can't help with that one. Want to ask about your notes instead?",
-                "zh": "這題我沒辦法回答，要不要問問筆記裡的內容？"},
-}
+def _reply_lang(question: str, choice: str | None = "auto") -> str:
+    """en / zh / mixed: the user's language setting, or (auto) how the question is written.
+    The buddy's own lines are in persona/lines.toml."""
+    return resolve_lang(choice, question)
 
 
 def _pages_str(passages: list[Passage]) -> str:
@@ -117,12 +107,12 @@ class _Citations:
 
 # --------------------------------------------------------------------------------------------- offline
 def extractive_answer(question: str, passages: list[Passage], min_similarity: float, note: str | None = None,
-                      max_lines: int = 3) -> ChatAnswer:
-    lang = _reply_lang(question)
+                      max_lines: int = 3, lang_choice: str | None = "auto") -> ChatAnswer:
+    lang = _reply_lang(question, lang_choice)
     if not in_notes(question, passages, min_similarity):
-        msg = TEXT["not_found"][lang]
+        msg = say("chat.not_found", lang)
         if passages:
-            msg += " " + TEXT["maybe"][lang].format(pages=_pages_str(passages))
+            msg += " " + say("chat.maybe", lang, pages=_pages_str(passages))
         return ChatAnswer(msg, [], grounded=False, in_notes=False, mode="offline", language=lang, note=note,
                           passages=passages)
     # quote content pages: an outline or summary slide names the topic but never explains it
@@ -144,7 +134,7 @@ def extractive_answer(question: str, passages: list[Passage], min_similarity: fl
         best = [x for x in scored if x[1] == 0][:max_lines]
     best = sorted(best, key=lambda x: (x[1], x[2]))  # keep the slide's own order
     cites = _Citations()
-    out = [TEXT["offline"][lang]]
+    out = [say("chat.offline_intro", lang)]
     for _, pi, _, ln in best:
         n = cites.add(top[pi], ln)
         out.append(f"• {ln} [{n}]")
@@ -166,9 +156,11 @@ def search_result_blocks(passages: list[Passage]) -> list[dict]:
 
 
 def claude_answer(client, cfg: LLMConfig, question: str, passages: list[Passage], min_similarity: float,
-                  history: list[dict] | None = None, max_tokens: int = 4000) -> ChatAnswer:
-    """Raises LLMUnavailable if Claude can't be used (the caller then answers offline)."""
-    lang = _reply_lang(question)
+                  history: list[dict] | None = None, max_tokens: int = 4000,
+                  lang_choice: str | None = "auto") -> ChatAnswer:
+    """Raises LLMUnavailable if Claude can't be used (the caller then answers offline).
+    System prompt = the buddy persona (persona/persona.md) + the notes-chat rules (prompts/chat_system.md)."""
+    lang = _reply_lang(question, lang_choice)
     found = in_notes(question, passages, min_similarity)
     messages = [{"role": t["role"], "content": str(t["content"])} for t in (history or [])[-MAX_HISTORY_TURNS:]
                 if t.get("role") in ("user", "assistant") and str(t.get("content", "")).strip()]
@@ -179,8 +171,8 @@ def claude_answer(client, cfg: LLMConfig, question: str, passages: list[Passage]
         content.append({"type": "text", "text": "(Search note: none of these pages looked like a close match.)"})
     content.append({"type": "text", "text": question})
     messages.append({"role": "user", "content": content})
-    response = create(client, cfg, effort=cfg.chat_effort, max_tokens=max_tokens, system=prompt("chat_system"),
-                      messages=messages)
+    response = create(client, cfg, effort=cfg.chat_effort, max_tokens=max_tokens,
+                      system=system_prompt(prompt("chat_system"), lang_choice), messages=messages)
     cites = _Citations()
     parts: list[str] = []
     for block in response.content:
@@ -203,16 +195,19 @@ def claude_answer(client, cfg: LLMConfig, question: str, passages: list[Passage]
 
 
 def answer_question(question: str, passages: list[Passage], min_similarity: float, client=None,
-                    cfg: LLMConfig | None = None, history: list[dict] | None = None) -> ChatAnswer:
-    """Claude if a client is given, else (or if Claude fails) the offline extractive answer."""
+                    cfg: LLMConfig | None = None, history: list[dict] | None = None,
+                    lang_choice: str | None = "auto") -> ChatAnswer:
+    """Claude if a client is given, else (or if Claude fails) the offline extractive answer.
+    lang_choice: auto (answer in the question's language) | en | zh | mixed."""
     cfg = cfg or LLMConfig()
     if client is not None:
         try:
-            return claude_answer(client, cfg, question, passages, min_similarity, history)
+            return claude_answer(client, cfg, question, passages, min_similarity, history, lang_choice=lang_choice)
         except LLMRefused as exc:
-            lang = _reply_lang(question)
-            return ChatAnswer(TEXT["refused"][lang], [], grounded=False, in_notes=False, mode="claude",
+            lang = _reply_lang(question, lang_choice)
+            return ChatAnswer(say("chat.refused", lang), [], grounded=False, in_notes=False, mode="claude",
                               language=lang, note=str(exc), passages=passages)
         except LLMUnavailable as exc:
-            return extractive_answer(question, passages, min_similarity, note=f"offline answer: {exc}")
-    return extractive_answer(question, passages, min_similarity)
+            return extractive_answer(question, passages, min_similarity, note=f"offline answer: {exc}",
+                                     lang_choice=lang_choice)
+    return extractive_answer(question, passages, min_similarity, lang_choice=lang_choice)

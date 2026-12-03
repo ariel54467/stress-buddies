@@ -1,7 +1,10 @@
 // Typed client for the Stress Buddies FastAPI (proxied at /api by next.config.ts).
 
+import type { LangChoice } from "./i18n";
 import { readSession } from "./session";
 import type {
+  BuddyHome,
+  BuddyLang,
   ChatOut,
   ChatTurn,
   CheckinOut,
@@ -119,10 +122,23 @@ export const api = {
     request<{ chunks_deleted: number; questions_deleted: number }>("DELETE", `/documents/${id}`, { query: { user_id } }),
   makeQuiz: (user_id: string, id: number) => post<QuizGenOut>(`/documents/${id}/quiz`, { user_id }),
   concepts: (user_id: string) => get<ConceptCatalogOut>("/concepts", { user_id }),
-  chat: (user_id: string, message: string, history: ChatTurn[], document_ids?: number[]) =>
-    post<ChatOut>("/chat", { user_id, message, history, document_ids: document_ids?.length ? document_ids : null }),
+  chat: (user_id: string, message: string, history: ChatTurn[], document_ids?: number[], lang: LangChoice = "auto") =>
+    post<ChatOut>("/chat", {
+      user_id,
+      message,
+      history,
+      lang,
+      document_ids: document_ids?.length ? document_ids : null,
+    }),
   nextQuiz: (user_id: string, n: number, concept_id?: string) =>
     get<QuizOut>("/quiz/next", { user_id, n, concept_id }),
-  answer: (user_id: string, question_id: number, a: { choice?: number; answer?: string; response_time?: number }) =>
-    post<QuizAnswerOut>("/quiz/answer", { user_id, question_id, ...a }),
+  answer: (
+    user_id: string,
+    question_id: number,
+    a: { choice?: number; answer?: string; response_time?: number; lang?: LangChoice },
+  ) => post<QuizAnswerOut>("/quiz/answer", { user_id, question_id, ...a }),
+
+  // the buddy (M9): greeting, check-in -> session length, plan, nudges, wins
+  buddyHome: (user_id: string, body: { lang: BuddyLang; name: string; energy?: number; stress?: number }) =>
+    post<BuddyHome>("/buddy/home", { user_id, ...body }),
 };

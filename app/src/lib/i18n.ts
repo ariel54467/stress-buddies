@@ -52,6 +52,50 @@ export function useLang(): { choice: LangChoice; ui: UiLang } {
   return useMemo(() => ({ choice, ui }), [choice, ui]);
 }
 
+// "auto" follows how the user writes: the most common language of their last 5 chat messages (the API
+// detects it), so one 中文 question doesn't flip everything; on a tie the latest wins.
+const WRITES_KEY = "sb.writes";
+const WRITES_KEPT = 5;
+type Written = "en" | "zh" | "mixed";
+const isWritten = (v: unknown): v is Written => v === "en" || v === "zh" || v === "mixed";
+
+function readWritten(): Written[] {
+  try {
+    const v = JSON.parse(localStorage.getItem(WRITES_KEY) ?? "[]");
+    return Array.isArray(v) ? v.filter(isWritten) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function rememberWriting(lang: string) {
+  if (!isWritten(lang)) return;
+  try {
+    localStorage.setItem(WRITES_KEY, JSON.stringify([...readWritten(), lang].slice(-WRITES_KEPT)));
+  } catch {
+    /* private mode */
+  }
+  listeners.forEach((cb) => cb());
+}
+
+function lastWritten(): Written | null {
+  const seen = readWritten();
+  let best: Written | null = null;
+  let bestCount = 0;
+  for (let i = seen.length - 1; i >= 0; i--) {
+    const n = seen.filter((x) => x === seen[i]).length;
+    if (n > bestCount) [best, bestCount] = [seen[i], n];
+  }
+  return best;
+}
+
+/** The language of the buddy's own lines: the setting, or (auto) how you write, or the app's language. */
+export function useBuddyLang(): "en" | "zh" | "mixed" {
+  const { choice, ui } = useLang();
+  const written = useSyncExternalStore(subscribe, lastWritten, () => null);
+  return choice !== "auto" ? choice : (written ?? ui);
+}
+
 export function useT() {
   const { ui } = useLang();
   return ui === "zh" ? zh : en;
@@ -117,6 +161,15 @@ const en = {
     soonItem: (day: string) => `review ${day}`,
     laterToday: "later today",
     then: (x: string) => `then ${x}`,
+    energy: ["dead", "low", "okay", "good", "full"],
+    stress: { 1: "😌 chill", 3: "😐 normal", 5: "😰 stressed" } as Record<number, string>,
+    stressQ: "Stress?",
+    changeCheckin: "Change",
+    nudgeCta: "2-min review",
+    reread: (page: number) => `📄 reread p. ${page}`,
+    whyShown: "Why you're seeing this",
+    winsTitle: "Wins",
+    checkinPrivacy: "Not stored unless mood tracking is on (Me).",
   },
   quiz: {
     title: "Quiz",
@@ -150,6 +203,9 @@ const en = {
     again: "Another round",
     toToday: "Back to Today",
     single: (name: string) => `Review: ${name}`,
+    noneForTopic: "No quiz questions for this topic right now",
+    noneForTopicBody: "Questions you got right in the last 30 minutes take a break. Reread the page, or try the whole quiz.",
+    allTopics: "Quiz on everything",
   },
   chat: {
     title: "Chat with your notes",
@@ -230,6 +286,7 @@ const en = {
     themes: { system: "Auto", light: "Light", dark: "Dark" },
     language: "Language",
     langs: { auto: "Auto", en: "English", zh: "中文", mixed: "Mixed 中英" },
+    langHelp: "Auto = I answer the way you write. Mixed = 中文 with English technical terms.",
     under: "Under the hood",
   },
 };
@@ -290,6 +347,15 @@ const zh: typeof en = {
     soonItem: (day: string) => `${day}複習`,
     laterToday: "今天稍晚",
     then: (x: string) => `然後${x}`,
+    energy: ["沒電", "低", "普通", "不錯", "滿格"],
+    stress: { 1: "😌 放鬆", 3: "😐 普通", 5: "😰 壓力大" },
+    stressQ: "壓力？",
+    changeCheckin: "修改",
+    nudgeCta: "2 分鐘複習",
+    reread: (page: number) => `📄 重讀第 ${page} 頁`,
+    whyShown: "為什麼出現這個",
+    winsTitle: "小成就",
+    checkinPrivacy: "除非在「我」開啟心情追蹤，否則不會儲存。",
   },
   quiz: {
     title: "測驗",
@@ -323,6 +389,9 @@ const zh: typeof en = {
     again: "再來一輪",
     toToday: "回到今天",
     single: (name: string) => `複習：${name}`,
+    noneForTopic: "這個主題現在沒有題目",
+    noneForTopicBody: "30 分鐘內答對的題目會先休息。可以重讀講義，或做全部的測驗。",
+    allTopics: "全部一起測驗",
   },
   chat: {
     title: "問你的講義",
@@ -402,6 +471,7 @@ const zh: typeof en = {
     themes: { system: "自動", light: "淺色", dark: "深色" },
     language: "語言",
     langs: { auto: "自動", en: "English", zh: "中文", mixed: "中英混合" },
+    langHelp: "自動＝你怎麼寫，我就怎麼回。中英混合＝中文句子加英文專有名詞。",
     under: "幕後的模型",
   },
 };

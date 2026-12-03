@@ -119,8 +119,8 @@ class StudyBrain:
 
         Concepts without fitted parameters (all EECS concepts) start from the personal prior: the
         user's accuracy BEFORE their first answer on the concept (so on other concepts) and other
-        users' accuracy on it. `start` = P(know) before the first answer."""
-        cols = ["concept_id", "mastery", "mastered", "n_answers", "accuracy", "params", "start"]
+        users' accuracy on it. `start` = P(know) before the first answer, `prev_mastery` = before the latest."""
+        cols = ["concept_id", "mastery", "mastered", "n_answers", "accuracy", "params", "start", "prev_mastery"]
         if ev.empty:
             return pd.DataFrame(columns=cols)
         wanted = set(ev["concept_id"].unique() if wanted is None else wanted)
@@ -146,9 +146,10 @@ class StudyBrain:
                 start = personal.start(params.prior, n_before, int(cum_correct[n_before]),
                                        float(n_o), float(c_o), m_pop)
                 source = "personal"
-            m, _ = self.bkt.mastery(correct[idx], c, start=start)
+            m, traj = self.bkt.mastery(correct[idx], c, start=start)
             rows.append({"concept_id": c, "mastery": m, "mastered": m >= MASTERY_THRESHOLD, "n_answers": len(idx),
-                         "accuracy": float(correct[idx].mean()), "params": source, "start": float(start)})
+                         "accuracy": float(correct[idx].mean()), "params": source, "start": float(start),
+                         "prev_mastery": float(traj[-2])})  # before the latest answer (wins: "just mastered")
         return pd.DataFrame(rows, columns=cols)
 
     def weak_spots(self, user_id: str, exam_weights: dict[str, float], top_k: int) -> pd.DataFrame:

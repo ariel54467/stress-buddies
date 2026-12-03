@@ -26,6 +26,9 @@ Chat with your notes + quizzes (Phase 2)
     GET    /concepts                the concepts in the user's PDFs, with readable names (for the UI)
     GET    /quiz/next               next questions: fading concepts first (forgetting model), then weak/new
     POST   /quiz/answer             grade an answer and log it through POST /log_answer
+The buddy (Phase 3, M9)
+    POST /buddy/home      greeting, check-in -> session length, the coach's plan, nudges and wins, in the
+                          user's language (the persona: src/stressbuddies/persona/)
     GET  /health          which models and database are in use
 """
 
@@ -39,12 +42,15 @@ from fastapi import FastAPI, File, Form, HTTPException, Query, Response, UploadF
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 
+from api.buddy_service import BuddyService
 from api.db import Database, Document
 from api.mood_service import MoodBrain
 from api.notes_service import NotesService, NotFound
 from api.schemas import (
     AnswerIn,
     AnswerOut,
+    BuddyHomeIn,
+    BuddyHomeOut,
     ChatIn,
     ChatOut,
     CheckinIn,
@@ -83,7 +89,7 @@ from api.settings import Settings
 from stressbuddies import __version__
 from stressbuddies.mood.states import checkin_state
 from stressbuddies.notes.pdf import PdfError
-from stressbuddies.notes.text import language
+from stressbuddies.persona.voice import resolve_lang
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -97,6 +103,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(CORSMiddleware, allow_origins=list(settings.cors_origins),
                        allow_methods=["*"], allow_headers=["*"])
     notes = NotesService(brain.db, settings.models_dir, brain, settings)
+    buddy = BuddyService(brain, mood, notes)
     app.state.brain = brain
     app.state.mood = mood
     app.state.notes = notes
@@ -268,11 +275,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         if m["distress"]:
             return ChatOut(user_id=body.user_id, answer=m["support"]["message"], citations=[], grounded=False,
                            in_notes=False, mode="support",
-                           language="en" if language(body.message) in ("en", "none") else "zh",
+                           language=resolve_lang(body.lang, body.message),
                            support=m["support"], mood_state=m["state"])
         try:
             ans = notes.chat(body.user_id, body.message, body.document_ids,
-                             [t.model_dump() for t in body.history], body.k)
+                             [t.model_dump() for t in body.history], body.k, body.lang)
         except NotFound as exc:
             raise HTTPException(404, str(exc)) from exc
         d = ans.to_dict()
@@ -319,10 +326,19 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         logged = record_answer(AnswerIn(user_id=body.user_id, concept_id=q.concept_id, correct=g.correct,
                                         response_time=body.response_time, timestamp=body.timestamp, source="quiz"))
         notes.record_attempt(body.user_id, q.id, logged.event_id, g.correct, logged.timestamp)
+        lang = resolve_lang(body.lang, q.question)  # auto: the question's language
+        reaction = buddy.react(body.user_id, q.concept_id, lang, seed=f"{body.user_id}|{logged.event_id}")
         return QuizAnswerOut(question_id=q.id, correct=g.correct, graded_by=g.graded_by, feedback=g.feedback,
                              correct_answer=q.answer, answer_index=q.answer_index, explanation=q.explanation,
                              citation={"document_id": doc.id, "document_title": doc.title, "page": q.page},
-                             logged=logged)
+                             logged=logged, buddy=reaction)
+
+    # ---------------------------------------------------------------- Phase 3 (M9): the buddy
+    @app.post("/buddy/home", response_model=BuddyHomeOut)
+    def buddy_home(body: BuddyHomeIn) -> BuddyHomeOut:
+        at = as_utc(body.at)
+        r = buddy.home(body.user_id, body.lang, body.name, body.energy, body.stress, at, body.exam_weights)
+        return BuddyHomeOut(user_id=body.user_id, at=at, **r)
 
     return app
 

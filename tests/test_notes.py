@@ -149,7 +149,8 @@ def test_in_notes_keyword_rescue(decks):
 def test_offline_answer_says_when_notes_dont_cover_it(decks):
     ps = _passages(decks["opamp"], [5], [0.2])
     ans = extractive_answer("TCP 壅塞控制是怎麼運作的？", ps, min_similarity=0.5)
-    assert not ans.grounded and not ans.citations and ans.language == "zh"
+    # 中文 sentence + an English term = "mixed" (the buddy answers the same way); 筆記 = notes
+    assert not ans.grounded and not ans.citations and ans.language == "mixed"
     assert "筆記" in ans.answer and "p. 5" in ans.answer  # points to the closest page anyway
 
 

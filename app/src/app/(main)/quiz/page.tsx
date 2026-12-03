@@ -6,7 +6,7 @@ import { ErrorNote } from "@/components/ErrorNote";
 import { Button, ButtonLink, Card, CardSkeleton, Chip, EmptyState, PageTitle, cx } from "@/components/ui";
 import { api } from "@/lib/api";
 import { pct } from "@/lib/format";
-import { useT } from "@/lib/i18n";
+import { useBuddyLang, useT } from "@/lib/i18n";
 import { useUser } from "@/lib/session";
 import type { QuizAnswerOut, QuizItem } from "@/lib/types";
 import { useApi } from "@/lib/useApi";
@@ -86,7 +86,14 @@ function Quiz() {
     return (
       <>
         {header}
-        {without.length > 0 && !concept ? (
+        {concept ? (
+          <EmptyState emoji="🤷" title={t.quiz.noneForTopic}>
+            <p className="text-sm text-ink-2">{t.quiz.noneForTopicBody}</p>
+            <ButtonLink href="/quiz" variant="soft" className="mt-2">
+              {t.quiz.allTopics}
+            </ButtonLink>
+          </EmptyState>
+        ) : without.length > 0 ? (
           <EmptyState emoji="✍️" title={t.quiz.makeTitle}>
             <p className="text-sm text-ink-2">{t.quiz.makeBody(without.length)}</p>
             <Button className="mt-2" busy={making} onClick={makeQuestions}>
@@ -121,6 +128,7 @@ const secondsSince = (start: number) => Math.round((now() - start) / 100) / 10;
 
 function Session({ uid, items, onAgain }: { uid: string; items: QuizItem[]; onAgain: () => void }) {
   const t = useT();
+  const lang = useBuddyLang(); // the setting, or (auto) how you write
   const [index, setIndex] = useState(0);
   const [done, setDone] = useState<Done[]>([]);
   const [current, setCurrent] = useState<{ out: QuizAnswerOut; choice?: number } | null>(null);
@@ -141,7 +149,11 @@ function Session({ uid, items, onAgain }: { uid: string; items: QuizItem[]; onAg
     setBusy(true);
     setError(null);
     try {
-      const out = await api.answer(uid, item.question_id, { ...a, response_time: secondsSince(shownAt.current) });
+      const out = await api.answer(uid, item.question_id, {
+        ...a,
+        response_time: secondsSince(shownAt.current),
+        lang,
+      });
       setCurrent({ out, choice: a.choice });
       setDone((d) => [...d, { item, out }]);
     } catch (err) {
@@ -250,7 +262,7 @@ function Session({ uid, items, onAgain }: { uid: string; items: QuizItem[]; onAg
 
       {out && (
         <Card className={out.correct ? "border-good/50" : "border-bad/40"} aria-live="polite">
-          <div className="text-lg font-semibold">{out.correct ? t.quiz.right : t.quiz.wrong}</div>
+          <div className="text-lg font-semibold">{out.buddy?.message ?? (out.correct ? t.quiz.right : t.quiz.wrong)}</div>
           {out.feedback && <p className="mt-1 text-sm">{out.feedback}</p>}
           {!out.correct && (
             <p className="mt-2 text-sm">

@@ -301,16 +301,19 @@ function LanguagePicker() {
   const t = useT();
   const { choice } = useLang();
   return (
-    <Segmented<LangChoice>
-      label={t.me.language}
-      value={choice}
-      onChange={setLangChoice}
-      options={[
-        ["auto", t.me.langs.auto],
-        ["en", t.me.langs.en],
-        ["zh", t.me.langs.zh],
-        ["mixed", t.me.langs.mixed],
-      ]}
-    />
+    <div>
+      <Segmented<LangChoice>
+        label={t.me.language}
+        value={choice}
+        onChange={setLangChoice}
+        options={[
+          ["auto", t.me.langs.auto],
+          ["en", t.me.langs.en],
+          ["zh", t.me.langs.zh],
+          ["mixed", t.me.langs.mixed],
+        ]}
+      />
+      <p className="mt-1.5 text-xs text-ink-2">{t.me.langHelp}</p>
+    </div>
   );
 }

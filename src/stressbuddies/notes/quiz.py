@@ -23,6 +23,7 @@ from typing import Literal
 from stressbuddies.notes.chunking import Chunk, is_navigation
 from stressbuddies.notes.llm import LLMConfig, LLMUnavailable, parse, prompt
 from stressbuddies.notes.text import CJK_RE, CJK_RUN_RE, approx_tokens, slug, tokens
+from stressbuddies.persona.voice import system_prompt
 
 _BULLET_CHARS = "•●○◦▪▫■□‣⁃∙·-–—*➢➤►▶✓ "
 _NOT_A_TERM_RE = re.compile(r"^(e\.?g\.?|example|examples|rule \d+|step \d+|note|notation|assume|application|"
@@ -467,7 +468,7 @@ def grade_claude(client, cfg: LLMConfig, q: Question, given: str, page_text: str
     user = (f"Question: {q.question}\nReference answer: {q.answer}\nWhy: {q.explanation}\n"
             + (f"Slide text:\n{page_text}\n" if page_text else "") + f"\nStudent's answer: {given}")
     out = parse(client, cfg, effort="low", output_format=GradeOut, max_tokens=4000,
-                system=prompt("grade_short"), messages=[{"role": "user", "content": user}])
+                system=system_prompt(prompt("grade_short")), messages=[{"role": "user", "content": user}])
     return Grade(bool(out.correct), out.feedback.strip(), "claude")
 
 
