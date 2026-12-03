@@ -53,7 +53,7 @@ length.
 | 1b · Mood brain + coach | 7-8 | ✅ mood detection (text + check-in + habits), distress guardrail, progress tracking, coach |
 | 2 · Study brain (PDF chat + quizzes) | 9-10 | ✅ PDF → pgvector search (6 embedders compared), answers cite pages, quizzes feed the models (Claude path built, not yet run live: no API key here) |
 | 3 · UI & personality | 11-13 | ✅ M8 four screens (Next.js + Tailwind, mobile first) · M9 buddy personality (en / 中文 / mixed) · M10 login, streaks, dark mode, the ML explained on screen ("done when a classmate uses it unaided" needs the beta) |
-| 4 · Beta & retrain on our own data | 14+ | ⏳ |
+| 4 · Beta & retrain on our own data | 14+ | 🚧 4a ✅ ready for the class beta ([guide](docs/beta_guide.md)): feedback, consent, launcher, admin tools · 4b retrain pipeline ⏳ · the beta itself needs classmates |
 
 Per-part reports (what works, what doesn't, and why): [`reports/`](reports/README.md).
 
@@ -199,13 +199,13 @@ api/            FastAPI service: endpoints, database (answer events, mood, docum
 app/            the web app (Phase 3): Next.js + Tailwind, screens Today / Chat / Quiz / Progress / Me
                 (see app/README.md)
 data/           raw + processed datasets (not in git; see data/README.md); samples/ = 3 demo lecture PDFs
-docs/           reading notes: HLR, BKT, DKT, FSRS in plain words
 models/         trained models (small ones in git; see models/README.md)
 notebooks/      01 EDA · 02 forgetting model · 03 knowledge tracing · 04 API demo · 05 mood + coach
                 · 06 notes chat + quiz
 reports/        per-part reports, results tables, figures
 scripts/        download / prepare / train (forgetting, tracing, mood) / eval_retrieval / test_postgres
-                / e2e_ui (drives the app in a phone-sized browser)
+                / e2e_ui (drives the app in a phone-sized browser) / beta_server, beta_admin, check_claude
+docs/           reading notes (HLR, BKT, DKT, FSRS) + beta_guide.md (running the class beta)
 src/stressbuddies/
   data/         dataset download + preprocessing (leak-free features, splits)
   forgetting/   baselines, HLR, LightGBM/XGBoost, MLP, scheduler, served-model loader
@@ -218,7 +218,7 @@ src/stressbuddies/
   progress.py   weekly progress score + trend test (plateau / decline)
   coach.py      rule-based coach: method + session length, or a break
   events.py     the event-log format shared by the datasets and the API
-tests/          226 tests (data, models, mood, coach, notes, quiz, persona, accounts, API, concurrent loading)
+tests/          234 tests (data, models, mood, coach, notes, quiz, persona, accounts, API, concurrent loading)
 ```
 
 ## Design rules we follow
