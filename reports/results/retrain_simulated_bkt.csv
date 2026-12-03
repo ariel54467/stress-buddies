@@ -1,0 +1,3 @@
+model,test_log_loss,test_AUC,test_answers
+BKT as served (defaults + personal start),0.7062340106360959,0.7056785496382812,303
+BKT refitted per concept on our answers,0.790659188902343,0.6871785932188617,303

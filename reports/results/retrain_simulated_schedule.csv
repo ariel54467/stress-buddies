@@ -1,0 +1,7 @@
+model,rule,due within 1 hour,due after 1 year,median days,in between
+"Public LightGBM (Duolingo, served now)",recall < 90%,1.0,0.0,0.006944444444444444,0.0
+"Public LightGBM (Duolingo, served now)",lost 10% of it,0.0,0.01718213058419244,11.461111688292805,0.9828178694158075
+Own LightGBM (our answers only),recall < 90%,0.9072164948453608,0.0,0.006944444444444444,0.09278350515463918
+Own LightGBM (our answers only),lost 10% of it,0.0,0.0,1.0574060491798802,1.0
+Public + own (fine-tuned),recall < 90%,0.979381443298969,0.0,0.006944444444444444,0.020618556701030927
+Public + own (fine-tuned),lost 10% of it,0.0,0.0,1.2558420184183763,1.0

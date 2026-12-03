@@ -1,6 +1,10 @@
 """Load the forgetting model that the API serves.
 
 Preference order:
+  0. models/forgetting_lgbm_own.txt (+ .json)       Phase 4: the same model retrained on Stress Buddies' own
+                                                    answers, written by scripts/retrain_own_data.py --serve only
+                                                    if it beat the public one (STRESSBUDDIES_FORGETTING=public
+                                                    skips it)
   1. models/forgetting_lgbm_portable.txt (+ .json)  LightGBM on portable features (best portable model)
   2. models/hlr_portable.json                       3-weight half-life regression
   3. DEFAULT_HLR_WEIGHTS below                      so the API still works before any training
@@ -11,6 +15,7 @@ Preference order:
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import lightgbm as lgb
@@ -24,6 +29,7 @@ from stressbuddies.paths import MODELS
 
 LGBM_FILE = "forgetting_lgbm_portable.txt"
 LGBM_META = "forgetting_lgbm_portable.json"
+OWN_FILE, OWN_META = "forgetting_lgbm_own.txt", "forgetting_lgbm_own.json"  # Phase 4 (stressbuddies.retrain)
 HLR_FILE = "hlr_portable.json"
 
 # Fallback = "HLR -lex, log-loss objective" weights fitted on the Duolingo training split
@@ -41,9 +47,12 @@ class LGBMRecallModel:
         self.prior_mean: float = meta["prior_mean"]
 
     @classmethod
-    def load(cls, models_dir: Path) -> LGBMRecallModel:
-        meta = json.loads((models_dir / LGBM_META).read_text())
-        return cls(lgb.Booster(model_file=str(models_dir / LGBM_FILE)), meta)
+    def load(cls, models_dir: Path, file: str = LGBM_FILE, meta_file: str = LGBM_META) -> LGBMRecallModel:
+        meta = json.loads((models_dir / meta_file).read_text())
+        model = cls(lgb.Booster(model_file=str(models_dir / file)), meta)
+        if file == OWN_FILE:
+            model.kind = "lightgbm-own-data"
+        return model
 
     def predict(self, state: pd.DataFrame) -> np.ndarray:
         X = make_features(state, self.prior_mean, self.features)
@@ -69,6 +78,9 @@ class HLRRecallModel:
 
 def load_recall_model(models_dir: Path | str = MODELS):
     models_dir = Path(models_dir)
+    if (os.environ.get("STRESSBUDDIES_FORGETTING", "auto") != "public" and (models_dir / OWN_FILE).exists()
+            and (models_dir / OWN_META).exists() and json.loads((models_dir / OWN_META).read_text()).get("serve")):
+        return LGBMRecallModel.load(models_dir, OWN_FILE, OWN_META)
     if (models_dir / LGBM_FILE).exists() and (models_dir / LGBM_META).exists():
         return LGBMRecallModel.load(models_dir)
     if (models_dir / HLR_FILE).exists():
