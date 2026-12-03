@@ -21,6 +21,7 @@ from typing import ClassVar
 
 import numpy as np
 
+from stressbuddies.hf import HF_LOAD_LOCK
 from stressbuddies.mood.safety import check_distress
 from stressbuddies.mood.states import FATIGUE_WORDS, PRIORITY, STATES
 
@@ -128,9 +129,12 @@ class TransformerMoodModel:
         self.name = f"Fine-tuned {encoder_name.split('/')[-1]}"
 
     def _build(self, encoder_path: str):
-        from transformers import AutoModel, AutoTokenizer
-        self.tokenizer_ = AutoTokenizer.from_pretrained(encoder_path)
-        self.net_ = _classifier(AutoModel.from_pretrained(encoder_path), len(STATES)).to(self.device)
+        import torch
+        with HF_LOAD_LOCK:  # see stressbuddies/hf.py
+            from transformers import AutoModel, AutoTokenizer
+            self.tokenizer_ = AutoTokenizer.from_pretrained(encoder_path)
+            encoder = AutoModel.from_pretrained(encoder_path, dtype=torch.float32)
+            self.net_ = _classifier(encoder, len(STATES)).to(device=self.device, dtype=torch.float32)
 
     def _batch(self, texts):
         enc = self.tokenizer_(list(texts), padding=True, truncation=True, max_length=self.max_len,
@@ -211,13 +215,14 @@ class TransformerMoodModel:
     @classmethod
     def load(cls, out_dir: Path, device: str = "cpu") -> TransformerMoodModel:
         import torch
-        from transformers import AutoModel, AutoTokenizer
         out_dir = Path(out_dir)
         meta = json.loads((out_dir / "meta.json").read_text(encoding="utf-8"))
         m = cls(meta["encoder_name"], max_len=meta["max_len"], device=device)
-        m.tokenizer_ = AutoTokenizer.from_pretrained(out_dir / "encoder")
-        encoder = AutoModel.from_pretrained(out_dir / "encoder", dtype=torch.float32)
-        m.net_ = _classifier(encoder, len(STATES)).to(device)
+        with HF_LOAD_LOCK:  # see stressbuddies/hf.py: the classifier head is built with torch's default dtype
+            from transformers import AutoModel, AutoTokenizer
+            m.tokenizer_ = AutoTokenizer.from_pretrained(out_dir / "encoder")
+            encoder = AutoModel.from_pretrained(out_dir / "encoder", dtype=torch.float32)
+            m.net_ = _classifier(encoder, len(STATES)).to(device=device, dtype=torch.float32)
         m.net_.head.load_state_dict(torch.load(out_dir / "head.pt", map_location=device))
         m.net_.eval()
         m.meta = meta

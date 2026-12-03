@@ -60,7 +60,7 @@ def launch(p):
     for channel in ("msedge", "chrome", None):
         try:
             return p.chromium.launch(channel=channel) if channel else p.chromium.launch()
-        except Exception:  # noqa: BLE001 - try the next browser
+        except Exception:
             continue
     raise SystemExit("no Chromium-based browser found (install one or run `playwright install chromium`)")
 
