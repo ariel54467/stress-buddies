@@ -123,3 +123,14 @@ def test_chat_language_setting(client, user, opamp_pdf):
     assert forced["language"] == "zh" and forced["answer"].startswith("直接從你的筆記")
     assert mixed["language"] == "mixed" and "notes" in mixed["answer"].split("\n")[0]
     assert client.post("/chat", json={"user_id": user, "message": "hi", "lang": "fr"}).status_code == 422
+
+
+def test_plan_and_checkin_follow_the_language(client, user):
+    """fix/m9-language-leaks: the coach's reasons / chips and a stored check-in reply were English-only."""
+    client.put("/settings", json={"user_id": user, "mood_tracking": True})
+    home(client, user, lang="en", energy=2, stress=2)  # stored
+    zh = home(client, user, lang="zh")  # no energy sent: the stored check-in is said again, in 中文
+    assert zh["checkin"]["done_today"] is True and cjk_count(zh["checkin"]["reply"]) > 3
+    assert all(cjk_count(r) > 0 for r in zh["plan"]["reasons"])
+    assert zh["plan"]["then"] is None or cjk_count(zh["plan"]["then"]) > 0
+    assert zh["plan"]["method_name"] is None or cjk_count(zh["plan"]["method_name"]) > 0

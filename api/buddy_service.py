@@ -66,19 +66,23 @@ class BuddyService:
                                   lang, seed, threshold=self.study.threshold)
         found = wins.recent_wins(events, mastery, progress, pd.Timestamp(at), name_of, lang, seed)
 
-        done_today = None
-        if settings.mood_tracking:
+        done_today, reply = (True if settings.mood_tracking else None), None
+        if energy is not None:
+            reply = voice.checkin_reply(energy, stress, lang, seed)
+        elif settings.mood_tracking:
             latest = self.mood._latest(MoodCheckin, user_id, at)
             done_today = (latest is not None
                           and voice.local_now(latest.timestamp, settings.timezone).date() == local.date())
+            if done_today:  # today's stored check-in, said again in the current language
+                reply = voice.checkin_reply(latest.energy, latest.stress, lang, seed)
         return {
             "lang": lang,
             "greeting": voice.greeting(local.hour, name, lang, seed),
             "headline": voice.headline(progress, lang),
             "checkin": {"prompt": voice.say("checkin.prompt", lang), "done_today": done_today,
-                        "reply": None if energy is None else voice.checkin_reply(energy, stress, lang, seed),
+                        "reply": reply,
                         "stored": inputs.get("checkin_stored", False)},
-            "plan": {**rec, "message": voice.coach_line(rec, inputs, lang, name_of),
+            "plan": {**voice.localize_plan(rec, inputs, lang, name_of),
                      "focus_names": [name_of(c) for c in rec.get("focus", [])],
                      "session": voice.session_plan(rec, energy, lang)},
             "nudges": nudges,
