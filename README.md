@@ -53,7 +53,7 @@ length.
 | 1b · Mood brain + coach | 7-8 | ✅ mood detection (text + check-in + habits), distress guardrail, progress tracking, coach |
 | 2 · Study brain (PDF chat + quizzes) | 9-10 | ✅ PDF → pgvector search (6 embedders compared), answers cite pages, quizzes feed the models (Claude path built, not yet run live: no API key here) |
 | 3 · UI & personality | 11-13 | ✅ M8 four screens (Next.js + Tailwind, mobile first) · M9 buddy personality (en / 中文 / mixed) · M10 login, streaks, dark mode, the ML explained on screen ("done when a classmate uses it unaided" needs the beta) |
-| 4 · Beta & retrain on our own data | 14+ | 🚧 4a ✅ ready for the class beta ([guide](docs/beta_guide.md)): feedback, consent, launcher, admin tools · 4b retrain pipeline ⏳ · the beta itself needs classmates |
+| 4 · Beta & retrain on our own data | 14+ | 🚧 4a ✅ ready for the class beta ([guide](docs/beta_guide.md)): feedback, consent, launcher, admin tools · 4b ✅ retrain pipeline (`scripts/retrain_own_data.py`; dry run on simulated students) · the beta itself needs classmates |
 
 Per-part reports (what works, what doesn't, and why): [`reports/`](reports/README.md).
 
@@ -213,12 +213,14 @@ src/stressbuddies/
   mood/         mood states, text model, distress guardrail, study-habit rules, fusion
   notes/        PDF parsing, chunking, embeddings, search, cited answers (Claude / offline), quiz
                 generation + validation + grading, prompts/, sample lectures + retrieval test set
+  retrain.py    Phase 4: retrain on our own answer log + compare with the public models (time split)
+  simulation.py a SIMULATED class (known forgetting rule) to dry-run the retraining before the beta
   persona/      the buddy (Phase 3): persona.md = Claude's personality (one file), lines.toml = every other
                 line in en / 中文 / mixed, praise from real data (wins.py), nudges (nudges.py)
   progress.py   weekly progress score + trend test (plateau / decline)
   coach.py      rule-based coach: method + session length, or a break
   events.py     the event-log format shared by the datasets and the API
-tests/          234 tests (data, models, mood, coach, notes, quiz, persona, accounts, API, concurrent loading)
+tests/          242 tests (data, models, mood, coach, notes, quiz, persona, accounts, API, concurrent loading)
 ```
 
 ## Design rules we follow

@@ -16,6 +16,7 @@ One report per part: **what was built, what works (with evidence), what does not
 | Phase 3 · M9 buddy personality | [phase3_m9_persona.md](phase3_m9_persona.md) | ✅ done: one persona prompt file, check-in → session length, praise + nudges from the models, en / 中文 / mixed (Claude's tone not yet tried live) |
 | Phase 3 · M10 polish + login | [phase3_m10_polish.md](phase3_m10_polish.md) | ✅ done: accounts + one guard on every endpoint, streak, error pages, the ML explained on screen; a security bug found and fixed |
 | Phase 4a · beta readiness | [phase4a_beta_ready.md](phase4a_beta_ready.md) | ✅ ready, not run: feedback, consent, launcher with safety checks, admin + export, live Claude check, beta guide; 10-30 MB upload bug fixed |
+| Phase 4b · retrain on our own data | [phase4b_retrain.md](phase4b_retrain.md) | ✅ pipeline ready; dry run on SIMULATED students: own-data model beats the Duolingo one in 5/5 classes (real result needs the beta) |
 
 **Phase 1 "done when":** *both models beat baselines and are served by FastAPI* → **met.**
 **Phase 1b "done when":** *given a mood and progress state, the coach returns a method, session length or
