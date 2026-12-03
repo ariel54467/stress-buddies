@@ -25,6 +25,7 @@ from collections import defaultdict, deque
 from datetime import datetime, timedelta
 
 from fastapi import HTTPException, Request
+from fastapi.concurrency import run_in_threadpool
 from sqlalchemy import delete, select
 
 from api.db import (
@@ -112,6 +113,9 @@ class Accounts:
         user_id = username.strip().lower()
         now = time.monotonic()
         with self._lock:
+            if len(self._fails) > 10_000:  # forget stale entries (random usernames can't grow this forever)
+                for k in [k for k, q in self._fails.items() if not q or now - q[-1] > FAIL_WINDOW_S]:
+                    del self._fails[k]
             fails = self._fails[user_id]
             while fails and now - fails[0] > FAIL_WINDOW_S:
                 fails.popleft()
@@ -176,16 +180,23 @@ async def claimed_users(request: Request) -> set[str]:
     ids = set(request.query_params.getlist("user_id"))
     if request.method in ("GET", "HEAD", "OPTIONS"):
         return ids
-    ctype = request.headers.get("content-type", "")
-    try:
-        if ctype.startswith("application/json"):
-            body = await request.json()  # FastAPI has already read and cached the body
-            if isinstance(body, dict) and "user_id" in body:
-                ids.add(str(body["user_id"]))
-        elif ctype.startswith(("multipart/form-data", "application/x-www-form-urlencoded")):
+    ctype = request.headers.get("content-type", "").lower()
+    if ctype.startswith(("multipart/form-data", "application/x-www-form-urlencoded")):
+        try:
             ids |= {str(v) for v in (await request.form()).getlist("user_id")}
-    except ValueError:
-        pass  # a malformed body: FastAPI answers 422 itself
+        except ValueError:
+            pass
+        return ids
+    # anything else: read it as JSON WHATEVER the content type says. FastAPI parses `application/json`,
+    # `application/*+json` (and, if not strict, no content type) as JSON; trusting the header here let
+    # `application/vnd.api+json` bodies past this check (fix/m10-guard-json-bypass).
+    if await request.body():  # FastAPI has already read and cached the body
+        try:
+            body = await request.json()
+        except ValueError:
+            body = None  # not JSON at all: FastAPI won't parse it as JSON either (422)
+        if isinstance(body, dict) and "user_id" in body:
+            ids.add(str(body["user_id"]))
     return ids
 
 
@@ -193,7 +204,8 @@ def make_guard(accounts: Accounts, required: bool):
     async def guard(request: Request) -> None:
         """App-wide dependency: who is signed in, and are they asking about themselves?"""
         token = bearer(request)
-        user = accounts.user_for(token) if token else None
+        # a database read: run it in the thread pool so it doesn't block the event loop
+        user = await run_in_threadpool(accounts.user_for, token) if token else None
         if token and user is None:
             raise AuthError(401, "session expired: sign in again")
         request.state.user = user

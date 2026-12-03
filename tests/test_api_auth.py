@@ -162,3 +162,16 @@ def test_delete_account_removes_everything(client, tmp_path):
     uid2, auth2 = signup(client, uid)  # the name is free again, and the new account starts empty
     assert client.get("/mastery", params={"user_id": uid2}, headers=auth2).json()["items"] == []
     assert client.get("/documents", params={"user_id": uid2}, headers=auth2).json()["items"] == []
+
+
+@pytest.mark.parametrize("ctype", ["application/vnd.api+json", "application/json; charset=utf-8",
+                                   "application/merge-patch+json", "text/plain", None])
+def test_guard_reads_every_json_body_fastapi_would(client, ctype):
+    """fix/m10-guard-json-bypass: FastAPI also parses `application/*+json` bodies as JSON; the guard only
+    looked at `application/json`, so another user's id got through (201)."""
+    _, auth = signup(client)
+    headers = {**auth, **({"Content-Type": ctype} if ctype else {})}
+    body = '{"user_id": "victim-user", "concept_id": "x", "correct": true}'
+    r = client.post("/log_answer", content=body, headers=headers)
+    assert r.status_code in (403, 422), (ctype, r.status_code, r.text)  # never accepted for the victim
+    assert client.get("/mastery", params={"user_id": "victim-user"}, headers=auth).status_code == 403
