@@ -37,6 +37,12 @@ itself), a contextual bandit later. **Progress tracking** gives a weekly score a
 - Answers and questions come from **Claude** when an API key is set. Without one, the app still works:
   it quotes the notes and makes rule-based questions.
 
+**The app** (Phase 3): Today / Chat / Quiz / Progress on your phone, and a buddy that texts like a friend
+in English, 中文 or mixed. *"Psst, you're about to forget op-amps. 2-minute review?"* comes with the reason
+(*"54% chance you'll forget it by Monday"*). Praise comes from your real answers (*"You finally nailed
+Laplace transforms — 3 in a row 🔥"*). A check-in (*"How's your brain today? 🔋 / 🪫"*) sets the session
+length.
+
 ## Status
 
 | Phase | Weeks | Status |
@@ -46,7 +52,7 @@ itself), a contextual bandit later. **Progress tracking** gives a weekly score a
 | 1 upgrade · faster + more accurate ML | - | ✅ training 13 → 4 min, better served models, API up to 4.6x faster |
 | 1b · Mood brain + coach | 7-8 | ✅ mood detection (text + check-in + habits), distress guardrail, progress tracking, coach |
 | 2 · Study brain (PDF chat + quizzes) | 9-10 | ✅ PDF → pgvector search (6 embedders compared), answers cite pages, quizzes feed the models (Claude path built, not yet run live: no API key here) |
-| 3 · UI & personality | 11-13 | 🚧 M8 ✅ four screens (Next.js + Tailwind, mobile first) · M9 buddy personality ⏳ · M10 polish + login ⏳ |
+| 3 · UI & personality | 11-13 | 🚧 M8 ✅ four screens (Next.js + Tailwind, mobile first) · M9 ✅ buddy personality (en / 中文 / mixed) · M10 polish + login ⏳ |
 | 4 · Beta & retrain on our own data | 14+ | ⏳ |
 
 Per-part reports (what works, what doesn't, and why): [`reports/`](reports/README.md).
@@ -205,10 +211,12 @@ src/stressbuddies/
   mood/         mood states, text model, distress guardrail, study-habit rules, fusion
   notes/        PDF parsing, chunking, embeddings, search, cited answers (Claude / offline), quiz
                 generation + validation + grading, prompts/, sample lectures + retrieval test set
+  persona/      the buddy (Phase 3): persona.md = Claude's personality (one file), lines.toml = every other
+                line in en / 中文 / mixed, praise from real data (wins.py), nudges (nudges.py)
   progress.py   weekly progress score + trend test (plateau / decline)
   coach.py      rule-based coach: method + session length, or a break
   events.py     the event-log format shared by the datasets and the API
-tests/          182 tests (data, models, mood, coach, notes, quiz, API, concurrent model loading)
+tests/          212 tests (data, models, mood, coach, notes, quiz, persona, API, concurrent model loading)
 ```
 
 ## Design rules we follow
