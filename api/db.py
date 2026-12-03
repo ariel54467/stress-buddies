@@ -16,6 +16,7 @@ quiz_attempts   which question an answer event came from (so a quiz doesn't repe
 users           accounts (Phase 3, M10): username = the user_id every other table uses, display name,
                 scrypt password hash
 auth_tokens     sign-in tokens, one per device; only their SHA-256 is stored
+feedback        beta feedback (Phase 4): helpful? annoying? too casual? + a comment
 
 PostgreSQL in production (DATABASE_URL=postgresql+psycopg://...), SQLite for local dev and tests.
 api/sql/schema.sql has the same tables as plain Postgres DDL.
@@ -255,6 +256,21 @@ class AuthToken(Base):
     expires_at: Mapped[datetime] = mapped_column(UTCDateTime(), nullable=False)
 
     __table_args__ = (Index("ix_auth_tokens_user", "user_id"),)
+
+
+class Feedback(Base):
+    __tablename__ = "feedback"
+
+    id: Mapped[int] = mapped_column(_ID, primary_key=True, autoincrement=True)
+    user_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    timestamp: Mapped[datetime] = mapped_column(UTCDateTime(), nullable=False)
+    helpful: Mapped[int | None] = mapped_column(SmallInteger, nullable=True)  # 1-5
+    annoying: Mapped[int | None] = mapped_column(SmallInteger, nullable=True)  # 1-5
+    tone: Mapped[str | None] = mapped_column(String(16), nullable=True)  # too_casual / just_right / too_formal
+    comment: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    lang: Mapped[str | None] = mapped_column(String(8), nullable=True)  # the buddy's language at the time
+
+    __table_args__ = (Index("ix_feedback_user", "user_id", "timestamp"),)
 
 
 def make_engine(url: str) -> Engine:

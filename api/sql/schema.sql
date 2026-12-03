@@ -138,3 +138,16 @@ CREATE TABLE IF NOT EXISTS auth_tokens (
     expires_at     TIMESTAMPTZ     NOT NULL
 );
 CREATE INDEX IF NOT EXISTS ix_auth_tokens_user ON auth_tokens (user_id);
+
+-- beta feedback (Phase 4): was the buddy helpful? annoying? too casual?
+CREATE TABLE IF NOT EXISTS feedback (
+    id             BIGSERIAL       PRIMARY KEY,
+    user_id        VARCHAR(64)     NOT NULL,
+    "timestamp"    TIMESTAMPTZ     NOT NULL,
+    helpful        SMALLINT,                                 -- 1-5
+    annoying       SMALLINT,                                 -- 1-5
+    tone           VARCHAR(16),                              -- too_casual / just_right / too_formal
+    comment        TEXT            NOT NULL,
+    lang           VARCHAR(8)
+);
+CREATE INDEX IF NOT EXISTS ix_feedback_user ON feedback (user_id, "timestamp");

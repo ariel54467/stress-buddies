@@ -33,6 +33,7 @@ from api.db import (
     AuthToken,
     Database,
     Document,
+    Feedback,
     MoodCheckin,
     MoodSignal,
     QuizAttempt,
@@ -134,6 +135,20 @@ class Accounts:
         token, expires = self._issue(user_id)
         return user, token, expires
 
+    def change_password(self, user_id: str, old: str, new: str, keep_token: str | None) -> None:
+        """Needs the current password; signs out every other device."""
+        with self.db.Session.begin() as s:
+            user = s.get(User, user_id)
+            if user is None or not check_password(old, user.password_hash):
+                raise AuthError(403, "the current password is wrong")
+            if len(new) < MIN_PASSWORD:
+                raise AuthError(422, f"password: at least {MIN_PASSWORD} characters")
+            user.password_hash = hash_password(new)
+            others = delete(AuthToken).where(AuthToken.user_id == user_id)
+            if keep_token:
+                others = others.where(AuthToken.token_hash != token_hash(keep_token))
+            s.execute(others)
+
     def logout(self, token: str) -> None:
         with self.db.Session.begin() as s:
             s.execute(delete(AuthToken).where(AuthToken.token_hash == token_hash(token)))
@@ -157,8 +172,8 @@ class Accounts:
         counts["documents"] = len(docs)
         with self.db.Session.begin() as s:
             for name, model in (("answers", AnswerEvent), ("mood_checkins", MoodCheckin),
-                                ("mood_signals", MoodSignal), ("settings", UserSettings), ("tokens", AuthToken),
-                                ("account", User)):
+                                ("mood_signals", MoodSignal), ("settings", UserSettings), ("feedback", Feedback),
+                                ("tokens", AuthToken), ("account", User)):
                 counts[name] = s.execute(delete(model).where(model.user_id == user_id)).rowcount
             counts["documents_left"] = len(s.scalars(select(Document.id).where(Document.user_id == user_id)).all())
         return counts

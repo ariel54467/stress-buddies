@@ -228,6 +228,14 @@ export type Health = {
 };
 
 // ---------------------------------------------------------------- Phase 3 (M10): accounts
+export type FeedbackIn = {
+  helpful?: number;
+  annoying?: number;
+  tone?: "too_casual" | "just_right" | "too_formal";
+  comment?: string;
+  lang?: string;
+};
+
 export type AuthOut = { token: string; user_id: string; name: string; expires_at: string };
 
 // ---------------------------------------------------------------- Phase 3 (M9): the buddy

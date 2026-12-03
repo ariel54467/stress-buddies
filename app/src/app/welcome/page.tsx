@@ -18,6 +18,7 @@ export default function WelcomePage() {
   const health = useApi("health", () => api.health());
   const [mode, setMode] = useState<Mode>("signup");
   const [form, setForm] = useState({ name: "", username: "", password: "", invite: "" });
+  const [consent, setConsent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   // "your session ended" (set by the API client on a 401); read like the session, so the server render and
@@ -158,6 +159,18 @@ export default function WelcomePage() {
             <label className="block text-sm font-medium">
               {t.auth.invite}
               <input value={form.invite} onChange={set("invite")} required autoComplete="off" className={cx(field, "mt-1")} />
+            </label>
+          )}
+          {mode === "signup" && (
+            <label className="flex items-start gap-2 text-xs text-ink-2">
+              <input
+                type="checkbox"
+                checked={consent}
+                onChange={(e) => setConsent(e.target.checked)}
+                required
+                className="mt-0.5 h-4 w-4 shrink-0 accent-brand"
+              />
+              <span>{t.auth.consent}</span>
             </label>
           )}
           {error && (

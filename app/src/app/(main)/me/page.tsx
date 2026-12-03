@@ -3,9 +3,10 @@
 import { useRouter } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
 import { ErrorNote } from "@/components/ErrorNote";
+import { FeedbackCard } from "@/components/FeedbackCard";
 import { UploadCard } from "@/components/UploadCard";
 import { Button, Card, PageTitle, cx } from "@/components/ui";
-import { api } from "@/lib/api";
+import { ApiError, api } from "@/lib/api";
 import { setLangChoice, useLang, useT, type LangChoice } from "@/lib/i18n";
 import { saveSession, useUser } from "@/lib/session";
 import { getTheme, setTheme, type ThemeChoice } from "@/lib/theme";
@@ -197,6 +198,10 @@ export default function MePage() {
         <LanguagePicker />
       </Card>
 
+      <FeedbackCard userId={uid} />
+
+      {user.token && <PasswordCard />}
+
       {user.token && (
         <Card className="border-bad/30">
           <h2 className="font-semibold">{t.me.deleteAccount}</h2>
@@ -247,6 +252,51 @@ export default function MePage() {
         ) : null}
       </Card>
     </div>
+  );
+}
+
+function PasswordCard() {
+  const t = useT();
+  const [current, setCurrent] = useState("");
+  const [next, setNext] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const field = "w-full rounded-xl border border-line bg-page px-3 py-2 text-base outline-none focus:border-brand";
+  return (
+    <Card>
+      <form
+        className="space-y-2"
+        onSubmit={async (e) => {
+          e.preventDefault();
+          setBusy(true);
+          setMsg(null);
+          try {
+            await api.changePassword(current, next);
+            setMsg({ ok: true, text: t.me.passwordChanged });
+            setCurrent("");
+            setNext("");
+          } catch (err) {
+            setMsg({ ok: false, text: err instanceof ApiError && err.status === 403 ? t.me.wrongPassword : String(err instanceof ApiError ? err.detail : err) });
+          } finally {
+            setBusy(false);
+          }
+        }}
+      >
+        <h2 className="font-semibold">{t.me.password}</h2>
+        <input type="password" value={current} onChange={(e) => setCurrent(e.target.value)} placeholder={t.me.currentPassword}
+          aria-label={t.me.currentPassword} autoComplete="current-password" required className={field} />
+        <input type="password" value={next} onChange={(e) => setNext(e.target.value)} placeholder={t.me.newPassword}
+          aria-label={t.me.newPassword} autoComplete="new-password" required minLength={8} maxLength={128} className={field} />
+        <Button type="submit" size="sm" busy={busy}>
+          {t.me.password}
+        </Button>
+        {msg && (
+          <p role="status" className={cx("text-sm", msg.ok ? "text-good-ink" : "text-bad-ink")}>
+            {msg.text}
+          </p>
+        )}
+      </form>
+    </Card>
   );
 }
 

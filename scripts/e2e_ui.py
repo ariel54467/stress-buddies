@@ -121,6 +121,7 @@ def main() -> int:
         page.get_by_label("What should I call you?").fill(name)
         page.get_by_label("Username").fill(username)
         page.get_by_label("Password").fill(password)
+        page.get_by_role("checkbox").check()  # Phase 4: consent to the answer log being used for retraining
         run.shot("01_welcome")
         page.get_by_role("button", name="Create my account").click()
         page.wait_for_url(re.compile(r"/$"))
@@ -328,6 +329,16 @@ def main() -> int:
         page.locator("input[type=file]").set_input_files(str(big))
         expect(page.get_by_text(re.compile(r"Done: 40 pages, \d+ questions"))).to_be_visible(timeout=180_000)
         run.step(f"a {big.stat().st_size / 1e6:.0f} MB PDF uploads through the app")
+
+        # 10c. Phase 4 beta feedback: helpful? annoying? too casual?
+        page.goto(f"{args.base}/me#feedback")
+        page.get_by_role("radio", name="Helpful? 4/5").click()
+        page.get_by_role("radio", name="Annoying? 2/5").click()
+        page.get_by_role("radio", name="just right").click()
+        page.get_by_label("Anything else? (optional)").fill("the nudges are useful")
+        page.get_by_role("button", name="Send").click()
+        expect(page.get_by_text("Thanks! 🙏 Got it.")).to_be_visible()
+        run.step("beta feedback sent from the Me screen")
 
         # 11. delete the account: everything goes, the login no longer works
         page.goto(f"{args.base}/me")

@@ -1,0 +1,57 @@
+"""Phase 4 beta tools: the admin script (users / export / reset-password / delete-user) and the launcher's
+safety checks. They run against the same database as the API."""
+
+import csv
+import uuid
+
+from fastapi.testclient import TestClient
+
+from api.main import create_app
+from api.settings import Settings
+from scripts import beta_admin, beta_server
+from stressbuddies.paths import MODELS
+
+
+def test_admin_export_is_pseudonymised_and_reset_password_works(tmp_path, capsys):
+    url = f"sqlite:///{(tmp_path / 'beta.db').as_posix()}"
+    settings = Settings(database_url=url, models_dir=MODELS, mood_text_model="lexicon", notes_embedder="hashing",
+                        llm_mode="offline", auth_required=True)
+    uid = f"ryl{uuid.uuid4().hex[:6]}"
+    with TestClient(create_app(settings)) as c:
+        tok = c.post("/auth/signup", json={"username": uid, "password": "correct horse"}).json()["token"]
+        auth = {"Authorization": f"Bearer {tok}"}
+        for ok in (True, False, True):
+            c.post("/log_answer", headers=auth, json={"user_id": uid, "concept_id": "ee:op-amps", "correct": ok})
+        c.post("/feedback", headers=auth, json={"user_id": uid, "helpful": 5, "comment": "nice"})
+
+        beta_admin.main(["--database-url", url, "users"])
+        assert uid in capsys.readouterr().out
+        beta_admin.main(["--database-url", url, "export", "--out", str(tmp_path / "out"), "--salt", "s"])
+        rows = list(csv.DictReader(open(tmp_path / "out" / "answer_events.csv", encoding="utf-8")))
+        assert len(rows) == 3 and {r["user_id"] for r in rows} == {beta_admin.pseudonym(uid, "s")}
+        assert uid not in (tmp_path / "out" / "answer_events.csv").read_text(encoding="utf-8")
+        assert [r["correct"] for r in rows] == ["1", "0", "1"] and rows[0]["concept_id"] == "ee:op-amps"
+        fb = list(csv.DictReader(open(tmp_path / "out" / "feedback.csv", encoding="utf-8")))
+        assert fb[0]["helpful"] == "5" and fb[0]["comment"] == "nice"
+
+        beta_admin.main(["--database-url", url, "reset-password", uid, "--password", "temporary pass"])
+        assert c.get("/auth/me", headers=auth).status_code == 401  # signed out everywhere
+        assert c.post("/auth/login", json={"username": uid, "password": "temporary pass"}).status_code == 200
+
+        beta_admin.main(["--database-url", url, "delete-user", uid, "--yes"])
+        assert c.post("/auth/login", json={"username": uid, "password": "temporary pass"}).status_code == 401
+
+
+def test_launcher_refuses_an_unsafe_beta():
+    problems, _ = beta_server.checks({}, open_signup=False, tunnel=False)
+    assert any("SIGNUP_CODE" in p for p in problems)
+    problems, warnings = beta_server.checks({"SIGNUP_CODE": "x"}, open_signup=False, tunnel=False)
+    assert not [p for p in problems if "SIGNUP_CODE" in p]
+    assert any("ANTHROPIC_API_KEY" in w for w in warnings)
+    assert not [p for p in beta_server.checks({}, open_signup=True, tunnel=False)[0] if "SIGNUP_CODE" in p]
+
+
+def test_env_file_parser(tmp_path):
+    f = tmp_path / ".env"
+    f.write_text("# comment\nSIGNUP_CODE = 'nthu-ee'\nAUTH_REQUIRED=true\n#OFF=1\n", encoding="utf-8")
+    assert beta_server.read_env_file(f) == {"SIGNUP_CODE": "nthu-ee", "AUTH_REQUIRED": "true"}

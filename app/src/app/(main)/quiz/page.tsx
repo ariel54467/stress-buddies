@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { ErrorNote } from "@/components/ErrorNote";
@@ -329,6 +330,9 @@ function Summary({ done, onAgain }: { done: Done[]; onAgain: () => void }) {
         </div>
         <h2 className="mt-2 text-2xl font-bold">{t.quiz.doneTitle(right, done.length)}</h2>
         <p className="mt-1 text-sm text-ink-2">{right >= done.length * 0.7 ? t.quiz.doneGreat : t.quiz.doneOk}</p>
+        <Link href="/me#feedback" className="mt-2 inline-block text-xs text-brand underline">
+          {t.me.tellMe}
+        </Link>
       </Card>
       <Card>
         <ul className="space-y-2 text-sm">

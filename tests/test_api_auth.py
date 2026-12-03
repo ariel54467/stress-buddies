@@ -122,7 +122,7 @@ def test_every_endpoint_refuses_another_users_data(client):
                 r = client.request(method, path, json={"user_id": victim}, headers=auth)
             assert r.status_code == 403, (method, path, r.status_code, r.text[:200])
             checked.append(f"{method} {path}")
-    assert len(checked) == 22, checked  # every data endpoint (update this when adding one)
+    assert len(checked) == 23, checked  # every data endpoint (update this when adding one)
 
 
 def test_dev_mode_is_open_but_still_checks_tokens(tmp_path):
@@ -175,3 +175,28 @@ def test_guard_reads_every_json_body_fastapi_would(client, ctype):
     r = client.post("/log_answer", content=body, headers=headers)
     assert r.status_code in (403, 422), (ctype, r.status_code, r.text)  # never accepted for the victim
     assert client.get("/mastery", params={"user_id": "victim-user"}, headers=auth).status_code == 403
+
+
+def test_change_password_signs_out_other_devices(client):
+    uid, auth = signup(client)
+    other = client.post("/auth/login", json={"username": uid, "password": "correct horse"}).json()["token"]
+    bad = client.put("/auth/password", headers=auth, json={"current": "nope nope", "new": "brand new pass"})
+    assert bad.status_code == 403
+    assert client.put("/auth/password", headers=auth,
+                      json={"current": "correct horse", "new": "brand new pass"}).status_code == 204
+    assert client.get("/auth/me", headers=auth).status_code == 200  # this device stays signed in
+    assert client.get("/auth/me", headers={"Authorization": f"Bearer {other}"}).status_code == 401
+    assert client.post("/auth/login", json={"username": uid, "password": "correct horse"}).status_code == 401
+    assert client.post("/auth/login", json={"username": uid, "password": "brand new pass"}).status_code == 200
+
+
+def test_feedback(client):
+    uid, auth = signup(client)
+    r = client.post("/feedback", headers=auth, json={"user_id": uid, "helpful": 4, "annoying": 2,
+                                                     "tone": "just_right", "comment": " nice nudges ", "lang": "en"})
+    assert r.status_code == 201 and r.json()["user_id"] == uid
+    assert client.post("/feedback", headers=auth, json={"user_id": uid}).status_code == 422  # empty
+    assert client.post("/feedback", headers=auth, json={"user_id": uid, "tone": "rude"}).status_code == 422
+    assert client.post("/feedback", headers=auth, json={"user_id": uid, "helpful": 9}).status_code == 422
+    assert client.post("/feedback", headers=auth, json={"user_id": "someone", "helpful": 3}).status_code == 403
+    assert client.delete("/auth/account", headers=auth).json()["deleted"]["feedback"] == 1

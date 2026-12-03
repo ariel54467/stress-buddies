@@ -400,6 +400,11 @@ class AuthOut(BaseModel):
     expires_at: datetime
 
 
+class PasswordIn(BaseModel):
+    current: str = Field(min_length=1, max_length=128)
+    new: str = Field(min_length=8, max_length=128)
+
+
 class MeOut(BaseModel):
     user_id: str
     name: str
@@ -409,3 +414,19 @@ class MeOut(BaseModel):
 class DeleteAccountOut(BaseModel):
     user_id: str
     deleted: dict[str, int]
+
+
+# ---------------------------------------------------------------- Phase 4: beta feedback
+class FeedbackIn(BaseModel):
+    user_id: str = UserId
+    helpful: int | None = Field(default=None, ge=1, le=5, description="1 = not at all, 5 = very")
+    annoying: int | None = Field(default=None, ge=1, le=5, description="1 = not at all, 5 = very")
+    tone: Literal["too_casual", "just_right", "too_formal"] | None = None
+    comment: str = Field(default="", max_length=1000)
+    lang: str | None = Field(default=None, max_length=8)
+
+
+class FeedbackOut(BaseModel):
+    id: int
+    user_id: str
+    timestamp: datetime

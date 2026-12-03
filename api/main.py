@@ -28,11 +28,13 @@ Chat with your notes + quizzes (Phase 2)
     POST   /quiz/answer             grade an answer and log it through POST /log_answer
 Accounts (Phase 3, M10) - every request naming a user_id must carry that user's token (AUTH_REQUIRED=true)
     POST   /auth/signup   username + password (+ invite code) -> token
-    POST   /auth/login    -> token;  POST /auth/logout;  GET /auth/me
+    POST   /auth/login    -> token;  POST /auth/logout;  GET /auth/me;  PUT /auth/password
     DELETE /auth/account  delete the account and everything stored about the user
 The buddy (Phase 3, M9)
     POST /buddy/home      greeting, check-in -> session length, the coach's plan, nudges and wins, in the
                           user's language (the persona: src/stressbuddies/persona/)
+Beta (Phase 4)
+    POST /feedback        helpful? annoying? too casual? + a comment
     GET  /health          which models and database are in use
 """
 
@@ -48,7 +50,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from api.auth import Accounts, AuthError, bearer, make_guard
 from api.buddy_service import BuddyService
-from api.db import Database, Document
+from api.db import Database, Document, Feedback
 from api.mood_service import MoodBrain
 from api.notes_service import NotesService, NotFound
 from api.schemas import (
@@ -70,12 +72,15 @@ from api.schemas import (
     DeleteMoodOut,
     DocumentListOut,
     DocumentOut,
+    FeedbackIn,
+    FeedbackOut,
     LoginIn,
     MasteryItem,
     MasteryOut,
     MeOut,
     MoodOut,
     NextReviewsOut,
+    PasswordIn,
     ProgressOut,
     QuizAnswerIn,
     QuizAnswerOut,
@@ -374,10 +379,27 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         user = signed_in(request)
         return MeOut(user_id=user.user_id, name=user.name, created_at=user.created_at)
 
+    @app.put("/auth/password", status_code=204)
+    def change_password(body: PasswordIn, request: Request) -> Response:
+        user = signed_in(request)
+        accounts.change_password(user.user_id, body.current, body.new, keep_token=bearer(request))
+        return Response(status_code=204)
+
     @app.delete("/auth/account", response_model=DeleteAccountOut)
     def delete_account(request: Request) -> DeleteAccountOut:
         user = signed_in(request)
         return DeleteAccountOut(user_id=user.user_id, deleted=accounts.delete_account(user.user_id, notes))
+
+    # ---------------------------------------------------------------- Phase 4: beta feedback
+    @app.post("/feedback", response_model=FeedbackOut, status_code=201)
+    def feedback(body: FeedbackIn) -> FeedbackOut:
+        if body.helpful is None and body.annoying is None and body.tone is None and not body.comment.strip():
+            raise HTTPException(422, "empty feedback")
+        row = Feedback(user_id=body.user_id, timestamp=as_utc(None), helpful=body.helpful, annoying=body.annoying,
+                       tone=body.tone, comment=body.comment.strip(), lang=body.lang)
+        with brain.db.Session.begin() as s:
+            s.add(row)
+        return FeedbackOut(id=row.id, user_id=row.user_id, timestamp=row.timestamp)
 
     # ---------------------------------------------------------------- Phase 3 (M9): the buddy
     @app.post("/buddy/home", response_model=BuddyHomeOut)

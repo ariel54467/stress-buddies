@@ -13,6 +13,7 @@ import type {
   ConceptCatalogOut,
   DocumentListOut,
   DocumentOut,
+  FeedbackIn,
   Health,
   MasteryOut,
   MoodOut,
@@ -111,6 +112,9 @@ export const api = {
     post<AuthOut>("/auth/signup", body),
   login: (username: string, password: string) => post<AuthOut>("/auth/login", { username, password }),
   logout: () => request<null>("POST", "/auth/logout"),
+  changePassword: (current: string, next: string) =>
+    request<null>("PUT", "/auth/password", { json: { current, new: next } }),
+  feedback: (user_id: string, body: FeedbackIn) => post<{ id: number }>("/feedback", { user_id, ...body }),
   deleteAccount: () => request<{ user_id: string; deleted: Record<string, number> }>("DELETE", "/auth/account"),
 
   // study brain
