@@ -318,6 +318,7 @@ class QuizItem(BaseModel):
     question: str
     options: list[str]
     reason: str = Field(description="why this question now: review (fading) / weak spot / new / practice")
+    reason_kind: str = Field(default="practice", description="review | weak | new | practice | fresh")
     p_recall: float | None = None
     mastery: float | None = None
 
@@ -377,3 +378,34 @@ class BuddyHomeOut(BaseModel):
     streak_days: int
     exam: dict[str, Any]
     inputs: dict[str, Any]
+
+
+# ---------------------------------------------------------------- Phase 3 (M10): accounts
+class SignupIn(BaseModel):
+    username: str = Field(min_length=3, max_length=32, examples=["ryl"], description="3-32 letters, digits, - or _")
+    password: str = Field(min_length=8, max_length=128)
+    name: str = Field(default="", max_length=40, description="what the buddy calls you")
+    invite_code: str | None = Field(default=None, max_length=64, description="needed if the server sets SIGNUP_CODE")
+
+
+class LoginIn(BaseModel):
+    username: str = Field(min_length=1, max_length=32)
+    password: str = Field(min_length=1, max_length=128)
+
+
+class AuthOut(BaseModel):
+    token: str = Field(description="send as `Authorization: Bearer <token>`")
+    user_id: str
+    name: str
+    expires_at: datetime
+
+
+class MeOut(BaseModel):
+    user_id: str
+    name: str
+    created_at: datetime
+
+
+class DeleteAccountOut(BaseModel):
+    user_id: str
+    deleted: dict[str, int]

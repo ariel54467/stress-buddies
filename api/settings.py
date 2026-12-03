@@ -38,3 +38,9 @@ class Settings:
     llm_model: str = field(default_factory=lambda: _env("STRESSBUDDIES_LLM_MODEL", "claude-opus-5-5"))
     llm_chat_effort: str = field(default_factory=lambda: _env("STRESSBUDDIES_CHAT_EFFORT", "low"))
     llm_quiz_effort: str = field(default_factory=lambda: _env("STRESSBUDDIES_QUIZ_EFFORT", "high"))
+    # Phase 3 (M10): accounts. true = every request needs a sign-in token (set it for the class beta);
+    # false = local dev / tests, where a token is checked if sent but not required
+    auth_required: bool = field(default_factory=lambda: _env("AUTH_REQUIRED", "false").lower() in ("1", "true", "yes"))
+    # invite code for sign-up (empty = anyone who can reach the server can sign up)
+    signup_code: str = field(default_factory=lambda: _env("SIGNUP_CODE", ""))
+    token_days: float = field(default_factory=lambda: float(_env("TOKEN_DAYS", "30")))

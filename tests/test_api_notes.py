@@ -97,6 +97,7 @@ def test_quiz_loop_feeds_the_models(client, user, pdfs):
 
     quiz = client.get("/quiz/next", params={"user_id": user, "n": 5, "at": T0.isoformat()}).json()["items"]
     assert len(quiz) == 5 and {q["reason"] for q in quiz} == {"new concept"}
+    assert {q["reason_kind"] for q in quiz} == {"new"}
     assert len({q["concept_id"] for q in quiz}) == 5  # one question per concept
     assert all("answer" not in q for q in quiz)  # no answer key in the quiz
 
@@ -125,6 +126,7 @@ def test_quiz_loop_feeds_the_models(client, user, pdfs):
     later = client.get("/quiz/next", params={"user_id": user, "n": 3,
                                              "at": (T0 + timedelta(days=1)).isoformat()}).json()["items"]
     assert later[0]["concept_id"] == short["concept_id"] and later[0]["reason"].startswith("review")
+    assert later[0]["reason_kind"] == "review"
     assert later[0]["p_recall"] < 0.9
 
 

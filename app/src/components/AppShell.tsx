@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
+import { api } from "@/lib/api";
 import { useT } from "@/lib/i18n";
 import { useSession } from "@/lib/session";
+import { useApi } from "@/lib/useApi";
 import { cx, Skeleton } from "./ui";
 
 const ICONS: Record<string, ReactNode> = {
@@ -32,6 +34,10 @@ export function AppShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const t = useT();
+  const uid = session?.userId;
+  // the study streak, refreshed on every screen change (a quiz on one tab can start it)
+  const progress = useApi(uid ? `streak:${uid}:${pathname}` : null, () => api.progress(uid!));
+  const streak = progress.data?.progress.streak_days ?? 0;
 
   useEffect(() => {
     if (ready && !session) router.replace("/welcome");
@@ -48,16 +54,29 @@ export function AppShell({ children }: { children: ReactNode }) {
             {t.appName}
           </Link>
           {session && (
-            <Link
-              href="/me"
-              aria-label={t.nav.me}
-              className={cx(
-                "flex h-9 w-9 items-center justify-center rounded-full bg-brand-soft font-semibold text-brand",
-                pathname === "/me" && "ring-2 ring-brand",
+            <div className="flex items-center gap-2">
+              {streak > 0 && (
+                <Link
+                  href="/progress"
+                  aria-label={t.me.streak(streak)}
+                  title={t.me.streak(streak)}
+                  className="flex items-center gap-1 rounded-full bg-flame/10 px-2.5 py-1 text-sm font-semibold text-flame"
+                >
+                  <span aria-hidden>🔥</span>
+                  {streak}
+                </Link>
               )}
-            >
-              {(session.name || session.userId).slice(0, 1).toUpperCase()}
-            </Link>
+              <Link
+                href="/me"
+                aria-label={t.nav.me}
+                className={cx(
+                  "flex h-9 w-9 items-center justify-center rounded-full bg-brand-soft font-semibold text-brand",
+                  pathname === "/me" && "ring-2 ring-brand",
+                )}
+              >
+                {(session.name || session.userId).slice(0, 1).toUpperCase()}
+              </Link>
+            </div>
           )}
         </div>
       </header>

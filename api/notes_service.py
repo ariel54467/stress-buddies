@@ -359,6 +359,9 @@ class NotesService:
         reason |= {c: f"weak spot: mastery {mastery[c]:.0%}" for c in weak}
         reason |= {c: "new concept" for c in new}
         reason |= {c: "practice" if mastery.get(c, 0) < MASTERY_THRESHOLD else "keep it fresh" for c in rest}
+        # the same reasons as a key the app turns into a sentence in the user's language
+        kind = {c: "review" for c in reviews} | {c: "weak" for c in weak} | {c: "new" for c in new}
+        kind |= {c: "practice" if mastery.get(c, 0) < MASTERY_THRESHOLD else "fresh" for c in rest}
 
         last: dict[int, tuple[bool, datetime]] = {}
         tries = Counter()
@@ -383,7 +386,8 @@ class NotesService:
                     picked.append({"question_id": q.id, "document_id": q.document_id,
                                    "document_title": titles[q.document_id], "page": q.page, "concept_id": c,
                                    "concept_name": names.get(c, c), "kind": q.kind, "question": q.question,
-                                   "options": list(q.options), "reason": reason[c], "p_recall": p_recall.get(c),
+                                   "options": list(q.options), "reason": reason[c], "reason_kind": kind[c],
+                                   "p_recall": p_recall.get(c),
                                    "mastery": mastery.get(c)})
         return picked
 

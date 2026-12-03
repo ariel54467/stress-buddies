@@ -188,6 +188,7 @@ export type QuizItem = {
   question: string;
   options: string[];
   reason: string;
+  reason_kind: "review" | "weak" | "new" | "practice" | "fresh";
   p_recall: number | null;
   mastery: number | null;
 };
@@ -223,7 +224,11 @@ export type Health = {
   database: string;
   recall_threshold: number;
   models: Record<string, string>;
+  auth: { required: boolean; invite_code: boolean };
 };
+
+// ---------------------------------------------------------------- Phase 3 (M10): accounts
+export type AuthOut = { token: string; user_id: string; name: string; expires_at: string };
 
 // ---------------------------------------------------------------- Phase 3 (M9): the buddy
 export type BuddyLang = "en" | "zh" | "mixed";

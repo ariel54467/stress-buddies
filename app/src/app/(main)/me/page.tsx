@@ -23,6 +23,7 @@ export default function MePage() {
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<unknown>(null);
   const [note, setNote] = useState("");
+  const [confirmAccount, setConfirmAccount] = useState(false);
 
   async function run(key: string, fn: () => Promise<void>) {
     setBusy(key);
@@ -51,7 +52,8 @@ export default function MePage() {
         <Button
           variant="ghost"
           size="sm"
-          onClick={() => {
+          onClick={async () => {
+            await api.logout().catch(() => undefined); // revoke this device's token; sign out here anyway
             saveSession(null);
             router.replace("/welcome");
           }}
@@ -194,6 +196,38 @@ export default function MePage() {
         <ThemePicker />
         <LanguagePicker />
       </Card>
+
+      {user.token && (
+        <Card className="border-bad/30">
+          <h2 className="font-semibold">{t.me.deleteAccount}</h2>
+          <p className="mt-1 text-xs text-ink-2">{t.me.deleteAccountBody}</p>
+          {confirmAccount ? (
+            <div className="mt-3 flex gap-2">
+              <Button
+                variant="danger"
+                size="sm"
+                busy={busy === "account"}
+                onClick={() =>
+                  run("account", async () => {
+                    await api.deleteAccount();
+                    saveSession(null);
+                    router.replace("/welcome");
+                  })
+                }
+              >
+                {t.me.deleteAccountYes}
+              </Button>
+              <Button variant="ghost" size="sm" onClick={() => setConfirmAccount(false)}>
+                {t.common.cancel}
+              </Button>
+            </div>
+          ) : (
+            <Button variant="danger" size="sm" className="mt-3" onClick={() => setConfirmAccount(true)}>
+              {t.me.deleteAccount}
+            </Button>
+          )}
+        </Card>
+      )}
 
       <Card>
         <h2 className="mb-2 text-sm font-semibold">{t.me.under}</h2>

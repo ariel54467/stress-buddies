@@ -121,3 +121,20 @@ CREATE TABLE IF NOT EXISTS quiz_attempts (
 );
 CREATE INDEX IF NOT EXISTS ix_quiz_attempts_user_time ON quiz_attempts (user_id, "timestamp");
 CREATE INDEX IF NOT EXISTS ix_quiz_attempts_question ON quiz_attempts (question_id);
+
+-- accounts (Phase 3, M10): user_id = the username every other table uses
+CREATE TABLE IF NOT EXISTS users (
+    user_id        VARCHAR(64)     PRIMARY KEY,
+    name           VARCHAR(64)     NOT NULL,
+    password_hash  VARCHAR(256)    NOT NULL,                 -- scrypt$n$r$p$salt$hash
+    created_at     TIMESTAMPTZ     NOT NULL
+);
+
+-- sign-in tokens, one per device; only the SHA-256 of the token is stored
+CREATE TABLE IF NOT EXISTS auth_tokens (
+    token_hash     VARCHAR(64)     PRIMARY KEY,
+    user_id        VARCHAR(64)     NOT NULL,
+    created_at     TIMESTAMPTZ     NOT NULL,
+    expires_at     TIMESTAMPTZ     NOT NULL
+);
+CREATE INDEX IF NOT EXISTS ix_auth_tokens_user ON auth_tokens (user_id);

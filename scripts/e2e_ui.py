@@ -1,8 +1,10 @@
 """End-to-end check of the web app in a phone-sized browser (Phase 3).
 
-Drives the real UI like a new classmate would: sign in -> upload two lecture PDFs -> a quiz round ->
-chat with citations (English + 中文) -> progress -> today's reviews -> dark mode. Saves a screenshot of
-every screen and fails on any browser console error or uncaught exception.
+Drives the real UI like a new classmate would: sign up -> upload two lecture PDFs -> check-in -> a quiz
+round -> chat with citations (English + 中文) -> progress -> today's reviews, nudges and wins -> 中文 /
+mixed -> dark mode -> 404 -> sign out / in -> an expired session -> delete the account. Saves a screenshot
+of every screen and fails on any browser console error or uncaught exception (except the 401s that the
+expired-session and wrong-password steps cause on purpose). Works with AUTH_REQUIRED=true (the beta).
 
 Needs the API on :8000 and the web app on :3000, e.g.
     uv run uvicorn api.main:app --port 8000            (a throwaway DATABASE_URL is a good idea)
@@ -44,8 +46,16 @@ def api(base: str, method: str, path: str, body: dict | None = None, token: str 
 class Run:
     def __init__(self, page: Page, shots: Path | None):
         self.page, self.shots, self.errors, self.steps = page, shots, [], []
-        page.on("console", lambda m: m.type == "error" and self.errors.append(f"console: {m.text}"))
+        self.allow_401 = False  # set during steps that cause a 401 on purpose
+        self.http: list[str] = []  # failed requests, to say which URL a "Failed to load resource" was
+        self.expected_404: set[str] = set()
+        page.on("console", self._console)
+        page.on("response", lambda r: r.status >= 400 and self.http.append(f"{r.status} {r.url}"))
         page.on("pageerror", lambda e: self.errors.append(f"pageerror: {e}"))
+
+    def _console(self, m) -> None:
+        if m.type == "error" and not (self.allow_401 and "status of 401" in m.text):
+            self.errors.append(f"console: {m.text}")
 
     def shot(self, name: str) -> None:
         if self.shots:
@@ -84,13 +94,16 @@ def main() -> int:
         page.set_default_timeout(60_000)
         run = Run(page, args.shots)
 
-        # 1. first visit -> welcome -> pick a name
+        # 1. first visit -> welcome -> sign up (M10: accounts)
         page.goto(args.base)
         page.wait_for_url(re.compile(r"/welcome"))
         expect(page.get_by_role("heading", level=1)).to_contain_text("study buddy")
-        run.shot("01_welcome")
+        username, password = name.lower().replace(" ", "-"), "correct horse battery"
         page.get_by_label("What should I call you?").fill(name)
-        page.get_by_role("button", name="Let's go").click()
+        page.get_by_label("Username").fill(username)
+        page.get_by_label("Password").fill(password)
+        run.shot("01_welcome")
+        page.get_by_role("button", name="Create my account").click()
         page.wait_for_url(re.compile(r"/$"))
         expect(page.get_by_text("First, feed me your notes")).to_be_visible()
         run.shot("02_today_new_user")
@@ -134,6 +147,7 @@ def main() -> int:
             next_btn = page.get_by_role("button", name=re.compile("^(Next|See results)$"))
             q_text = page.get_by_text(re.compile(r"^Question \d+ of \d+$"))
             expect(q_text).to_be_visible()
+            expect(page.get_by_text(re.compile("Why this one:"))).to_be_visible()  # M10: the queue explains itself
             if page.get_by_placeholder("Type your answer…").count():
                 page.get_by_placeholder("Type your answer…").fill("the output follows the input")
                 page.get_by_role("button", name="Check").click()
@@ -141,6 +155,7 @@ def main() -> int:
                 page.locator("ul button").first.click()
             expect(next_btn).to_be_visible()
             expect(page.get_by_text("Recall now")).to_be_visible()
+            expect(page.get_by_text(re.compile("I'll bring this back|I won't ask this again"))).to_be_visible()
             reactions.append(page.locator("[aria-live=polite] .text-lg").first.inner_text())
             answered += 1
             if answered == 1:
@@ -151,6 +166,8 @@ def main() -> int:
                 break
         expect(page.get_by_text(re.compile(r"\d+ / 5 right"))).to_be_visible()
         run.shot("05_quiz_summary")
+        page.goto(f"{args.base}/progress")
+        expect(page.get_by_role("link", name="1-day streak")).to_be_visible()  # M10: the streak in the header
         run.step(f"quiz round: {answered} answers logged, summary shown; buddy said: {reactions[:2]}")
 
         # 4. chat: 中文 question on English slides, then English -> cited answers
@@ -185,6 +202,8 @@ def main() -> int:
         page.goto(f"{args.base}/progress")
         expect(page.get_by_text("Mastery by topic")).to_be_visible()
         expect(page.get_by_role("meter").first).to_be_visible()
+        page.get_by_text("How I know this").click()
+        expect(page.get_by_text(re.compile("Bayesian Knowledge Tracing updates it"))).to_be_visible()
         run.shot("07_progress")
         run.step(f"progress shows {page.get_by_role('meter').count()} mastery meters")
 
@@ -240,10 +259,64 @@ def main() -> int:
         run.shot("09_today_dark")
         run.step("dark mode persists across reloads")
 
+        # 9. M10 polish: a 404 in the buddy's voice; sign out and back in (the data is still there)
+        run.expected_404.add(f"{args.base}/no-such-page")
+        page.goto(f"{args.base}/no-such-page")
+        expect(page.get_by_text("This page skipped class")).to_be_visible()
+        page.goto(f"{args.base}/me")
+        page.get_by_role("button", name="Sign out").click()
+        page.wait_for_url(re.compile(r"/welcome"))
+        page.get_by_role("tab", name="Log in").click()
+        page.get_by_label("Username").fill(username)
+        page.get_by_label("Password").fill(password)
+        page.get_by_role("button", name="Log in").last.click()
+        page.wait_for_url(re.compile(r"/$"))
+        expect(page.get_by_text("First, feed me your notes")).to_have_count(0)  # the PDFs are still there
+        run.step("404 page; sign out + log in again keeps the data")
+
+        # 10. an expired token -> back to the login screen with a note (the API's 401 is expected here)
+        run.allow_401 = True
+        page.evaluate("""() => { const s = JSON.parse(localStorage.getItem('sb.session'));
+                                 s.token = 'expired-token'; localStorage.setItem('sb.session', JSON.stringify(s)); }""")
+        page.goto(f"{args.base}/progress")
+        page.wait_for_url(re.compile(r"/welcome"))
+        expect(page.get_by_text("Your session ended")).to_be_visible()
+        run.shot("12_session_expired")
+        page.get_by_role("tab", name="Log in").click()
+        page.get_by_label("Username").fill(username)
+        page.get_by_label("Password").fill("wrong password!")
+        page.get_by_role("button", name="Log in").last.click()
+        expect(page.get_by_text("Wrong username or password")).to_be_visible()
+        page.get_by_label("Password").fill(password)
+        page.get_by_role("button", name="Log in").last.click()
+        page.wait_for_url(re.compile(r"/$"))
+        run.step("expired session -> login screen says so; wrong password is caught")
+
+        # 11. delete the account: everything goes, the login no longer works
+        page.goto(f"{args.base}/me")
+        page.get_by_role("button", name="Delete my account").click()
+        page.get_by_role("button", name="Yes, delete everything").click()
+        page.wait_for_url(re.compile(r"/welcome"))
+        page.get_by_role("tab", name="Log in").click()
+        page.get_by_label("Username").fill(username)
+        page.get_by_label("Password").fill(password)
+        page.get_by_role("button", name="Log in").last.click()
+        expect(page.get_by_text("Wrong username or password")).to_be_visible()
+        run.allow_401 = False
+        run.step("account deleted: the login is gone")
+
         browser.close()
 
-    ignored = [e for e in run.errors if "favicon" in e]
-    errors = [e for e in run.errors if e not in ignored]
+    # the browser logs "Failed to load resource: 404" for the 404 page itself: allowed once per such page
+    unexpected_404 = [h for h in run.http if h.startswith("404 ") and h[4:] not in run.expected_404]
+    errors, allowed_404 = [], len(run.expected_404)
+    for e in run.errors:
+        if "status of 404" in e and allowed_404 and not unexpected_404:
+            allowed_404 -= 1
+            continue
+        errors.append(e)
+    if errors:
+        print("failed requests:", *run.http, sep="\n  ")
     print(f"\n{len(run.steps)} steps passed in {time.perf_counter() - t0:.0f} s; browser errors: {len(errors)}")
     for e in errors:
         print("  ✗", e)

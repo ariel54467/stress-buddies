@@ -16,6 +16,10 @@ export function errorText(err: unknown, t: Dict): string {
         return err.detail && !/not allowed|forbidden/i.test(err.detail) ? err.detail : t.errors.forbidden;
       case 404:
         return t.errors.notFound;
+      case 409:
+        return t.errors.taken;
+      case 429:
+        return t.errors.tooMany;
       case 413:
         return t.errors.tooBig;
       case 415:

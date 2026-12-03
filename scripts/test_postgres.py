@@ -3,8 +3,8 @@
     uv run --with pgserver python scripts/test_postgres.py
 
 pgserver (pip) ships a self-contained Postgres 16 with the pgvector extension. This script starts a
-throw-away server, runs tests/test_api.py, tests/test_api_mood.py and tests/test_api_notes.py (Phase 2:
-the vector search runs inside Postgres with pgvector's <=> operator) against it, and checks that
+throw-away server, runs the API tests (test_api, _mood, _notes, _buddy, _auth) against it (Phase 2:
+the vector search runs inside Postgres with pgvector's <=> operator), and checks that
 api/sql/schema.sql builds the same tables (same columns and types) on a fresh DB.
 """
 
@@ -27,7 +27,8 @@ def main() -> int:
     url = srv.get_uri().replace("postgresql://", "postgresql+psycopg://", 1)
     print("throw-away postgres:", url)
     result = subprocess.run([sys.executable, "-m", "pytest", "-o", "addopts=", "-q", "tests/test_api.py",
-                             "tests/test_api_mood.py", "tests/test_api_notes.py"],
+                             "tests/test_api_mood.py", "tests/test_api_notes.py", "tests/test_api_buddy.py",
+                             "tests/test_api_auth.py"],
                             cwd=ROOT, env={**os.environ, "TEST_DATABASE_URL": url})
 
     with sa.create_engine(url, isolation_level="AUTOCOMMIT").connect() as c:

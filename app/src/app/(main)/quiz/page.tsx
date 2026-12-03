@@ -5,8 +5,8 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import { ErrorNote } from "@/components/ErrorNote";
 import { Button, ButtonLink, Card, CardSkeleton, Chip, EmptyState, PageTitle, cx } from "@/components/ui";
 import { api } from "@/lib/api";
-import { pct } from "@/lib/format";
-import { useBuddyLang, useT } from "@/lib/i18n";
+import { dayLabel, pct } from "@/lib/format";
+import { useBuddyLang, useLang, useT, type Dict } from "@/lib/i18n";
 import { useUser } from "@/lib/session";
 import type { QuizAnswerOut, QuizItem } from "@/lib/types";
 import { useApi } from "@/lib/useApi";
@@ -122,6 +122,25 @@ function Quiz() {
 
 type Done = { item: QuizItem; out: QuizAnswerOut };
 
+/** "Why this question": the queue's reason with the model's own numbers (M10: explain the ML in the UI). */
+function whyText(item: QuizItem, t: Dict) {
+  switch (item.reason_kind) {
+    case "review":
+      return t.quiz.why.review(pct(item.p_recall === null ? null : 1 - item.p_recall));
+    case "weak":
+      return t.quiz.why.weak(pct(item.mastery));
+    case "new":
+      return t.quiz.why.new(item.page);
+    case "fresh":
+      return t.quiz.why.fresh;
+    default:
+      return t.quiz.why.practice(pct(item.mastery));
+  }
+}
+
+const FAR_DAYS = 60;
+const daysAhead = (iso: string) => (Date.parse(iso) - Date.now()) / 86_400_000;
+
 const now = () => performance.now();
 /** seconds since `start`, one decimal: the response time the forgetting model uses */
 const secondsSince = (start: number) => Math.round((now() - start) / 100) / 10;
@@ -129,6 +148,7 @@ const secondsSince = (start: number) => Math.round((now() - start) / 100) / 10;
 function Session({ uid, items, onAgain }: { uid: string; items: QuizItem[]; onAgain: () => void }) {
   const t = useT();
   const lang = useBuddyLang(); // the setting, or (auto) how you write
+  const { ui } = useLang();
   const [index, setIndex] = useState(0);
   const [done, setDone] = useState<Done[]>([]);
   const [current, setCurrent] = useState<{ out: QuizAnswerOut; choice?: number } | null>(null);
@@ -197,7 +217,7 @@ function Session({ uid, items, onAgain }: { uid: string; items: QuizItem[]; onAg
           <Chip className="bg-brand-soft text-brand">{item.concept_name}</Chip>
         </div>
         <p className="mb-3 text-xs text-ink-2">
-          {t.quiz.whyThis}: {t.quiz.reason(item.reason)}
+          <span className="font-semibold">ℹ️ {t.quiz.whyThis}:</span> {whyText(item, t)}
         </p>
         <h2 className="whitespace-pre-line text-lg font-medium leading-snug">{item.question}</h2>
 
@@ -273,6 +293,11 @@ function Session({ uid, items, onAgain }: { uid: string; items: QuizItem[]; onAg
           {out.explanation && <p className="mt-2 text-sm text-ink-2">{out.explanation}</p>}
           <p className="mt-3 text-xs text-ink-2">
             📄 {t.quiz.source}: {out.citation.document_title} · {t.common.page(out.citation.page)}
+          </p>
+          <p className="mt-2 text-xs text-ink-2">
+            {daysAhead(out.logged.next_review_at) > FAR_DAYS
+              ? t.quiz.nextReviewFar
+              : t.quiz.nextReview(dayLabel(out.logged.next_review_at, new Date(), ui))}
           </p>
           <div className="mt-3 grid grid-cols-2 gap-2 text-center">
             <div className="rounded-xl bg-muted p-2">

@@ -1,8 +1,9 @@
 // Typed client for the Stress Buddies FastAPI (proxied at /api by next.config.ts).
 
 import type { LangChoice } from "./i18n";
-import { readSession } from "./session";
+import { readSession, saveSession } from "./session";
 import type {
+  AuthOut,
   BuddyHome,
   BuddyLang,
   ChatOut,
@@ -25,6 +26,7 @@ import type {
 } from "./types";
 
 export const API_BASE = "/api";
+export const EXPIRED_KEY = "sb.expired"; // set when the server ended the session (shown on the login screen)
 
 export class ApiError extends Error {
   constructor(
@@ -83,6 +85,15 @@ async function request<T>(
   } catch {
     data = null;
   }
+  if (res.status === 401 && token) {
+    // the token expired or was revoked: sign out here; the app shell sends the user to the login screen
+    try {
+      sessionStorage.setItem(EXPIRED_KEY, "1");
+    } catch {
+      /* private mode */
+    }
+    saveSession(null);
+  }
   // the dev proxy answers 500 with an HTML/empty body when the API is down
   if (!res.ok) throw new ApiError(res.status === 500 && data === null ? 0 : res.status, detailOf(data) || res.statusText);
   return data as T;
@@ -93,6 +104,13 @@ const post = <T>(path: string, json: unknown) => request<T>("POST", path, { json
 
 export const api = {
   health: () => get<Health>("/health"),
+
+  // accounts (M10)
+  signup: (body: { username: string; password: string; name: string; invite_code?: string }) =>
+    post<AuthOut>("/auth/signup", body),
+  login: (username: string, password: string) => post<AuthOut>("/auth/login", { username, password }),
+  logout: () => request<null>("POST", "/auth/logout"),
+  deleteAccount: () => request<{ user_id: string; deleted: Record<string, number> }>("DELETE", "/auth/account"),
 
   // study brain
   nextReviews: (user_id: string, horizon_days = 7, limit = 50) =>

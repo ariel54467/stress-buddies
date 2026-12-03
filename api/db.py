@@ -13,6 +13,9 @@ doc_chunks      searchable pieces of a PDF (a page or part of a page) + their em
 doc_concepts    the concepts a PDF teaches; concept_id is what answer_events.concept_id uses
 quiz_questions  generated questions, each tagged with a concept_id and the page it comes from
 quiz_attempts   which question an answer event came from (so a quiz doesn't repeat itself)
+users           accounts (Phase 3, M10): username = the user_id every other table uses, display name,
+                scrypt password hash
+auth_tokens     sign-in tokens, one per device; only their SHA-256 is stored
 
 PostgreSQL in production (DATABASE_URL=postgresql+psycopg://...), SQLite for local dev and tests.
 api/sql/schema.sql has the same tables as plain Postgres DDL.
@@ -232,6 +235,26 @@ class QuizAttempt(Base):
 
     __table_args__ = (Index("ix_quiz_attempts_user_time", "user_id", "timestamp"),
                       Index("ix_quiz_attempts_question", "question_id"))
+
+
+class User(Base):
+    __tablename__ = "users"
+
+    user_id: Mapped[str] = mapped_column(String(64), primary_key=True)  # the username, lower case
+    name: Mapped[str] = mapped_column(String(64), nullable=False)  # what the buddy calls you
+    password_hash: Mapped[str] = mapped_column(String(256), nullable=False)  # scrypt$n$r$p$salt$hash
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), nullable=False)
+
+
+class AuthToken(Base):
+    __tablename__ = "auth_tokens"
+
+    token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)  # sha256 hex of the bearer token
+    user_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), nullable=False)
+    expires_at: Mapped[datetime] = mapped_column(UTCDateTime(), nullable=False)
+
+    __table_args__ = (Index("ix_auth_tokens_user", "user_id"),)
 
 
 def make_engine(url: str) -> Engine:

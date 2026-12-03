@@ -124,6 +124,16 @@ export default function ProgressPage() {
         )}
       </Card>
       <p className="px-1 text-xs text-ink-2">{t.progress.howScore}</p>
+      <Card>
+        <details>
+          <summary className="cursor-pointer font-semibold">{t.progress.howTitle}</summary>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-ink-2">
+            {t.progress.how.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        </details>
+      </Card>
     </div>
   );
 }

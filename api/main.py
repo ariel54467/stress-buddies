@@ -26,6 +26,10 @@ Chat with your notes + quizzes (Phase 2)
     GET    /concepts                the concepts in the user's PDFs, with readable names (for the UI)
     GET    /quiz/next               next questions: fading concepts first (forgetting model), then weak/new
     POST   /quiz/answer             grade an answer and log it through POST /log_answer
+Accounts (Phase 3, M10) - every request naming a user_id must carry that user's token (AUTH_REQUIRED=true)
+    POST   /auth/signup   username + password (+ invite code) -> token
+    POST   /auth/login    -> token;  POST /auth/logout;  GET /auth/me
+    DELETE /auth/account  delete the account and everything stored about the user
 The buddy (Phase 3, M9)
     POST /buddy/home      greeting, check-in -> session length, the coach's plan, nudges and wins, in the
                           user's language (the persona: src/stressbuddies/persona/)
@@ -38,10 +42,11 @@ from collections import Counter
 from datetime import datetime, timedelta
 
 import pandas as pd
-from fastapi import FastAPI, File, Form, HTTPException, Query, Response, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, Request, Response, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 
+from api.auth import Accounts, AuthError, bearer, make_guard
 from api.buddy_service import BuddyService
 from api.db import Database, Document
 from api.mood_service import MoodBrain
@@ -49,6 +54,7 @@ from api.notes_service import NotesService, NotFound
 from api.schemas import (
     AnswerIn,
     AnswerOut,
+    AuthOut,
     BuddyHomeIn,
     BuddyHomeOut,
     ChatIn,
@@ -59,12 +65,15 @@ from api.schemas import (
     CoachOut,
     ConceptCatalogOut,
     ConceptOut,
+    DeleteAccountOut,
     DeleteDocumentOut,
     DeleteMoodOut,
     DocumentListOut,
     DocumentOut,
+    LoginIn,
     MasteryItem,
     MasteryOut,
+    MeOut,
     MoodOut,
     NextReviewsOut,
     ProgressOut,
@@ -78,6 +87,7 @@ from api.schemas import (
     ReviewItem,
     SettingsIn,
     SettingsOut,
+    SignupIn,
     TextIn,
     TextOut,
     WeakSpot,
@@ -97,9 +107,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     brain = StudyBrain(Database(settings.database_url), settings.models_dir, settings.recall_threshold)
     mood = MoodBrain(brain.db, settings.models_dir, brain, text_device=settings.mood_text_device,
                      text_model_kind=settings.mood_text_model)
+    accounts = Accounts(brain.db, settings.signup_code, settings.token_days)
     app = FastAPI(title="Stress Buddies ML API", version=__version__,
                   description="Study brain (forgetting model + knowledge tracing), mood brain, progress "
-                              "tracking and a coach for the Stress Buddies study buddy.")
+                              "tracking and a coach for the Stress Buddies study buddy.",
+                  dependencies=[Depends(make_guard(accounts, settings.auth_required))])
     app.add_middleware(CORSMiddleware, allow_origins=list(settings.cors_origins),
                        allow_methods=["*"], allow_headers=["*"])
     notes = NotesService(brain.db, settings.models_dir, brain, settings)
@@ -113,7 +125,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return {"status": "ok", "version": __version__, "database": brain.db.dialect,
                 "recall_threshold": brain.threshold,
                 "models": {**brain.model_names, "mood_text": mood.text_model_name,
-                           "notes_search": f"{notes.embedder_key} ({notes.search_mode})", "llm": notes.llm_name}}
+                           "notes_search": f"{notes.embedder_key} ({notes.search_mode})", "llm": notes.llm_name},
+                "auth": {"required": settings.auth_required, "invite_code": bool(settings.signup_code)}}
 
     def record_answer(answer: AnswerIn) -> AnswerOut:
         ev = brain.log_answer(answer.user_id, answer.concept_id, answer.correct, answer.response_time,
@@ -332,6 +345,39 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                              correct_answer=q.answer, answer_index=q.answer_index, explanation=q.explanation,
                              citation={"document_id": doc.id, "document_title": doc.title, "page": q.page},
                              logged=logged, buddy=reaction)
+
+    # ---------------------------------------------------------------- Phase 3 (M10): accounts
+    def signed_in(request: Request):
+        user = getattr(request.state, "user", None)
+        if user is None:
+            raise AuthError(401, "sign in first")
+        return user
+
+    @app.post("/auth/signup", response_model=AuthOut, status_code=201)
+    def signup(body: SignupIn) -> AuthOut:
+        user, token, expires = accounts.signup(body.username, body.password, body.name, body.invite_code)
+        return AuthOut(token=token, user_id=user.user_id, name=user.name, expires_at=expires)
+
+    @app.post("/auth/login", response_model=AuthOut)
+    def login(body: LoginIn) -> AuthOut:
+        user, token, expires = accounts.login(body.username, body.password)
+        return AuthOut(token=token, user_id=user.user_id, name=user.name, expires_at=expires)
+
+    @app.post("/auth/logout", status_code=204)
+    def logout(request: Request) -> Response:
+        signed_in(request)
+        accounts.logout(bearer(request))
+        return Response(status_code=204)
+
+    @app.get("/auth/me", response_model=MeOut)
+    def me(request: Request) -> MeOut:
+        user = signed_in(request)
+        return MeOut(user_id=user.user_id, name=user.name, created_at=user.created_at)
+
+    @app.delete("/auth/account", response_model=DeleteAccountOut)
+    def delete_account(request: Request) -> DeleteAccountOut:
+        user = signed_in(request)
+        return DeleteAccountOut(user_id=user.user_id, deleted=accounts.delete_account(user.user_id, notes))
 
     # ---------------------------------------------------------------- Phase 3 (M9): the buddy
     @app.post("/buddy/home", response_model=BuddyHomeOut)
