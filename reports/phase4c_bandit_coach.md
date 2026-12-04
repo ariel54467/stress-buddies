@@ -12,7 +12,7 @@ tests the learning pipeline on simulated students.
 
 Code: `src/stressbuddies/bandit.py`, `src/stressbuddies/coach_sim.py`, `scripts/coach_bandit.py`, the
 `coach_log` table + `MoodBrain.apply_policy` (`api/mood_service.py`) · Tests: `tests/test_bandit.py` (10),
-`tests/test_api_bandit.py` (4) + checks added to the account, export and launcher tests · Results:
+`tests/test_api_bandit.py` (6) + checks added to the account, export and launcher tests · Results:
 `results/bandit_simulated*` · Figure: `figures/p4c_bandit_learning.png`
 
 ```bash
@@ -170,6 +170,22 @@ reward per tip (~2% of the rules' reward). **This floor was added after seeing t
 false-alarm row above is not an independent test of it. The gate still served all but one of the
 genuinely better policies from the first run (6 of 7; the one dropped had a true gain of +0.0015).
 
+## Bugs found by re-checking after the commit, and fixed (`fix/p4c-past-exam`)
+
+- **A past exam kept the coach in exam mode.** This bug dates from Phase 1b. Once the saved exam date
+  had passed, the days to the exam went negative. Every rule reads that as "exam soon", so 11 days after
+  the exam the buddy still said *"Exam mode 🔥 A 45-minute mixed mock exam… exam today"*. The screen
+  clamps negative days to "today". With 4c, the bandit's log also recorded "exam within 3 days".
+  - Why it matters: in a beta run before an exam, every student would have hit this right after the
+    exam.
+  - Fix: a past exam date counts as no exam. The nudges already worked this way. The exam day itself
+    still counts.
+- **`COACH_EXPLORE=` (empty) in `.env` crashed the API at start-up**, while the launcher had accepted
+  it as 0. Now both read it as 0.
+- Known, not fixed: two requests in the same instant (e.g. a double-loaded page) can each log a tip,
+  because neither sees the other's row. Both rows keep correct odds, but one tip was never seen. In
+  production the Today screen loads once, so this should be rare.
+
 ## What works (evidence)
 
 - `tests/test_bandit.py` (10 tests):
@@ -185,16 +201,17 @@ genuinely better policies from the first run (6 of 7; the one dropped had a true
   - the simulation is reproducible, logs like the app and replays the real rules;
   - the script refuses `--simulate --serve`, refuses a too-small real export, and serves when the gate
     allows.
-- `tests/test_api_bandit.py` (4 tests, also on PostgreSQL 16):
+- `tests/test_api_bandit.py` (6 tests, also on PostgreSQL 16):
   - one log row per situation per 2 hours; a new row when the rule changes or later;
   - with exploration, the method changes but the session length stays, the message and reason say so,
     the logged propensity is 0.2, and `/buddy/home` says the same in 中文;
   - distress support and "sleep now" are never explored or logged;
   - the privacy rules: no row for a one-off check-in from a student who didn't opt in; no mood for
-    students who didn't opt in; `DELETE /mood` removes the rows.
+    students who didn't opt in; `DELETE /mood` removes the rows;
+  - a past exam date is no exam (and the exam day still is); an empty `COACH_EXPLORE` means off.
 - Delete my account removes the log; the export writes a pseudonymised `coach_log.csv`. The launcher
   warns when `COACH_EXPLORE` is 0 and refuses a value that isn't a share.
-- **256 tests pass** (242 before). The 58 API tests pass on PostgreSQL 16, and `schema.sql` matches the
+- **258 tests pass** (242 before). The 60 API tests pass on PostgreSQL 16, and `schema.sql` matches the
   new table.
 
 ## What does not work yet (and why)
