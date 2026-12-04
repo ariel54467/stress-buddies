@@ -172,6 +172,7 @@ class DeleteMoodOut(BaseModel):
     user_id: str
     checkins_deleted: int
     signals_deleted: int
+    coach_log_deleted: int = Field(default=0, description="the coach's logged suggestions (they hold the mood)")
     mood_tracking: bool
 
 
@@ -193,7 +194,8 @@ class CoachOut(BaseModel):
     user_id: str
     at: datetime
     recommendation: dict[str, Any] = Field(description="rule, kind (study/break/support), method, minutes, "
-                                                       "break_type, focus, message, reasons")
+                                                       "break_type, focus, message, reasons; policy (rules / "
+                                                       "explore / bandit), rule_method, log_id (Phase 4c)")
     inputs: dict[str, Any]
 
 

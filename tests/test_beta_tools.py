@@ -23,6 +23,7 @@ def test_admin_export_is_pseudonymised_and_reset_password_works(tmp_path, capsys
         for ok in (True, False, True):
             c.post("/log_answer", headers=auth, json={"user_id": uid, "concept_id": "ee:op-amps", "correct": ok})
         c.post("/feedback", headers=auth, json={"user_id": uid, "helpful": 5, "comment": "nice"})
+        rec = c.post("/coach", headers=auth, json={"user_id": uid}).json()["recommendation"]
 
         beta_admin.main(["--database-url", url, "users"])
         assert uid in capsys.readouterr().out
@@ -33,6 +34,10 @@ def test_admin_export_is_pseudonymised_and_reset_password_works(tmp_path, capsys
         assert [r["correct"] for r in rows] == ["1", "0", "1"] and rows[0]["concept_id"] == "ee:op-amps"
         fb = list(csv.DictReader(open(tmp_path / "out" / "feedback.csv", encoding="utf-8")))
         assert fb[0]["helpful"] == "5" and fb[0]["comment"] == "nice"
+        # the coach's suggestion, ready for scripts/coach_bandit.py --beta (no mood: tracking is off)
+        log = list(csv.DictReader(open(tmp_path / "out" / "coach_log.csv", encoding="utf-8")))
+        assert len(log) == 1 and log[0]["user_id"] == beta_admin.pseudonym(uid, "s")
+        assert log[0]["method"] == rec["method"] and log[0]["propensity"] == "1.0" and log[0]["mood"] == ""
 
         beta_admin.main(["--database-url", url, "reset-password", uid, "--password", "temporary pass"])
         assert c.get("/auth/me", headers=auth).status_code == 401  # signed out everywhere
@@ -49,6 +54,12 @@ def test_launcher_refuses_an_unsafe_beta():
     assert not [p for p in problems if "SIGNUP_CODE" in p]
     assert any("ANTHROPIC_API_KEY" in w for w in warnings)
     assert not [p for p in beta_server.checks({}, open_signup=True, tunnel=False)[0] if "SIGNUP_CODE" in p]
+    # Phase 4c: no exploration = the beta can't teach the coach anything (a warning); nonsense = a problem
+    assert any("COACH_EXPLORE is 0" in w for w in warnings)
+    problems, warnings = beta_server.checks({"SIGNUP_CODE": "x", "COACH_EXPLORE": "0.2"}, False, False)
+    assert not [m for m in problems + warnings if "COACH_EXPLORE" in m]
+    for bad in ("20%", "1.5"):
+        assert any("COACH_EXPLORE" in p for p in beta_server.checks({"COACH_EXPLORE": bad}, False, False)[0])
 
 
 def test_env_file_parser(tmp_path):

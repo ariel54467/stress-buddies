@@ -31,6 +31,7 @@ from sqlalchemy import delete, select
 from api.db import (
     AnswerEvent,
     AuthToken,
+    CoachLog,
     Database,
     Document,
     Feedback,
@@ -172,7 +173,8 @@ class Accounts:
         counts["documents"] = len(docs)
         with self.db.Session.begin() as s:
             for name, model in (("answers", AnswerEvent), ("mood_checkins", MoodCheckin),
-                                ("mood_signals", MoodSignal), ("settings", UserSettings), ("feedback", Feedback),
+                                ("mood_signals", MoodSignal), ("coach_log", CoachLog), ("settings", UserSettings),
+                                ("feedback", Feedback),
                                 ("tokens", AuthToken), ("account", User)):
                 counts[name] = s.execute(delete(model).where(model.user_id == user_id)).rowcount
             counts["documents_left"] = len(s.scalars(select(Document.id).where(Document.user_id == user_id)).all())

@@ -149,7 +149,7 @@ const en = {
     logIn: "Log in",
     expired: "Your session ended. Log in again and we're back in business.",
     consent:
-      "I'm OK with my answers (topic, right/wrong, time) being used to improve this class project's models. I can delete everything anytime (Me → Delete my account).",
+      "I'm OK with my answers (topic, right/wrong, time) and the study tips I get being used to improve this class project's models. Sometimes the buddy tries a different study method to learn what works. I can delete everything anytime (Me → Delete my account).",
   },
   welcome: {
     hi: "Hey, I'm your study buddy 👋",
@@ -399,7 +399,7 @@ const zh: typeof en = {
     createAccount: "建立帳號",
     logIn: "登入",
     expired: "登入過期了，重新登入就好。",
-    consent: "我同意我的作答紀錄（主題、對錯、時間）用來改進這個課堂專案的模型。我隨時可以刪除所有資料（我 → 刪除我的帳號）。",
+    consent: "我同意我的作答紀錄（主題、對錯、時間）和收到的讀書建議用來改進這個課堂專案的模型。讀書夥伴有時會換個讀書方法試試，看哪種最有效。我隨時可以刪除所有資料（我 → 刪除我的帳號）。",
   },
   welcome: {
     hi: "嗨，我是你的讀書夥伴 👋",

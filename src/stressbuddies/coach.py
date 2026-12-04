@@ -1,8 +1,9 @@
 """Coach / recommender (Phase 1b, M5d): mood + progress + forgetting + days until the exam ->
 ONE suggestion: a study method with a session length, or a break.
 
-Rule-based first (Phase 4 replaces the rules with a contextual bandit). Rules are checked top to
-bottom and the first match wins; every answer says which rule fired and why, so the UI can explain it.
+Rules are checked top to bottom and the first match wins; every answer says which rule fired and why, so the
+UI can explain it. Phase 4c (stressbuddies/bandit.py) may then swap the study METHOD of rules 2-11 (exploration
+or a learned policy, see switch_method); the situation-based parts (length, focus, break) stay the rule's.
 
     0  serious distress in chat          -> no study tips: support message + contacts
     1  past midnight and tired           -> break: sleep
@@ -83,6 +84,24 @@ def _weakest(x: CoachInput, n: int = 1) -> list[str]:
 
 def _names(concepts: list[str]) -> str:
     return ", ".join(concepts[:3]) + (" ..." if len(concepts) > 3 else "") if concepts else "your weakest topics"
+
+
+SHORT = {"flashcards": "flashcards", "pomodoro": "Pomodoro focus", "mock_exam": "mixed mock exam questions",
+         "worked_examples": "worked examples", "feynman": "Feynman explain-back"}
+
+
+def switch_method(rec: dict, method: str, policy: str) -> dict:
+    """The recommendation with another study method (Phase 4c: exploration or the learned bandit policy).
+    Same session length, focus and break: those come from the student's situation, not from the method."""
+    if method == rec.get("method") or method not in METHODS:
+        return rec
+    why = ("trying a different method, to learn what works for you" if policy == "explore"
+           else "what worked best in this situation")
+    lead = "Let's try something different today: " if policy == "explore" else ""
+    minutes, focus = rec.get("minutes") or 25, _names(rec.get("focus") or [])
+    return {**rec, "method": method, "method_name": METHODS[method],
+            "message": f"{lead}{minutes} minutes of {SHORT[method]} on {focus}.",
+            "reasons": [*rec.get("reasons", []), why]}
 
 
 def recommend(x: CoachInput) -> Recommendation:

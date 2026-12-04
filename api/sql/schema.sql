@@ -151,3 +151,18 @@ CREATE TABLE IF NOT EXISTS feedback (
     lang           VARCHAR(8)
 );
 CREATE INDEX IF NOT EXISTS ix_feedback_user ON feedback (user_id, "timestamp");
+
+-- the coach's study suggestions (Phase 4c), for the bandit: what it saw, what the rule picked, what was shown
+-- and with what probability. mood is null unless the user opted in; DELETE /mood deletes the rows
+CREATE TABLE IF NOT EXISTS coach_log (
+    id             BIGSERIAL       PRIMARY KEY,
+    user_id        VARCHAR(64)     NOT NULL,
+    "timestamp"    TIMESTAMPTZ     NOT NULL,
+    rule           SMALLINT        NOT NULL,                 -- coach.py rule 2-11
+    rule_method    VARCHAR(32)     NOT NULL,
+    method         VARCHAR(32)     NOT NULL,                 -- shown to the user
+    propensity     DOUBLE PRECISION NOT NULL,                -- P(method) under the policy in use
+    policy         VARCHAR(16)     NOT NULL,                 -- rules / bandit / explore
+    context        JSON            NOT NULL                  -- mood, days_until_exam, trend, fading_concepts, local_hour
+);
+CREATE INDEX IF NOT EXISTS ix_coach_log_user_time ON coach_log (user_id, "timestamp");

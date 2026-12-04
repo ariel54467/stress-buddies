@@ -113,6 +113,10 @@ export type Recommendation = {
   message: string;
   reasons: string[];
   support?: Support;
+  /** Phase 4c: "rules", or the method was swapped by "explore" / the learned "bandit" */
+  policy?: "rules" | "explore" | "bandit";
+  rule_method?: string | null;
+  log_id?: number | null;
 };
 
 export type CoachOut = {

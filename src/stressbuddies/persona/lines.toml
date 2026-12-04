@@ -219,6 +219,43 @@ en = "One 25-minute Pomodoro: due reviews first, then {focus}."
 zh = "一個 25 分鐘番茄鐘：先複習到期的，再讀 {focus}。"
 mixed = "一個 25 分鐘 Pomodoro：先 review 到期的，再讀 {focus}。"
 
+# Phase 4c: the method was changed by exploration ("try") or by the learned policy ("learned").
+# {method} = method_short.*, {minutes} = the rule's session length
+[coach.try]
+en = "Let's try something different today 🧪 {minutes} minutes of {method} on {focus}. I'm learning what works for you."
+zh = "今天換個方法試試看 🧪 {focus} 用{method}讀 {minutes} 分鐘，我想知道哪種方法最適合你。"
+mixed = "今天換個 method 試試 🧪 {focus} 用 {method} 讀 {minutes} 分鐘，我在學什麼最適合你。"
+
+[coach.learned]
+en = "{minutes} minutes of {method} on {focus}. In your situation, that's what has worked best so far 📈"
+zh = "{focus} 用{method}讀 {minutes} 分鐘。在你現在的狀況，這是目前最有效的方法 📈"
+mixed = "{focus} 用 {method} 讀 {minutes} 分鐘。在你現在的狀況，這是目前最有效的 method 📈"
+
+[method_short.flashcards]
+en = "flashcards"
+zh = "閃卡"
+mixed = "flashcards"
+
+[method_short.pomodoro]
+en = "Pomodoro focus"
+zh = "番茄鐘"
+mixed = "Pomodoro"
+
+[method_short.mock_exam]
+en = "mixed mock exam questions"
+zh = "混合模擬題"
+mixed = "mixed mock exam"
+
+[method_short.worked_examples]
+en = "worked examples"
+zh = "例題"
+mixed = "worked examples"
+
+[method_short.feynman]
+en = "Feynman explain-back"
+zh = "費曼學習法"
+mixed = "Feynman explain-back"
+
 [coach.weakest]
 en = "your weakest topics"
 zh = "你最弱的主題"
@@ -266,6 +303,16 @@ mixed = "這題我沒辦法回答，要不要問筆記裡的東西？"
 en = "it's {hour}:00"
 zh = "現在 {hour} 點"
 mixed = "現在 {hour} 點"
+
+[reason.explore]
+en = "trying a different method, to learn what works for you"
+zh = "試試不同的方法，看哪種最適合你"
+mixed = "試試不同 method，看哪種最適合你"
+
+[reason.learned]
+en = "what worked best in this situation"
+zh = "這種狀況下最有效的方法"
+mixed = "這種狀況下最有效的 method"
 
 [reason.mood]
 en = "mood: {mood}"

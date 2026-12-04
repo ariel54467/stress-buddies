@@ -20,6 +20,7 @@ Create `.env` in the repo root (never commit it; it's in `.gitignore`):
 ```bash
 SIGNUP_CODE=pick-something-only-your-class-knows
 ANTHROPIC_API_KEY=sk-ant-...              # optional, see above
+COACH_EXPLORE=0.2                         # 1 in 5 study tips tries another method (Phase 4c, see section 6)
 # DATABASE_URL=postgresql+psycopg://...   # optional; the default SQLite file is fine for 15 people
 ```
 
@@ -50,9 +51,10 @@ uv run python scripts/beta_server.py --tunnel    # anyone, anywhere: a public ht
 > 3. Upload the lecture PDFs, then do a few short quizzes, 5-10 minutes a day if you can.
 > 4. Me → "How's your buddy?" tells me what to fix. Brutal honesty welcome.
 >
-> What's stored: your answers (topic, right/wrong, time) to improve the models for my project, and your
-> PDFs' text so you can chat with them. Chats aren't stored. Mood tracking is off unless you turn it on.
-> Me → Delete my account removes everything, anytime.
+> What's stored: your answers (topic, right/wrong, time) and the study tips you got, to improve the models
+> for my project, and your PDFs' text so you can chat with them. Chats aren't stored. Mood tracking is off
+> unless you turn it on. Sometimes the buddy suggests a different study method than usual, to learn which
+> one works. Me → Delete my account removes everything, anytime.
 
 ## 5. During the beta
 
@@ -71,6 +73,18 @@ uv run python scripts/retrain_own_data.py --events data/beta/answer_events.csv
 
 It compares the Duolingo-trained forgetting model with one trained on the beta's own answers, on the same
 held-out time window (log-loss, AUC). That comparison is the plan's headline Phase 4 result (Phase 4b).
+
+The coach (Phase 4c):
+
+```bash
+uv run python scripts/coach_bandit.py --beta data/beta
+```
+
+It reports, per study method, how often it was suggested and how often a session followed, and checks
+whether a learned policy beats the rules. **Expect "no" after one beta:** in the simulated dry run, 15
+students × 3 weeks (~250 suggestions) was far too little; the first real gains appeared at ~5,000
+suggestions. Keep the rules and keep logging. `--serve` only switches the coach if the gate finds a clear,
+large enough win.
 
 ## 7. When it's over
 

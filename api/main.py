@@ -16,7 +16,8 @@ Mood brain, progress, coach (Phase 1b)
     GET  /mood            current mood: check-in > chat > study habits [opt-in]
     DELETE /mood          delete all mood data and switch tracking off
     GET  /progress        weekly progress score, streak, trend (plateau / decline detection)
-    POST /coach           what to do next: a method + session length, a break, or support
+    POST /coach           what to do next: a method + session length, a break, or support (study suggestions
+                          are logged for the bandit coach, Phase 4c; COACH_EXPLORE / COACH_POLICY)
 Chat with your notes + quizzes (Phase 2)
     POST   /documents               upload a lecture PDF (multipart): text -> chunks -> embeddings
     GET    /documents               the user's PDFs
@@ -102,6 +103,7 @@ from api.schemas import (
 from api.services import StudyBrain, as_utc, to_py
 from api.settings import Settings
 from stressbuddies import __version__
+from stressbuddies.bandit import load_coach_policy
 from stressbuddies.mood.states import checkin_state
 from stressbuddies.notes.pdf import PdfError
 from stressbuddies.persona.voice import resolve_lang
@@ -111,7 +113,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or Settings()
     brain = StudyBrain(Database(settings.database_url), settings.models_dir, settings.recall_threshold)
     mood = MoodBrain(brain.db, settings.models_dir, brain, text_device=settings.mood_text_device,
-                     text_model_kind=settings.mood_text_model)
+                     text_model_kind=settings.mood_text_model,
+                     policy=load_coach_policy(settings.models_dir, settings.coach_explore, settings.coach_policy))
     accounts = Accounts(brain.db, settings.signup_code, settings.token_days)
     app = FastAPI(title="Stress Buddies ML API", version=__version__,
                   description="Study brain (forgetting model + knowledge tracing), mood brain, progress "
@@ -130,7 +133,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return {"status": "ok", "version": __version__, "database": brain.db.dialect,
                 "recall_threshold": brain.threshold,
                 "models": {**brain.model_names, "mood_text": mood.text_model_name,
-                           "notes_search": f"{notes.embedder_key} ({notes.search_mode})", "llm": notes.llm_name},
+                           "notes_search": f"{notes.embedder_key} ({notes.search_mode})", "llm": notes.llm_name,
+                           "coach": mood.policy.name},
                 "auth": {"required": settings.auth_required, "invite_code": bool(settings.signup_code)}}
 
     def record_answer(answer: AnswerIn) -> AnswerOut:

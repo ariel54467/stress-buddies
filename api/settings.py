@@ -44,3 +44,9 @@ class Settings:
     # invite code for sign-up (empty = anyone who can reach the server can sign up)
     signup_code: str = field(default_factory=lambda: _env("SIGNUP_CODE", ""))
     token_days: float = field(default_factory=lambda: float(_env("TOKEN_DAYS", "30")))
+    # Phase 4c, the bandit coach. Share of study suggestions that try a random method instead of the usual one
+    # (0 = never; 0.2 for the beta, so the logs can say which method works when). Always logged with its odds.
+    coach_explore: float = field(default_factory=lambda: float(_env("COACH_EXPLORE", "0")))
+    # auto = the learned policy if scripts/coach_bandit.py --serve saved one (models/coach_bandit.json);
+    # rules = always the 12 rules
+    coach_policy: str = field(default_factory=lambda: _env("COACH_POLICY", "auto"))

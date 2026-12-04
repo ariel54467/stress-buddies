@@ -6,6 +6,9 @@ Privacy rules (from the plan's guardrails):
   * chat text is analysed and thrown away: only the derived state is stored (opted-in users only)
   * the distress check runs on every analysed message, opted in or not (it stores nothing)
   * DELETE /mood removes every check-in and mood signal of the user and switches tracking off
+  * the coach's study suggestions are logged for the bandit (Phase 4c) with the mood only for opted-in
+    users; a suggestion shaped by a check-in that was NOT stored isn't logged at all; DELETE /mood removes
+    the log too
 """
 
 from __future__ import annotations
@@ -14,12 +17,14 @@ import threading
 from datetime import date, datetime
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 from sqlalchemy import delete, select
 
-from api.db import Database, MoodCheckin, MoodSignal, UserSettings
+from api.db import CoachLog, Database, MoodCheckin, MoodSignal, UserSettings
 from api.services import StudyBrain, as_utc, utcnow
-from stressbuddies.coach import CoachInput, recommend
+from stressbuddies.bandit import SESSION_WINDOW, STUDY_RULES, CoachPolicy, Decision, context_vector
+from stressbuddies.coach import CoachInput, recommend, switch_method
 from stressbuddies.mood.behaviour import DEFAULT_TZ, read_behaviour
 from stressbuddies.mood.fusion import fuse
 from stressbuddies.mood.safety import support_response
@@ -31,8 +36,9 @@ from stressbuddies.tracing.weak_spots import weak_spots
 
 class MoodBrain:
     def __init__(self, db: Database, models_dir: Path, study: StudyBrain, text_device: str = "cpu",
-                 text_model_kind: str = "auto"):
+                 text_model_kind: str = "auto", policy: CoachPolicy | None = None):
         self.db, self.models_dir, self.study, self.text_device = db, Path(models_dir), study, text_device
+        self.policy = policy or CoachPolicy()  # Phase 4c: rules (+ exploration) or the learned bandit
         self.text_model_kind = text_model_kind
         self._text_model = None  # loaded on first use (a transformer takes ~6 s on CPU)
         self._text_lock = threading.Lock()
@@ -101,11 +107,13 @@ class MoodBrain:
         with self.db.Session.begin() as s:
             n_checkins = s.execute(delete(MoodCheckin).where(MoodCheckin.user_id == user_id)).rowcount
             n_signals = s.execute(delete(MoodSignal).where(MoodSignal.user_id == user_id)).rowcount
+            n_coach = s.execute(delete(CoachLog).where(CoachLog.user_id == user_id)).rowcount
             row = s.get(UserSettings, user_id)
             if row is not None:
                 row.mood_tracking = False
                 row.updated_at = utcnow()
-        return {"checkins_deleted": n_checkins, "signals_deleted": n_signals, "mood_tracking": False}
+        return {"checkins_deleted": n_checkins, "signals_deleted": n_signals, "coach_log_deleted": n_coach,
+                "mood_tracking": False}
 
     # ----- readings -------------------------------------------------------------------------------
     def _latest(self, model, user_id: str, at: datetime):
@@ -185,8 +193,37 @@ class MoodBrain:
         rec = recommend(x).to_dict()
         if rec["kind"] == "support":
             rec["support"] = analysis["support"]
+        n_fading = sum(r["p_recall_now"] < 0.9 for r in x.reviews)
+        context = {"mood": state if mood["tracking"] else None, "days_until_exam": days_until_exam,
+                   "trend": x.trend, "fading_concepts": n_fading, "local_hour": x.local_hour}
+        # a one-off check-in of a user who did not opt in shaped this suggestion: don't keep a trace of it
+        rec = self.apply_policy(user_id, at, rec, context, log=mood["tracking"] or checkin is None)
         return {"recommendation": rec,
                 "inputs": {"mood": state, "mood_tracking": mood["tracking"], "checkin_stored": stored, "trend": x.trend,
                            "days_until_exam": days_until_exam, "local_hour": x.local_hour,
-                           "fading_concepts": sum(r["p_recall_now"] < 0.9 for r in x.reviews),
-                           "progress_headline": progress["headline"]}}
+                           "fading_concepts": n_fading, "progress_headline": progress["headline"]}}
+
+    def apply_policy(self, user_id: str, at: datetime, rec: dict, context: dict, log: bool = True) -> dict:
+        """Phase 4c: keep the rule's study method or swap it (exploration / the learned policy), and log the
+        suggestion with its propensity. The same situation within 2 hours gets the same suggestion (no new
+        draw and no new row), so reloading the Today screen doesn't reshuffle the plan or flood the log."""
+        rec = {**rec, "policy": "rules", "rule_method": rec.get("method"), "log_id": None}
+        if rec["kind"] != "study" or rec["rule"] not in STUDY_RULES or rec.get("method") is None or not log:
+            return rec
+        with self.db.Session() as s:
+            last = s.execute(select(CoachLog).where(CoachLog.user_id == user_id, CoachLog.timestamp <= at,
+                                                    CoachLog.timestamp > at - SESSION_WINDOW)
+                             .order_by(CoachLog.timestamp.desc(), CoachLog.id.desc()).limit(1)).scalar_one_or_none()
+        if (last is not None and last.rule == rec["rule"] and last.rule_method == rec["method"]
+                and np.array_equal(context_vector(last.context), context_vector(context))):
+            decision, log_id = Decision(last.method, last.propensity, last.policy, None), last.id
+        else:
+            decision = self.policy.decide(rec["rule"], rec["method"], context, seed=(user_id, at.isoformat()))
+            row = CoachLog(user_id=user_id, timestamp=at, rule=rec["rule"], rule_method=rec["method"],
+                           method=decision.method, propensity=decision.propensity, policy=decision.policy,
+                           context=context)
+            with self.db.Session.begin() as s:
+                s.add(row)
+            log_id = row.id
+        rec = switch_method(rec, decision.method, decision.policy)
+        return {**rec, "policy": decision.policy, "log_id": log_id}

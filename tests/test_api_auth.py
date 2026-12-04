@@ -152,11 +152,14 @@ def test_delete_account_removes_everything(client, tmp_path):
     client.post(f"/documents/{doc['id']}/quiz", headers=auth, json={"user_id": uid})
     q = client.get("/quiz/next", params={"user_id": uid, "n": 1}, headers=auth).json()["items"][0]
     client.post("/quiz/answer", headers=auth, json={"user_id": uid, "question_id": q["question_id"], "choice": 0})
+    rec = client.post("/coach", headers=auth, json={"user_id": uid}).json()["recommendation"]
+    assert rec["kind"] == "study" and rec["log_id"]  # the coach's suggestion is logged (Phase 4c)
     r = client.delete("/auth/account", headers=auth)
     assert r.status_code == 200, r.text
     d = r.json()["deleted"]
     assert d["answers"] == 1 and d["quiz_attempts"] == 1 and d["mood_checkins"] == 1 and d["account"] == 1
     assert d["settings"] == 1 and d["tokens"] >= 1 and d["documents"] == 1 and d["documents_left"] == 0
+    assert d["coach_log"] == 1
     assert client.get("/auth/me", headers=auth).status_code == 401
     assert client.post("/auth/login", json={"username": uid, "password": "correct horse"}).status_code == 401
     uid2, auth2 = signup(client, uid)  # the name is free again, and the new account starts empty

@@ -24,8 +24,10 @@ in English, 中文 or a mix.
 | 3 | **Mood model** (mood brain) | "Energy low, but scores up 15% this week": motivated / okay / tired / stressed / frustrated from check-ins, chat and study habits | ✅ Phase 1b: fine-tuned multilingual transformer (GoEmotions) + check-ins + study-habit rules |
 
 A **coach** combines both brains with the days left until the exam and suggests what to do next
-("10-minute flashcard round, then take a break"). Rule-based now (12 rules, each answer explains
-itself), a contextual bandit later. **Progress tracking** gives a weekly score and spots a plateau.
+("10-minute flashcard round, then take a break"). 12 rules, each answer explains itself. Phase 4c adds
+a **contextual bandit**: every study tip is logged with its odds, a small share tries another study method
+(and says so), and a learned policy may take over once the logs show it clearly works better.
+**Progress tracking** gives a weekly score and spots a plateau.
 
 **Chat with your notes + quizzes** (Phase 2):
 
@@ -53,7 +55,7 @@ length.
 | 1b · Mood brain + coach | 7-8 | ✅ mood detection (text + check-in + habits), distress guardrail, progress tracking, coach |
 | 2 · Study brain (PDF chat + quizzes) | 9-10 | ✅ PDF → pgvector search (6 embedders compared), answers cite pages, quizzes feed the models (Claude path built, not yet run live: no API key here) |
 | 3 · UI & personality | 11-13 | ✅ M8 four screens (Next.js + Tailwind, mobile first) · M9 buddy personality (en / 中文 / mixed) · M10 login, streaks, dark mode, the ML explained on screen ("done when a classmate uses it unaided" needs the beta) |
-| 4 · Beta & retrain on our own data | 14+ | 🚧 4a ✅ ready for the class beta ([guide](docs/beta_guide.md)): feedback, consent, launcher, admin tools · 4b ✅ retrain pipeline (`scripts/retrain_own_data.py`; dry run on simulated students) · the beta itself needs classmates |
+| 4 · Beta & retrain on our own data | 14+ | 🚧 4a ✅ ready for the class beta ([guide](docs/beta_guide.md)): feedback, consent, launcher, admin tools · 4b ✅ retrain pipeline (`scripts/retrain_own_data.py`; dry run on simulated students) · 4c ✅ bandit coach: tips logged with their odds, opt-in exploration, learned policy behind a gate (`scripts/coach_bandit.py`; dry run: needs ~5,000 tips, not one beta) · the beta itself needs classmates |
 
 Per-part reports (what works, what doesn't, and why): [`reports/`](reports/README.md).
 
@@ -205,6 +207,7 @@ notebooks/      01 EDA · 02 forgetting model · 03 knowledge tracing · 04 API 
 reports/        per-part reports, results tables, figures
 scripts/        download / prepare / train (forgetting, tracing, mood) / eval_retrieval / test_postgres
                 / e2e_ui (drives the app in a phone-sized browser) / beta_server, beta_admin, check_claude
+                / retrain_own_data, coach_bandit (Phase 4)
 docs/           reading notes (HLR, BKT, DKT, FSRS) + beta_guide.md (running the class beta)
 src/stressbuddies/
   data/         dataset download + preprocessing (leak-free features, splits)
@@ -215,12 +218,15 @@ src/stressbuddies/
                 generation + validation + grading, prompts/, sample lectures + retrieval test set
   retrain.py    Phase 4: retrain on our own answer log + compare with the public models (time split)
   simulation.py a SIMULATED class (known forgetting rule) to dry-run the retraining before the beta
+  bandit.py     Phase 4c: the coach's exploration, rewards from the logs, LinUCB, off-policy scoring, the gate
+  coach_sim.py  SIMULATED students with a known "which method works when", to dry-run the bandit
   persona/      the buddy (Phase 3): persona.md = Claude's personality (one file), lines.toml = every other
                 line in en / 中文 / mixed, praise from real data (wins.py), nudges (nudges.py)
   progress.py   weekly progress score + trend test (plateau / decline)
-  coach.py      rule-based coach: method + session length, or a break
+  coach.py      rule-based coach: method + session length, or a break (the bandit may swap the method)
   events.py     the event-log format shared by the datasets and the API
-tests/          242 tests (data, models, mood, coach, notes, quiz, persona, accounts, API, concurrent loading)
+tests/          256 tests (data, models, mood, coach, bandit, notes, quiz, persona, accounts, API, concurrent
+                loading)
 ```
 
 ## Design rules we follow
@@ -255,4 +261,7 @@ tests/          242 tests (data, models, mood, coach, notes, quiz, persona, acco
 - Chen et al. (2024). *BGE M3-Embedding: Multi-Lingual, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation.*
 - Wang et al. (2024). *Multilingual E5 Text Embeddings: A Technical Report.*
 - Robertson & Zaragoza (2009). *The Probabilistic Relevance Framework: BM25 and Beyond.*
+- Li, Chu, Langford & Schapire (2010). *A Contextual-Bandit Approach to Personalized News Article Recommendation.* WWW (LinUCB).
+- Li, Chu, Langford & Wang (2011). *Unbiased Offline Evaluation of Contextual-bandit-based News Article Recommendation Algorithms.* WSDM.
+- Swaminathan & Joachims (2015). *The Self-Normalized Estimator for Counterfactual Learning.* NeurIPS (SNIPS).
 - Cormack, Clarke & Büttcher (2009). *Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods.* SIGIR.

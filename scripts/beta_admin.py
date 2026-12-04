@@ -27,7 +27,7 @@ sys.path.insert(0, str(ROOT))  # `api` is a top-level package of this repo
 from sqlalchemy import func, select  # noqa: E402
 
 from api.auth import Accounts, hash_password  # noqa: E402
-from api.db import AnswerEvent, AuthToken, Database, Document, Feedback, MoodCheckin, User  # noqa: E402
+from api.db import AnswerEvent, AuthToken, CoachLog, Database, Document, Feedback, MoodCheckin, User  # noqa: E402
 from api.notes_service import NotesService  # noqa: E402
 from api.services import StudyBrain  # noqa: E402
 from api.settings import Settings  # noqa: E402
@@ -65,6 +65,9 @@ def cmd_export(db: Database, args) -> None:
                                     Feedback.tone, Feedback.comment, Feedback.lang).order_by(Feedback.timestamp)).all()
         checkins = s.execute(select(MoodCheckin.user_id, MoodCheckin.timestamp, MoodCheckin.energy,
                                     MoodCheckin.stress).order_by(MoodCheckin.timestamp)).all()
+        coach = s.execute(select(CoachLog.user_id, CoachLog.timestamp, CoachLog.rule, CoachLog.rule_method,
+                                 CoachLog.method, CoachLog.propensity, CoachLog.policy, CoachLog.context)
+                          .order_by(CoachLog.timestamp, CoachLog.id)).all()
     # the answer log in the public datasets' format: plugs straight into retraining (scripts/retrain_own_data.py)
     with open(out / "answer_events.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
@@ -81,9 +84,17 @@ def cmd_export(db: Database, args) -> None:
         w.writerow(["user_id", "timestamp", "energy", "stress"])
         for u, t, e, st in checkins:
             w.writerow([pseudonym(u, salt), t.isoformat(), e, st])
+    # the coach's study suggestions, for the bandit (scripts/coach_bandit.py --beta <out>)
+    ctx_keys = ("mood", "days_until_exam", "trend", "fading_concepts", "local_hour")
+    with open(out / "coach_log.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["user_id", "timestamp", "rule", "rule_method", "method", "propensity", "policy", *ctx_keys])
+        for u, t, rule, rule_method, method, prop, policy, ctx in coach:
+            w.writerow([pseudonym(u, salt), t.isoformat(), rule, rule_method, method, prop, policy,
+                        *("" if ctx.get(k) is None else ctx[k] for k in ctx_keys)])
     users = Counter(u for u, *_ in events)
     print(f"wrote {out}/answer_events.csv ({len(events)} answers, {len(users)} users), feedback.csv "
-          f"({len(feedback)}), checkins.csv ({len(checkins)})")
+          f"({len(feedback)}), checkins.csv ({len(checkins)}), coach_log.csv ({len(coach)})")
     print(f"pseudonym salt (keep it private, don't commit it): {salt}")
 
 

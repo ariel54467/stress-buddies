@@ -17,6 +17,9 @@ users           accounts (Phase 3, M10): username = the user_id every other tabl
                 scrypt password hash
 auth_tokens     sign-in tokens, one per device; only their SHA-256 is stored
 feedback        beta feedback (Phase 4): helpful? annoying? too casual? + a comment
+coach_log       every study suggestion the coach showed (Phase 4c): the situation it saw, the rule's method,
+                the method shown and the probability it had, for the bandit (stressbuddies/bandit.py). The
+                mood is stored only for users who opted in; DELETE /mood deletes these rows
 
 PostgreSQL in production (DATABASE_URL=postgresql+psycopg://...), SQLite for local dev and tests.
 api/sql/schema.sql has the same tables as plain Postgres DDL.
@@ -271,6 +274,23 @@ class Feedback(Base):
     lang: Mapped[str | None] = mapped_column(String(8), nullable=True)  # the buddy's language at the time
 
     __table_args__ = (Index("ix_feedback_user", "user_id", "timestamp"),)
+
+
+class CoachLog(Base):
+    __tablename__ = "coach_log"
+
+    id: Mapped[int] = mapped_column(_ID, primary_key=True, autoincrement=True)
+    user_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    timestamp: Mapped[datetime] = mapped_column(UTCDateTime(), nullable=False)
+    rule: Mapped[int] = mapped_column(SmallInteger, nullable=False)  # coach.py rule 2-11
+    rule_method: Mapped[str] = mapped_column(String(32), nullable=False)  # what the rule picked
+    method: Mapped[str] = mapped_column(String(32), nullable=False)  # what was shown
+    propensity: Mapped[float] = mapped_column(Float, nullable=False)  # P(method) under the policy in use
+    policy: Mapped[str] = mapped_column(String(16), nullable=False)  # rules / bandit / explore
+    # mood (null unless opted in), days_until_exam, trend, fading_concepts, local_hour
+    context: Mapped[dict] = mapped_column(JSON, nullable=False)
+
+    __table_args__ = (Index("ix_coach_log_user_time", "user_id", "timestamp"),)
 
 
 def make_engine(url: str) -> Engine:

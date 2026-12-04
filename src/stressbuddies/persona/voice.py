@@ -169,12 +169,22 @@ def session_plan(rec: dict, energy: int | None, lang: str) -> dict:
             "label": say("session.full", lang, minutes=minutes, q=q)}
 
 
+def switched(rec: dict) -> bool:
+    """True when the shown method is not the rule's (bandit coach, Phase 4c)."""
+    return (rec.get("policy") in ("explore", "bandit") and rec.get("rule_method") is not None
+            and rec.get("method") != rec.get("rule_method") and f"method_short.{rec.get('method')}" in lines())
+
+
 def coach_line(rec: dict, inputs: dict, lang: str, name: Callable[[str], str]) -> str:
     """The coach's suggestion (stressbuddies/coach.py picks the rule) in the buddy's voice."""
     rule = rec["rule"]
+    focus = rec.get("focus") or []
+    if switched(rec):  # Phase 4c: exploration or the learned policy changed the rule's method
+        key = "coach.try" if rec["policy"] == "explore" else "coach.learned"
+        return say(key, lang, method=say(f"method_short.{rec['method']}", lang), minutes=rec.get("minutes") or 25,
+                   focus=names_list(focus, name, lang))
     if rule == 0 or f"coach.r{rule}" not in lines():
         return rec["message"]
-    focus = rec.get("focus") or []
     return say(f"coach.r{rule}", lang, focus=names_list(focus, name, lang), n=len(focus),
                hour=inputs.get("local_hour", 0), exam=exam_phrase(inputs.get("days_until_exam"), lang))
 
@@ -209,7 +219,10 @@ def plan_reasons(rec: dict, inputs: dict, lang: str) -> list[str]:
         10: [mood],
         11: [say("reason.default", lang)],
     }
-    return [r for r in by_rule.get(rule, rec.get("reasons", [])) if r]
+    out = [r for r in by_rule.get(rule, rec.get("reasons", [])) if r]
+    if switched(rec):
+        out.append(say("reason.explore" if rec["policy"] == "explore" else "reason.learned", lang))
+    return out
 
 
 def localize_plan(rec: dict, inputs: dict, lang: str, name: Callable[[str], str]) -> dict:

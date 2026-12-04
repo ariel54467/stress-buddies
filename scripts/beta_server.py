@@ -67,6 +67,15 @@ def checks(env: dict[str, str], open_signup: bool, tunnel: bool) -> tuple[list[s
     if not (env.get("ANTHROPIC_API_KEY") or env.get("ANTHROPIC_AUTH_TOKEN")):
         warnings.append("no ANTHROPIC_API_KEY: chat answers will be quotes and questions rule-made (offline mode); "
                         "run scripts/check_claude.py once a key is set")
+    try:
+        explore = float(env.get("COACH_EXPLORE") or 0)
+    except ValueError:
+        explore = -1.0
+    if not 0 <= explore <= 1:
+        problems.append(f"COACH_EXPLORE={env.get('COACH_EXPLORE')!r} must be a share between 0 and 1 (e.g. 0.2)")
+    elif explore == 0:
+        warnings.append("COACH_EXPLORE is 0: the coach always uses its rules, so the beta can't show which study "
+                        "method works when (Phase 4c; 0.2 recommended)")
     db = env.get("DATABASE_URL", "")
     if not db or db.startswith("sqlite"):
         warnings.append("database = SQLite file (fine for 5-15 classmates): back it up daily "
