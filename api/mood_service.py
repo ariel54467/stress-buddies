@@ -173,7 +173,8 @@ class MoodBrain:
             state = checkin_state(*checkin)
         if days_until_exam is None and settings.exam_date is not None:
             local_today = pd.Timestamp(at).tz_convert(settings.timezone).date()
-            days_until_exam = float((settings.exam_date - local_today).days)
+            days = float((settings.exam_date - local_today).days)
+            days_until_exam = days if days >= 0 else None  # a past exam is no exam (the nudges agree)
         recall = self.study.recall_table(user_id, at, events=events)
         mastery = self.study.mastery_from_events(events, user_id)
         progress = self.progress(user_id, at, events, mastery_now=mastery)

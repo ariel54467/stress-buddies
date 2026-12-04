@@ -225,7 +225,7 @@ src/stressbuddies/
   progress.py   weekly progress score + trend test (plateau / decline)
   coach.py      rule-based coach: method + session length, or a break (the bandit may swap the method)
   events.py     the event-log format shared by the datasets and the API
-tests/          256 tests (data, models, mood, coach, bandit, notes, quiz, persona, accounts, API, concurrent
+tests/          258 tests (data, models, mood, coach, bandit, notes, quiz, persona, accounts, API, concurrent
                 loading)
 ```
 

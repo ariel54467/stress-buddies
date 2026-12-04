@@ -113,6 +113,29 @@ def test_support_and_sleep_are_never_explored_or_logged(explorer, user):
     assert rows(explorer, user) == []
 
 
+def test_a_past_exam_is_no_exam(client, user):
+    """Bug found re-checking 4c: 11 days after a saved exam date the coach still said "Exam mode 🔥 ... exam
+    today" (rule 8), and the bandit's log recorded an exam within 3 days."""
+    client.post("/log_answer", json={"user_id": user, "concept_id": "kcl", "correct": True,
+                                     "timestamp": T0.isoformat()})
+    client.put("/settings", json={"user_id": user, "exam_date": "2026-11-20"})
+    body = client.post("/coach", json={"user_id": user, "at": (T0 + timedelta(hours=1)).isoformat()}).json()
+    assert body["inputs"]["days_until_exam"] is None and body["recommendation"]["rule"] != 8
+    assert rows(client, user)[0].context["days_until_exam"] is None
+    home = client.post("/buddy/home", json={"user_id": user, "lang": "en",
+                                            "at": (T0 + timedelta(hours=1)).isoformat()}).json()
+    assert "Exam mode" not in home["plan"]["message"] and home["exam"]["days"] is None
+    # the exam day itself still counts
+    client.put("/settings", json={"user_id": user, "exam_date": "2026-12-01"})
+    body = client.post("/coach", json={"user_id": user, "at": (T0 + timedelta(hours=4)).isoformat()}).json()
+    assert body["inputs"]["days_until_exam"] == 0 and body["recommendation"]["rule"] == 8
+
+
+def test_empty_explore_setting_means_off(monkeypatch):
+    monkeypatch.setenv("COACH_EXPLORE", "")  # "COACH_EXPLORE=" in .env: the launcher reads it as 0, so must the API
+    assert Settings().coach_explore == 0.0
+
+
 def test_mood_privacy_holds_for_the_log(client, user):
     client.post("/log_answer", json={"user_id": user, "concept_id": "kcl", "correct": True,
                                      "timestamp": T0.isoformat()})
